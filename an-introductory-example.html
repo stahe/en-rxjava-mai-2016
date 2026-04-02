@@ -1,0 +1,1524 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Introduction to RxJava. Applications in Swing and Android Environments">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/en-rxjava-mai-2016/an-introductory-example.html">
+      
+      
+        <link rel="prev" href="introduction.html">
+      
+      
+        <link rel="next" href="signatures-of-generic-classes-and-methods.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>2. An introductory example - Introduction to RxJava. Applications in Swing and Android Environments</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Introduction to RxJava. Applications in Swing and Android Environments";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2-an-introductory-example" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Introduction to RxJava. Applications in Swing and Android Environments" class="md-header__button md-logo" aria-label="Introduction to RxJava. Applications in Swing and Android Environments" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Introduction to RxJava. Applications in Swing and Android Environments
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2. An introductory example
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/en-rxjava-mai-2016" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Introduction to RxJava. Applications in Swing and Android Environments" class="md-nav__button md-logo" aria-label="Introduction to RxJava. Applications in Swing and Android Environments" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Introduction to RxJava. Applications in Swing and Android Environments
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/en-rxjava-mai-2016" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welcome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="introduction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. An introductory example
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="an-introductory-example.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. An introductory example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#21-the-architecture-of-the-example-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. The architecture of the example application
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-the-executable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. The executable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-the-synchronous-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. The synchronous interface
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-the-asynchronous-interface-and-its-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6. The asynchronous interface and its implementation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-the-asynchronous-call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7. The Asynchronous Call
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#28-testing-asynchronous-calls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8. Testing Asynchronous Calls
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.8. Testing Asynchronous Calls">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#281-with-the-schedulersio-scheduler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8.1. with the [Schedulers.io] scheduler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#282-with-the-schedulerscomputation-scheduler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8.2. with the [Schedulers.computation] scheduler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#283-with-the-schedulersnewthread-scheduler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8.3. with the [Schedulers.newThread] scheduler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#284-with-the-schedulers-schedulerstrampoline-schedulersimmediate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8.4. with the schedulers [Schedulers.trampoline, Schedulers.immediate]
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#29-edge-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.9. Edge cases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#210-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.10. Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="signatures-of-generic-classes-and-methods.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Signatures of Generic Classes and Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="java-8-lambda-expressions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Java 8 Lambda Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="the-streamt-type-in-java-8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. The Stream<T> type in Java 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="the-functional-interfaces-of-the-rxjava-library.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. The functional interfaces of the RxJava library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="the-rxjava-library.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. The RxJava Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="rxjava-in-the-swing-environment.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. RxJava in the Swing Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="rxjava-in-the-android-environment.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. RxJava in the Android Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="appendices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Appendices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><a id="refheading51101774887325"></a></p>
+<h1 id="2-an-introductory-example">2. <span style="color: #365f91"><strong>An introductory example</strong></span></h1>
+<p>My first exposure to RxJava came through courses and tutorials I found online. Aside from the fact that the theory used concepts I wasn’t familiar with and had trouble understanding, I couldn’t really see how it could be useful in real life. We will therefore begin by presenting an example (a simple one, I hope) where the use of RxJava leads to a real simplification of the code, and from there, we will try to identify the important elements of this library.</p>
+<p><span style="color: #000000">The RxJava library is based on the following concept: a stream of elements of type T </span><strong>Observable&lt;T&gt;</strong> <span style="color: #000000">is observed by one or more subscribers (subscribers, observers, consumers) </span><strong>Subscriber&lt;T&gt;</strong><span style="color: #000000">. The RxJava library allows the </span><strong>Observable&lt;T&gt;</strong> <span style="color: #000000">stream to run in a thread T1 and its </span><strong>Subscriber&lt;T&gt;</strong> <span style="color: #000000">observer in a thread T2 without the developer having to worry about managing the lifecycle of these threads or naturally difficult issues, such as sharing data between threads and synchronizing them to execute a global task. It therefore facilitates asynchronous programming.</span></p>
+<p><span style="color: #000000">An </span><strong><span style="color: #000000">Observable&lt;T&gt; </span></strong><span style="color: #000000">stream produces elements of type T, which are observable as they are produced. If the observer and the observable (a term used loosely to refer to the Observable&lt;T&gt; type) are in the same thread, then the observable can only produce element (i+1) once the observer has consumed element i. There are few cases where this architecture is useful. If the observer and the observable are not in the same thread, then the observable and its observer behave autonomously: the observable emits at its own pace and the observer consumes at its own pace. This is where the library’s value lies. So far, we have only discussed a single observer. In reality, an observable can have any number of observers.</span></p>
+<p><a id="refheading104080374082361"></a></p>
+<h2 id="21-the-architecture-of-the-example-application">2.1. <span style="color: #4f81bd"><strong>The architecture of the example application</strong></span></h2>
+<p>The example application has the following architecture:</p>
+<p><img src="images/10000000000003680000015623D3D1A0.png" style="width:11.531cm;height:4.523cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
+<ul>
+  <li>in [1], a service layer generates lists of random numbers. This layer runs in the same thread as the [swing] method that uses it. It then generates its numbers synchronously;
+  </li>
+  <li>in [2], a thin adaptation layer implemented with RxJava allows an asynchronous implementation of the same service to be presented to the [swing] layer: this service can run in a different thread from the [swing] method that uses it;
+  </li>
+  <li>Call [4] is synchronous, whereas calls [5-6] are asynchronous;
+  </li>
+</ul>
+
+<p>What we want to demonstrate here is that the Rx library makes it easy to transform a <strong>synchronous</strong> interface into an <strong>asynchronous</strong> one. Why is this useful? Events in a Swing interface are processed in a thread commonly referred to as <em>the event loop</em>. Events are queued and processed one after another. Event Ei+1 can only be processed once the previous event Ei has been fully processed. It is therefore important that event handling be as brief as possible so that the GUI remains responsive. Sometimes, handling an event can take a long time. This is the case if the handling involves network access. If we do not want to freeze the GUI in a way that is unacceptable to the user, these network operations must be performed in threads separate from <em>the event loop</em> to free it up. This brings us into the realm of concurrent programming (where multiple threads run in parallel), which is rightly considered difficult. The Rx library provides a simple and elegant solution to this problem.</p>
+<p>To simulate long-running processes, the service in the example delivers its random numbers after a certain delay so that we can observe the behavior of the graphical user interface.</p>
+<p><a id="refheading104082374082361"></a></p>
+<h2 id="22-the-executable">2.2. <span style="color: #4f81bd"><strong>The executable</strong></span></h2>
+<p>The executable for the example application is located in the [dvp/executables] folder of the examples:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000083000000675286CE78.png" style="display:inline-block; margin:4px;width:2.431cm;height:1.91cm;" class="odt-zoomable" data-zoom-src="images/1000000000000083000000675286CE78.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002250000012749324B0E.png" style="display:inline-block; margin:4px;width:10.171cm;height:5.465cm;" class="odt-zoomable" data-zoom-src="images/10000000000002250000012749324B0E.png" /></td></tr></table>
+
+<p>There are various ways to run the [swing-01] archive depending on the configuration of the machine used to run it. For example, you can follow the process [1-3]. This will display the following graphical user interface:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002E6000001E918B6D6A5.png" style="display:inline-block; margin:4px;width:12.183cm;height:8.029cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E918B6D6A5.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>The interface has two tabs [1-2]: one [Request] for sending a request to the random number generator service, and the other [Response] for displaying the received numbers;
+  </li>
+  <li>In [3], you specify how many requests you want to make to the service;
+  </li>
+  <li>In [4], you specify the desired number generation range [a,b];
+  </li>
+  <li>In [5], the number of values returned by the service will be a random number within the interval [minCount, maxCount] set by the user;
+  </li>
+  <li>in [6], before returning its response, the service will wait <i>delay </i>milliseconds, where <i>delay </i>is a random number within the user-defined interval [minDelay, maxDelay];
+  </li>
+  <li>By default, the [swing] layer will use the service’s synchronous interface. To use the asynchronous layer, the user will check [7]. In this case, the generation service will run in threads separate from the GUI’s <i>event loop</i>. The Rx library offers various strategies for generating these threads. The user can select their strategy in [8];
+  </li>
+  <li>number generation is performed using button [9];
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002E6000001E9A5AA9CE8.png" style="display:inline-block; margin:4px;width:13.741cm;height:9.056cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9A5AA9CE8.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>[10] displays the results. We will explain their structure;
+  </li>
+  <li>in [11], the number of results obtained;
+  </li>
+  <li>in [12], the execution time in milliseconds;
+  </li>
+  <li>in [13], the user has the option to cancel the execution;
+  </li>
+</ul>
+
+<p>Each result has the following format:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="color:#000000">{&quot;idClient&quot;:0,&quot;serviceResponse&quot;:{&quot;delay&quot;:412,&quot;aleas&quot;:[146,115,128,174,159,112,162,127],&quot;executedOn&quot;:&quot;RxComputationThreadPool-6&quot;},&quot;observedOn&quot;:&quot;AWT-EventQueue-0&quot;,&quot;requestAt&quot;:&quot;02:42:47:708&quot;,&quot;responseAt&quot;:&quot;02:42:52:931&quot;}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>[idClient]: the request ID. Note that multiple requests are sent to the generation service;
+  </li>
+  <li>[delay]: the wait time in milliseconds that the service observed before sending its result;
+  </li>
+  <li>[aleas]: the random numbers returned by the service;
+  </li>
+  <li>[executedOn]: the name of the thread in which the service ran;
+  </li>
+  <li>[observedOn]: the name of the thread that displayed the result. With a Swing interface, this can only be the <i>event loop</i> thread, here [AWT-EventQueue-0];
+  </li>
+  <li>[requestAt]: the time of the request in the format [hours:minutes:seconds:milliseconds];
+  </li>
+  <li>[responseAt]: the time the results were received in the same format;
+  </li>
+</ul>
+
+<p>We will now present the code snippets necessary for understanding the example.</p>
+<p><a id="refheading31250117925167"></a></p>
+<h2 id="23-the-synchronous-interface">2.3. <span style="color: #4f81bd"><strong>The synchronous interface</strong></span></h2>
+<p><img src="images/10000000000003680000015623D3D1A0.png" style="width:11.531cm;height:4.523cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
+<p>The service layer [1] presents the following interface:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public interface </span><span style="color:#000000">IService {</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// random numbers in [a,b]</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// n numbers are generated, each with a random value in the interval [minCount, maxCount]</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// the numbers are generated after a delay of delay milliseconds,</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// where [delay] is a random number in the interval [minDelay, maxDelay]</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">ServiceResponse getRandom(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<p>The [ServiceResponse] is as follows:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">ServiceResponse {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// service wait time</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private int </span><span style="color:#0000c0">delay</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// random numbers</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">List&lt;Integer&gt; </span><span style="color:#0000c0">aleas</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// execution thread</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">String </span><span style="color:#0000c0">executedOn</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// constructors</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">ServiceResponse(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">delay</span><span style="color:#000000">, List&lt;Integer&gt; </span><span style="color:#6a3e3e">aleas</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#0000c0">executedOn </span><span style="color:#000000">= Thread.</span><span style="font-style:italic;color:#000000">currentThread</span><span style="color:#000000">().getName();</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">delay </span><span style="color:#000000">= </span><span style="color:#6a3e3e">delay</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">random </span><span style="color:#000000">= </span><span style="color:#6a3e3e">random</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// getters and setters</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<p>The answer has three parts:</p>
+<ul>
+  <li>line 6: the random numbers generated;
+  </li>
+  <li>line 4: the wait time observed by the service before returning its result;
+  </li>
+  <li>line 8: the service&#x27;s execution thread;
+<a id="refheading36591510222748"></a>
+
+## 2.4. <span style="color: #4f81bd">**The synchronous call**</span>
+
+  </li>
+</ul>
+
+<p><img src="images/10000000000003680000015623D3D1A0.png" style="width:11.531cm;height:4.523cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
+<p>We will now detail the synchronous call [4] made by the [swing] layer to the [1] service:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">doGenerateWithService() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// start waiting</span></span>
+<span class="odt-code-line"><span style="color:#000000">    beginWaiting();</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">i </span><span style="color:#000000">= 0; </span><span style="color:#6a3e3e">i </span><span style="color:#000000">&lt; </span><span style="color:#0000c0">nbRequests</span><span style="color:#000000">; i++) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        UiResponse </span><span style="color:#6a3e3e">uiResponse </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">UiResponse();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">.setIdClient(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">.setServiceResponse(</span><span style="color:#0000c0">service</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">));</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">.setResponseAt();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#0000c0">model</span><span style="color:#000000">.add(0, </span><span style="color:#0000c0">jsonMapper</span><span style="color:#000000">.writeValueAsString(</span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">));</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#0000c0">jLabelNbReponses</span><span style="color:#000000">.setText(String.</span><span style="font-style:italic;color:#000000">valueOf</span><span style="color:#000000">(Integer.</span><span style="font-style:italic;color:#000000">parseInt</span><span style="color:#000000">(</span><span style="color:#0000c0">jLabelNbReponses</span><span style="color:#000000">.getText()) + 1));</span></span>
+<span class="odt-code-line"><span style="color:#000000">      }</span></span>
+<span class="odt-code-line"><span style="color:#000000">    } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(JsonProcessingException | RuntimeException </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">      System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">e</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// end waiting</span></span>
+<span class="odt-code-line"><span style="color:#000000">    endWaiting();</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>lines 5–12: the loop that processes the [nbRequests] requests made by the user;
+  </li>
+  <li>line 8: [service] is the implementation of the synchronous [IService] interface presented in Section<a href="#refheading31250117925167"><u><span style="color: #0563c1"> 2.3</span></u></a>;
+  </li>
+  <li>line 10: [model] is the model displayed by the JList component of the [Response] tab. The elements of this model are JSON strings of elements of type [UiResponse] as follows:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">UiResponse {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// client ID</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private int </span><span style="color:#0000c0">clientId</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// service response</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">ServiceResponse </span><span style="color:#0000c0">serviceResponse</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// name of the observation thread</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">String </span><span style="color:#0000c0">observedOn</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// request time</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">String </span><span style="color:#0000c0">requestAt</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// response time</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">String </span><span style="color:#0000c0">responseAt</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// constructors</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">UiResponse() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#0000c0">observedOn </span><span style="color:#000000">= Thread.</span><span style="font-style:italic;color:#000000">currentThread</span><span style="color:#000000">().getName();</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#0000c0">requestAt </span><span style="color:#000000">= getTimeStamp();</span></span>
+<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// private methods</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">String getTimeStamp() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return new </span><span style="color:#000000">SimpleDateFormat(</span><span style="color:#2a00ff">&quot;hh:mm:ss:SSS&quot;</span><span style="color:#000000">).format(Calendar.</span><span style="font-style:italic;color:#000000">getInstance</span><span style="color:#000000">().getTime());</span></span>
+<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// getters and setters</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>line 6: the response from the number generation service;
+  </li>
+  <li>line 4: the number of the request being responded to;
+  </li>
+  <li>line 8: the thread displaying this response. As mentioned, this will always be the <i>event loop</i> thread;
+  </li>
+  <li>lines 10 and 12: the time of the request and the time of the response;
+<a id="refheading104084374082361"></a>
+
+## 2.5. <span style="color: #4f81bd">**Testing synchronous calls**</span>
+
+  </li>
+</ul>
+
+<p>We run the following configuration:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002E6000001E9C98F6240.png" style="display:inline-block; margin:4px;width:12.668cm;height:8.348cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9C98F6240.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>We obtain the following results in the [Response] tab:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002E6000001E90557285B.png" style="display:inline-block; margin:4px;width:12.668cm;height:8.348cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E90557285B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>In [1-2], we indeed received 10 responses as requested. They were inserted in the first position in the order they arrived. We can see that they were received in the order of the requests;
+  </li>
+  <li>They were all executed and displayed in the <i>event loop</i> thread [AWT-EventQueue-0]. The requests were therefore executed one after the other in this thread. There were no concurrent requests;
+  </li>
+  <li>what is not visible here is that during execution, <b>the GUI is frozen.</b> For example, there is no way to access the [Response] tab to view incoming responses or to stop execution using the [Cancel] button. Even if this button had been present on the [Request] tab, it would have been unusable. In fact, there would then be two events:
+    <ul>
+      <li>clicking the [Generate] button;
+      </li>
+      <li>clicking the [Cancel] button;
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>The click on the [Cancel] button is only handled after the operation triggered by the click on the [Generate] button has finished. We have just seen that this operation occupied the <em>event loop</em> thread for the entire duration of execution, thereby preventing the handling of the click on the [Cancel] button. This is typically the kind of situation where Rx can provide a significant improvement;</p>
+<p><a id="refheading104086374082361"></a></p>
+<h2 id="26-the-asynchronous-interface-and-its-implementation">2.6. <span style="color: #4f81bd"><strong>The asynchronous interface and its implementation</strong></span></h2>
+<p>We will now look at the interface of layer [2] and its implementation with Rx. This will not be immediately clear. We simply want to highlight the simplicity of the code in this implementation.</p>
+<p><img src="images/10000000000003680000015623D3D1A0.png" style="width:11.531cm;height:4.523cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
+<p>The asynchronous interface is as follows:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public interface </span><span style="color:#000000">IRxService {</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// random numbers in [a,b]</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// n numbers are generated with n random numbers in the interval [minCount, maxCount]</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// the numbers are generated after a delay of delay milliseconds,</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// where [delay] is a random number in the interval [minDelay, maxDelay]</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Observable&lt;UiResponse&gt; getRandom(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">, UiResponse </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<p>The differences from the synchronous interface presented in Section<a href="#refheading31250117925167"><u><span style="color: #0563c1"> 2.3</span></u></a> are as follows:</p>
+<ul>
+  <li>the [UiResponse] class presented in Section<a href="#refheading31250117925167"><u><span style="color: #0563c1"> 2.3</span></u></a> is now part of the parameters of the [getAleas] method (line 6). The reason for this is that, because requests now run in parallel and the service waits a random amount of time before returning its result, the responses will not come back to us in the order of the requests. We therefore pass the [UiResponse] object, which contains, among other information, the request ID:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// client ID (request)</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private int </span><span style="color:#0000c0">clientId</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// service response</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">ServiceResponse </span><span style="color:#0000c0">serviceResponse</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// name of the observation thread</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">String </span><span style="color:#0000c0">observedOn</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// request time</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">String </span><span style="color:#0000c0">requestAt</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// response time</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">String </span><span style="color:#0000c0">responseAt</span><span style="color:#000000">;</span></span>
+</code></pre></div>
+
+<ul>
+  <li>The response type of the asynchronous service is of type [Observable&lt;UiResponse&gt;]. The [Observable&lt;&gt;] type is provided by the Rx library. The [Observable&lt;UiResponse&gt;] result indicates that the [getAleas] method provides a stream of values of type [UiResponse], which are pushed one by one to their observer;
+  </li>
+</ul>
+
+<p>Now let’s look at the implementation of this interface:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">RxService </span><span style="font-weight:bold;color:#7f0055">implements </span><span style="color:#000000">IRxService {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// service</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">IService </span><span style="color:#0000c0">service</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// constructor</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">RxService(IService </span><span style="color:#6a3e3e">service</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">service </span><span style="color:#000000">= </span><span style="color:#6a3e3e">service</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#646464">@Override</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Observable&lt;UiResponse&gt; getAleas(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">, UiResponse </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#000000">Observable.</span><span style="font-style:italic;color:#000000">create</span><span style="color:#000000">(</span><span style="color:#6a3e3e">subscriber </span><span style="color:#000000">-&gt; {</span></span>
+<span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">.setServiceResponse(</span><span style="color:#0000c0">service</span><span style="color:#000000">.getAleas(</span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">));</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000">.onNext(</span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(Exception </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000">.onError(</span><span style="color:#6a3e3e">e</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000">.onCompleted();</span></span>
+<span class="odt-code-line"><span style="color:#000000">      }</span></span>
+<span class="odt-code-line"><span style="color:#000000">    });</span></span>
+<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>lines 7–9: we provide the constructor with a reference to the synchronous interface [IService]. This interface will handle the generation of random numbers;
+  </li>
+  <li>the observable returned by the [getAleas] method is constructed by the static method [Observable.create]. This method allows us to build an <b>asynchronous</b> implementation from a <b>synchronous</b> one;
+  </li>
+  <li>line 13: the parameter of the static method [Observable.create] is here a lambda function that takes a [Subscriber] type as a parameter, again an Rx type. A [Subscriber] is an object that subscribes to a stream of observables, i.e., a stream of data delivered asynchronously. Here, we use three methods of this subscriber:
+    <ul>
+      <li>[Subscriber.onNext] to pass data to it (line 16);
+      </li>
+      <li>[Subscriber.onError] to send it an exception (line 18);
+      </li>
+      <li>[Subscriber.onCompleted] to indicate to the subscriber that the data stream has ended (line 20);
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>There can be multiple subscribers to the same observable. Here, we will have only one subscriber subscribing to a stream of a single piece of data, the one produced in lines 15–16. The data is produced by the service’s synchronous implementation (line 15) and returned to the subscriber (line 16).</p>
+<p>Even if all of this remains somewhat obscure, one cannot help but be struck by the extreme conciseness of this asynchronous implementation of the service.</p>
+<p><a id="refheading36611510222748"></a></p>
+<h2 id="27-the-asynchronous-call">2.7. <span style="color: #4f81bd"><strong>The Asynchronous Call</strong></span></h2>
+<p><img src="images/10000000000003680000015623D3D1A0.png" style="width:11.531cm;height:4.523cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
+<p>We will now examine the synchronous call [5] made by the [swing] layer to the [2] service:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">doGenerateWithRxService() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// start waiting</span></span>
+<span class="odt-code-line"><span style="color:#000000">        beginWaiting();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// request random numbers</span></span>
+<span class="odt-code-line"><span style="color:#000000">        Observable&lt;UiResponse&gt; </span><span style="color:#6a3e3e">observables </span><span style="color:#000000">= Observable.</span><span style="font-style:italic;color:#000000">empty</span><span style="color:#000000">();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">i </span><span style="color:#000000">= 0; </span><span style="color:#6a3e3e">i </span><span style="color:#000000">&lt; </span><span style="color:#0000c0">nbRequests</span><span style="color:#000000">; i++) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            UiResponse </span><span style="color:#6a3e3e">uiResponse </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">UiResponse();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">.setIdClient(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// scheduler</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">schedulerIndex </span><span style="color:#000000">= </span><span style="color:#0000c0">jComboBoxSchedulers</span><span style="color:#000000">.getSelectedIndex();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">switch </span><span style="color:#000000">(</span><span style="color:#6a3e3e">schedulerIndex</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">case</span><span style="color:#000000"> 0:</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">observables </span><span style="color:#000000">= </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.mergeWith(</span><span style="color:#0000c0">rxService</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">).subscribeOn(Schedulers.</span><span style="font-style:italic;color:#000000">io</span><span style="color:#000000">()));</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="font-weight:bold;color:#7f0055">break</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+</code></pre></div>
+
+<ul>
+  <li>lines 6–10: execution of the [nbRequests] requests requested by the user;
+  </li>
+  <li>lines 7-8: preparation of the [UiResponse] object required by the [getAleas] method of the asynchronous service (line 13). This mainly involves recording the [idClient] of the request;
+  </li>
+  <li>line 13:  the [getAleas] method of the asynchronous service is called. It returns an [Observable&lt;UiResponse&gt;] object. This call <b>does not yet invoke </b>the synchronous service. Let’s return to the code for the asynchronous [getAleas]:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#646464">@Override</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Observable&lt;UiResponse&gt; getAleas(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">, UiResponse </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#000000">Observable.</span><span style="font-style:italic;color:#000000">create</span><span style="color:#000000">(</span><span style="color:#6a3e3e">subscriber </span><span style="color:#000000">-&gt; {</span></span>
+<span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">.setServiceResponse(</span><span style="color:#0000c0">service</span><span style="color:#000000">.getAleas(</span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">));</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000">.onNext(</span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(Exception </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000">.onError(</span><span style="color:#6a3e3e">e</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000">.onCompleted();</span></span>
+<span class="odt-code-line"><span style="color:#000000">      }</span></span>
+<span class="odt-code-line"><span style="color:#000000">    });</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<p>The code in lines 4–11, which calls the synchronous service, is executed only when a subscriber registers. As long as there are no subscribers, this code is not executed.</p>
+<p>Let’s return to the code for the [doGenerateWithRxService] method:</p>
+<ul>
+  <li>line 5: we create an empty observable (nothing is observed);
+  </li>
+  <li>line 13: we create an observable whose stream will be the merge of the [nbRequests] asynchronous streams associated with the [nbRequests] requests. This is achieved using the [Observable.mergeWith] method, which allows two asynchronous streams to be merged. In Rx terminology, [mergeWith] is called a stream <b>operator</b>. These operators have the characteristic that the result of the operation is, in most cases, another [Observable]. Ultimately, after line 17, the variable [observables] refers to a single stream consisting of the [nbRequests] asynchronous responses made by the asynchronous service;
+  </li>
+  <li>line 13: the merge operation could have been written as:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="color:#6a3e3e">observables </span><span style="color:#000000">= </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.mergeWith(</span><span style="color:#0000c0">rxService</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">));</span></span>
+</code></pre></div>
+
+<p>but we wrote:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="color:#6a3e3e">observables </span><span style="color:#000000">= </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.mergeWith(</span><span style="color:#0000c0">rxService</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">).subscribeOn(Schedulers.</span><span style="font-style:italic;color:#000000">io</span><span style="color:#000000">()));</span></span>
+</code></pre></div>
+
+<p>Here, we used the [subscribeOn] operator on the observable [<span style="color: #0000c0">rxService</span><span style="color: #000000">.getAleas</span>]. As is often the case, the result is again an observable. The [subscribeOn] operator specifies that the observable must be executed in a thread provided by a [Scheduler]. There are several possible [Schedulers] suited to different situations. In the GUI, we’ve provided several options to see how they differ:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000100000000976D8F4B0B.png" style="display:inline-block; margin:4px;width:4.74cm;height:2.796cm;" class="odt-zoomable" data-zoom-src="images/1000000000000100000000976D8F4B0B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>This results in the following code:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">doGenerateWithRxService() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// start waiting</span></span>
+<span class="odt-code-line"><span style="color:#000000">        beginWaiting();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// request random numbers</span></span>
+<span class="odt-code-line"><span style="color:#000000">        Observable&lt;UiResponse&gt; </span><span style="color:#6a3e3e">observables </span><span style="color:#000000">= Observable.</span><span style="font-style:italic;color:#000000">empty</span><span style="color:#000000">();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">i </span><span style="color:#000000">= 0; </span><span style="color:#6a3e3e">i </span><span style="color:#000000">&lt; </span><span style="color:#0000c0">nbRequests</span><span style="color:#000000">; i++) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            UiResponse </span><span style="color:#6a3e3e">uiResponse </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">UiResponse();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">.setIdClient(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// scheduler</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">schedulerIndex </span><span style="color:#000000">= </span><span style="color:#0000c0">jComboBoxSchedulers</span><span style="color:#000000">.getSelectedIndex();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">switch </span><span style="color:#000000">(</span><span style="color:#6a3e3e">schedulerIndex</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">case</span><span style="color:#000000"> 0:</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">observables </span><span style="color:#000000">= </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.mergeWith(</span><span style="color:#0000c0">rxService</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">).subscribeOn(Schedulers.</span><span style="font-style:italic;color:#000000">io</span><span style="color:#000000">()));</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="font-weight:bold;color:#7f0055">break</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">case</span><span style="color:#000000"> 1:</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">observables </span><span style="color:#000000">= </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.mergeWith(</span><span style="color:#0000c0">rxService</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">).subscribeOn(Schedulers.</span><span style="font-style:italic;color:#000000">computation</span><span style="color:#000000">()));</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="font-weight:bold;color:#7f0055">break</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">case</span><span style="color:#000000"> 2:</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">observables </span><span style="color:#000000">= </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.mergeWith(</span><span style="color:#0000c0">rxService</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">).subscribeOn(Schedulers.</span><span style="font-style:italic;color:#000000">newThread</span><span style="color:#000000">()));</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="font-weight:bold;color:#7f0055">break</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">case</span><span style="color:#000000"> 3:</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">observables </span><span style="color:#000000">= </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.mergeWith(</span><span style="color:#0000c0">rxService</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">).subscribeOn(Schedulers.</span><span style="font-style:italic;color:#000000">trampoline</span><span style="color:#000000">()));</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="font-weight:bold;color:#7f0055">break</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">case</span><span style="color:#000000"> 4:</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">observables </span><span style="color:#000000">= </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.mergeWith(</span><span style="color:#0000c0">rxService</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">).subscribeOn(Schedulers.</span><span style="font-style:italic;color:#000000">immediate</span><span style="color:#000000">()));</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="font-weight:bold;color:#7f0055">break</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<p>Let’s revisit the code in lines 12–14. The scheduler [Schedulers.io()] assigns a new thread to each observable. If we follow the code:</p>
+<ul>
+  <li>line 5: we have an empty observable;
+  </li>
+  <li>line 13, iteration 1: <i>observables </i>is the list [observable0/thread0] (Observable <i>observable0 </i>running on thread <i>thread0</i>);
+  </li>
+  <li>line 13, iteration 2: <i>observables </i>is the list [observable0/thread0, observable1/thread1];
+  </li>
+  <li>etc...
+  </li>
+</ul>
+
+<p>Ultimately, after line 28, we have an observable resulting from the merger of [nbRequests] observables running on [nbRequests] <strong>different threads</strong>. Not all schedulers work this way, as we will see during testing.</p>
+<p>Let’s continue examining the code for calling the asynchronous service:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">doGenerateWithRxService() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// start waiting</span></span>
+<span class="odt-code-line"><span style="color:#000000">        beginWaiting();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// request random numbers</span></span>
+<span class="odt-code-line"><span style="color:#000000">        Observable&lt;UiResponse&gt; </span><span style="color:#6a3e3e">observables </span><span style="color:#000000">= Observable.</span><span style="font-style:italic;color:#000000">empty</span><span style="color:#000000">();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">i </span><span style="color:#000000">= 0; </span><span style="color:#6a3e3e">i </span><span style="color:#000000">&lt; </span><span style="color:#0000c0">nbRequests</span><span style="color:#000000">; i++) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        ...</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// observer</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">observables </span><span style="color:#000000">= </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.observeOn(SwingScheduler.</span><span style="font-style:italic;color:#000000">getInstance</span><span style="color:#000000">());</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// execute these observables</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#0000c0">subscriptions</span><span style="color:#000000">.add(</span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.subscribe(</span><span style="color:#6a3e3e">uiResponse </span><span style="color:#000000">-&gt; {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            updateUi(</span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } , </span><span style="color:#6a3e3e">th </span><span style="color:#000000">-&gt; {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">th</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            doCancel();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } , </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">::doCancel));</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+</code></pre></div>
+
+<ul>
+  <li>We have seen that when we reach line 10, we have a single observable, a merge of [nbRequests] observables that may or may not run on [nbRequests] different threads, depending on the scheduler chosen by the user;
+  </li>
+  <li>Line 10: The [observeOn] operator allows us to specify on which thread we want to retrieve the data from the observable, in this case the [nbRequests] objects of type [UiResponse]. In a Swing interface, we have no choice. Any update to the interface must be performed in the <i>event loop</i> thread. Here, the observable’s data will be displayed in a Swing JList component. The [SwingScheduler.getInstance()] thread represents the <i>event loop</i> thread. The [SwingScheduler] class does not come from the RxJava library but from the RxSwing library;
+  </li>
+  <li>when we reach line 12, the synchronous service has still not been called because the observable on line 10 does not yet have a subscriber. Lines 12–17 provide one, using the [subscribe] operator. The parameters of this operator are three lambda functions:
+    <ul>
+      <li>the first [<i>uiResponse -&gt; {updateUi(uiResponse);}</i>] takes as a parameter one of the [UiResponse] objects produced by the observable. Recall that here, we will have [nbRequests] objects of this type. The associated method, <i>updateUi </i>in this case, must process this result;
+      </li>
+      <li>the second [<i>th -&gt; {System.out.println(th);doCancel();}</i>] takes a [Throwable] type as a parameter, in this case an exception that occurred during the observable’s execution. The associated method must process this information. Here, we display it on the console (line 15) and cancel the execution, which will update certain elements of the GUI;
+      </li>
+      <li>the third [<i>this::doCancel</i>] is called when the observable signals that it has no more data to transmit. Here, the observable is the union of [nbRequests] observables. The resulting observable will indicate that it has finished when all the observables composing it have themselves signaled that they have finished their work. So when this third lambda function is executed, we have received all the data. The local method [doCancel] updates the GUI to reflect that the execution is complete;
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>The [subscriptions] variable is defined as follows:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// subscriptions to observables</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">protected </span><span style="color:#000000">List&lt;Subscription&gt; </span><span style="color:#0000c0">subscriptions </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ArrayList&lt;Subscription&gt;();</span></span>
+</code></pre></div>
+
+<p>The [Subscription] type represents a subscription, i.e., the link between a subscriber [Subscriber] and what they are observing [Observable]. We have used a list of subscriptions here, although in this example there is only one. The local method [doCancel], executed when the observable signals that it has no more data to transmit, is as follows:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doCancel() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// End waiting</span></span>
+<span class="odt-code-line"><span style="color:#000000">        endWaiting();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// if there are subscriptions</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#0000c0">jCheckBoxRxSwing</span><span style="color:#000000">.isSelected() &amp;&amp; </span><span style="color:#0000c0">subscriptions </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#0000c0">subscriptions</span><span style="color:#000000">.forEach(Subscription::unsubscribe);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>Line 7 unsubscribes all subscribers from the observable;
+  </li>
+</ul>
+
+<p>From this brief explanation, we can take away the following key points:</p>
+<ul>
+  <li>the type [Observable] denotes a stream of values, which are pushed one by one to subscribers or observers;
+  </li>
+  <li>the [Subscriber] type denotes a subscriber of the [Observable] type;
+  </li>
+  <li>the [Subscription] type denotes a subscription, i.e., the link between a [Subscriber] and an [Observable];
+  </li>
+  <li>the [Observable] type supports operators [<i>mergeWith, empty, subscribeOn, observeOn, ...</i>], most of which produce observables. These operators are used to <b>configure </b>the observable <b>before it runs</b>: 
+    <ul>
+      <li>what to observe;
+      </li>
+      <li>the thread on which the observable runs;
+      </li>
+      <li>the thread on which the subscriber receives data from the observable;
+      </li>
+    </ul>
+  </li>
+  <li>There are two types of observables: [<b>cold</b>] and [hot]. A <b>cold</b> observable is fully executed for each new subscriber. If each execution produces the same data, each new subscriber receives the same data as the previous one. A <b>hot</b> observable generally produces data continuously. When a subscriber subscribes, they receive the data emitted from the time of their subscription. They do not receive data that may have been emitted previously. In our example, the observable is <b>cold</b>: it is fully re-executed for each new subscriber. What is actually executed in our example? To find out, we need to go back to the definition of the observed observable:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#646464">@Override</span></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Observable&lt;UiResponse&gt; getAleas(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">, UiResponse </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#000000">Observable.</span><span style="font-style:italic;color:#000000">create</span><span style="color:#000000">(</span><span style="color:#6a3e3e">subscriber </span><span style="color:#000000">-&gt; {</span></span>
+<span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">.setServiceResponse(</span><span style="color:#0000c0">service</span><span style="color:#000000">.getAleas(</span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">));</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000">.onNext(</span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(Exception </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000">.onError(</span><span style="color:#6a3e3e">e</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000">.onCompleted();</span></span>
+<span class="odt-code-line"><span style="color:#000000">      }</span></span>
+<span class="odt-code-line"><span style="color:#000000">    });</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<p>For each new subscriber, the lambda function, which is a parameter of the [Observable.create] method (line 3), is re-executed. Therefore, lines 4–11 are executed for each new subscriber [subscriber];</p>
+<p><a id="refheading194761002124660"></a></p>
+<h2 id="28-testing-asynchronous-calls">2.8. <span style="color: #4f81bd"><strong>Testing Asynchronous Calls</strong></span></h2>
+<p>We start by demonstrating the effect of the different schedulers available. To do this, we use the following parameters:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002E6000001E909429A6C.png" style="display:inline-block; margin:4px;width:9.811cm;height:6.466cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E909429A6C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>We set [1-2] to small values so that even if the requests are executed on the same thread, we still don’t have to wait too long.</p>
+<p><a id="refheading375671026374387"></a></p>
+<h3 id="281-with-the-schedulersio-scheduler">2.8.1. <span style="color: #4f81bd"><strong>with the [Schedulers.io] scheduler</strong></span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002E6000001E9324768EB.png" style="display:inline-block; margin:4px;width:13.741cm;height:9.056cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9324768EB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>The following points can be noted:</p>
+<ul>
+  <li>the responses are received in an order that does not match the order of the requests (see <i>idClient</i>);
+  </li>
+  <li>each request ran in a different thread;
+  </li>
+  <li>the GUI is no longer frozen this time:
+    <ul>
+      <li>you can switch between tabs;
+      </li>
+      <li>we see the data coming in;
+      </li>
+      <li>there is no time to see the [Cancel] button because execution is too fast. We will highlight this in another test;
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p><a id="refheading375691026374387"></a></p>
+<h3 id="282-with-the-schedulerscomputation-scheduler">2.8.2. <span style="color: #4f81bd"><strong>with the [Schedulers.computation] scheduler</strong></span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002E6000001E9F9835147.png" style="display:inline-block; margin:4px;width:13.741cm;height:9.056cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9F9835147.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>The following points can be noted:</p>
+<ul>
+  <li>the responses are received in an order that does not match the order of the requests (see idClient);
+  </li>
+  <li>the requests were executed in 8 threads;
+  </li>
+  <li>thread #3 was used for requests 8 and 0;
+  </li>
+  <li>thread #4 was used for requests 9 and 1;
+  </li>
+  <li>the other requests each had a different thread;
+  </li>
+</ul>
+
+<p>The scheduler [Schedulers.computation] uses as many threads as there are cores on the machine being used. This information is obtained via the expression [<em>Runtime.getRuntime().availableProcessors()</em>].</p>
+<p><a id="refheading375711026374387"></a></p>
+<h3 id="283-with-the-schedulersnewthread-scheduler">2.8.3. <span style="color: #4f81bd"><strong>with the [Schedulers.newThread] scheduler</strong></span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002E6000001E9B2CF1823.png" style="display:inline-block; margin:4px;width:13.741cm;height:9.056cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9B2CF1823.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>The behavior is similar to that of the [Schedulers.io] scheduler.</p>
+<p><a id="refheading375731026374387"></a></p>
+<h3 id="284-with-the-schedulers-schedulerstrampoline-schedulersimmediate">2.8.4. <span style="color: #4f81bd"><strong>with the schedulers [Schedulers.trampoline, Schedulers.immediate]</strong></span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002E6000001E9520BE310.png" style="display:inline-block; margin:4px;width:13.741cm;height:9.056cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9520BE310.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>The behavior is <strong>synchronous</strong>. All requests are executed on the <em>event loop</em> thread. This result should not be generalized; rather, it simply means that in this specific example, both schedulers operated synchronously.</p>
+<p><a id="refheading104088374082361"></a></p>
+<h2 id="29-edge-cases">2.9. <span style="color: #4f81bd"><strong>Edge cases</strong></span></h2>
+<p>In this example, we will work with schedulers that support asynchronous operation. First, we increase the number of requests to 100 using the [Schedulers.computation] scheduler, which runs on 8 threads here. We obtain the following result:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002E6000001E9751443A1.png" style="display:inline-block; margin:4px;width:13.741cm;height:9.056cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9751443A1.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>in [1], the [Cancel] button is present and usable (asynchronous operation);
+  </li>
+</ul>
+
+<p>Now, let’s let the execution run to completion:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002E6000001E90BB9CC1A.png" style="display:inline-block; margin:4px;width:13.741cm;height:9.056cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E90BB9CC1A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>We see in [2] that executing the 100 requests took about 4 seconds (across 8 threads).</p>
+<p>Now, let’s run these same 100 requests using the [Schedulers.newThread] scheduler, which executes each request on a separate thread:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002E6000001E9586AD45E.png" style="display:inline-block; margin:4px;width:13.741cm;height:9.056cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9586AD45E.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>In [1], we see that executing the 100 requests (across 100 threads) took half a second. This is therefore significantly faster than with the [Schedulers.computation] scheduler.</p>
+<p>Now, let’s make 800 requests under the same conditions, still using the [Schedulers.newThread] scheduler. We get the following results:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002E6000001E9B2E24017.png" style="display:inline-block; margin:4px;width:13.741cm;height:9.056cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9B2E24017.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>The 800 requests are executed in about 1 second.</p>
+<p>When we increase this number (beyond 2,500 requests on my machine—executed in 1.5 seconds—this number is, of course, highly dependent on the runtime environment), we eventually get the following exception:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000010800000076BC601725.png" style="display:inline-block; margin:4px;width:4.89cm;height:2.185cm;" class="odt-zoomable" data-zoom-src="images/100000000000010800000076BC601725.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>We therefore have a stack overflow. Tests show that the behavior of the [Schedulers.newThread] scheduler is not deterministic. You may encounter the previous exception, run new tests, then return to the configuration that caused the exception and no longer encounter it.</p>
+<p><a id="refheading104090374082361"></a></p>
+<h2 id="210-conclusion">2.10. <span style="color: #4f81bd"><strong>Conclusion</strong></span></h2>
+<p>We have demonstrated an example of using the Rx library. Let’s summarize what we’ve learned:</p>
+<p>We started with the following architecture:</p>
+<p><img src="images/10000000000003680000015623D3D1A0.png" style="width:11.531cm;height:4.523cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
+<ul>
+  <li>in [4], the [swing] layer made synchronous calls to the [service] layer;
+  </li>
+  <li>in [5], the [swing] layer made asynchronous calls to the [rxService] layer, which in turn made a synchronous call [6] to the [service] layer;
+  </li>
+</ul>
+
+<p>The first thing we saw was that the Rx library made it easy to create the asynchronous [rxService] interface from the synchronous [service] interface (see Section<a href="#refheading36591510222748"><u><span style="color: #0563c1"> 2.4</span></u></a>). This is an important lesson because it means that we can easily evolve a synchronous application into an asynchronous one.</p>
+<p>In the [swing] layer, two separate methods were written:</p>
+<ul>
+  <li>one to make synchronous calls to the service (see section<a href="#refheading36591510222748"><u><span style="color: #0563c1"> 2.4</span></u></a>);
+  </li>
+  <li>the other to make asynchronous calls to it (see section<a href="#refheading36611510222748"><u><span style="color: #0563c1"> 2.7</span></u></a>);
+  </li>
+</ul>
+
+<p>Writing asynchronous calls has proven to be significantly more complex than writing synchronous calls. Nevertheless, those who have worked with concurrent programming involving multiple threads that need to be synchronized will find that the Rx solution is simpler to write and avoids all the difficult problems of synchronization and inter-thread communication. In this article, we have highlighted the following key points:</p>
+<ul>
+  <li>the [Observable] type denotes a stream of events (values) that may (but need not) be <b>asynchronous </b>and that can be observed;
+  </li>
+  <li>the [Subscriber] type denotes a subscriber to an [Observable] type;
+  </li>
+  <li>the [Subscription] type denotes a subscription, i.e., the link between a [Subscriber] and an [Observable];
+  </li>
+  <li>the [Observable] type supports operators [<i>mergeWith, empty, subscribeOn, observeOn, ...</i>] that mostly produce observables. These operators are used to <b>configure </b>the observable <b>before it runs</b>: 
+    <ul>
+      <li>what to observe;
+      </li>
+      <li>the thread on which the observable runs;
+      </li>
+      <li>the thread on which the subscriber receives data from the observable;
+      </li>
+    </ul>
+  </li>
+  <li>there are two types of observables: [cold] and [hot]. A <b>cold</b> observable is fully executed for each new subscriber. If each execution produces the same data, each new subscriber receives the same data as the previous one. A <b>hot</b> observable generally produces data continuously. When a subscriber subscribes, they receive the data emitted from the time of their subscription. They do not receive any data that may have been emitted previously. In our example, the observable is <b>cold</b>: it is fully re-executed for each new subscriber.
+  </li>
+</ul>
+
+<p>Now that we’ve seen an example demonstrating the value of the Rx library, we’ll explore it in more detail.</p>
+<p>The Rx library has many methods with generic parameters in their signatures. We’ll briefly review these signatures (section<a href="#refheading2073011760159442"><u><span style="color: #0563c1"> 3</span></u></a>). The parameters of these methods are mostly functional interfaces (Java 8), i.e., interfaces with only a single method. The actual parameters must therefore be instances of these interfaces. Before Java 8, it was common practice to implement an interface using an anonymous class. With Java 8, if the interface is a functional interface, it is more concise to implement it using a lambda function. We will therefore introduce these (Section<a href="#refheading2073031760159442"><u><span style="color: #0563c1"> 4</span></u></a>). Once this has been done, we will introduce the [Stream] class (Section<a href="#refheading173491349222571"><u><span style="color: #0563c1"> 5</span></u></a>), which allows you to process Java collections using lambda functions. This class is interesting because RxJava’s [Observable] class borrows:</p>
+<ul>
+  <li>certain methods;
+  </li>
+  <li>the same way of chaining methods together to process the same observable;
+  </li>
+</ul>
+
+<p>We will then introduce the functional interfaces specific to the RxJava library (section<a href="#refheading2073051760159442"><u><span style="color: #0563c1"> 6</span></u></a>). We will continue with the main elements of the Rx library [Observable, Subscriber, Subscription, operators] (section<a href="#refheading2073071760159442"><u><span style="color: #0563c1"> 7</span></u></a>). The [Observable] class has dozens of operators that are themselves overloaded multiple times. This initially creates significant complexity because these operators and their overloads sometimes differ by only a single detail, and it is difficult, without experience, to know which operator to use. We will present only a limited number of operators, and most of the time we will ignore their overloads.</p>
+<p>The entire previous section will be covered using the RxJava library in simple console applications. Once we have mastered the RxJava library, we will use it in two types of graphical applications:</p>
+<ul>
+  <li>in Section<a href="#refheading2073091760159442"><u><span style="color: #0563c1"> 8</span></u></a>, we will revisit the example Swing application to explore it in greater detail. We will then use the RxSwing library;
+  </li>
+  <li>in Section<a href="#refheading2073111760159442"><u><span style="color: #0563c1"> 9,</span></u></a> we will create an Android application using the RxAndroid library;
+  </li>
+</ul>
+
+<p>Once all this is done, the reader will have the tools to stand on their own two feet. It will likely take some time before they can use the Rx library intuitively. I found this library particularly interesting. However, I found it complex to understand, and the learning curve was steep. I hope this document will shorten that learning curve for the reader. It seems to me that it’s well worth the effort.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://tahe.developpez.com" target="_blank">
+          https://tahe.developpez.com
+        </a>
+        <br>
+        This tutorial written by <strong>Serge Tahé</strong> is made available to the public under the terms of the
+<em>Creative Commons Attribution – Non-Commercial –
+ShareAlike 3.0 Unported</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
