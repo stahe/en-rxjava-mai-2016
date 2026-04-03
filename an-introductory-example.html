@@ -423,6 +423,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#24-the-synchronous-call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. The synchronous call
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-testing-synchronous-calls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5. Testing synchronous calls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#26-the-asynchronous-interface-and-its-implementation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -894,13 +916,10 @@
   <li>line 4: the wait time observed by the service before returning its result;
   </li>
   <li>line 8: the service&#x27;s execution thread;
-<a id="refheading36591510222748"></a>
-
-## 2.4. <span style="color: #4f81bd">**The synchronous call**</span>
-
   </li>
 </ul>
-
+<p><a id="refheading36591510222748"></a></p>
+<h2 id="24-the-synchronous-call">2.4. <span style="color: #4f81bd"><strong>The synchronous call</strong></span></h2>
 <p><img src="images/10000000000003680000015623D3D1A0.png" style="width:11.531cm;height:4.523cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
 <p>We will now detail the synchronous call [4] made by the [swing] layer to the [1] service:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -972,13 +991,10 @@
   <li>line 8: the thread displaying this response. As mentioned, this will always be the <i>event loop</i> thread;
   </li>
   <li>lines 10 and 12: the time of the request and the time of the response;
-<a id="refheading104084374082361"></a>
-
-## 2.5. <span style="color: #4f81bd">**Testing synchronous calls**</span>
-
   </li>
 </ul>
-
+<p><a id="refheading104084374082361"></a></p>
+<h2 id="25-testing-synchronous-calls">2.5. <span style="color: #4f81bd"><strong>Testing synchronous calls</strong></span></h2>
 <p>We run the following configuration:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002E6000001E9C98F6240.png" style="display:inline-block; margin:4px;width:12.668cm;height:8.348cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9C98F6240.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 

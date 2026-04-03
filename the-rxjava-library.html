@@ -586,6 +586,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#72-execution-thread-observation-thread" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Execution thread, observation thread
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.2. Execution thread, observation thread">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#721-example-06-observable-and-observer-in-a-thread-other-than-main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2.1. Example-06: Observable and observer in a thread other than [main]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#722-example-07-observable-and-observer-in-two-different-threads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2.2. Example-07: Observable and observer in two different threads
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#73-predefined-observables" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -613,6 +652,17 @@
     <span class="md-ellipsis">
       
         7.3.2. Example-09: the Observable.[interval, take, doNext] methods
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#733-examples-1012-the-observableerror-empty-never-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3.3. Examples-10/12: the Observable.[error, empty, never] methods
       
     </span>
   </a>
@@ -676,6 +726,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#752-example-15-concatenating-two-observables-with-observableconcat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5.2. Example-15: Concatenating two observables with [Observable.concat]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#753-example-16-combining-two-observables-with-observablezip" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -708,6 +769,34 @@
   
 </li>
         
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#76-processing-chain-for-an-observable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6. Processing chain for an observable
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.6. Processing chain for an observable">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#761-example-19-transforming-an-observable-with-observablemap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6.1. Example-19: transforming an observable with [Observable.map]
+      
+    </span>
+  </a>
+  
+</li>
+        
           <li class="md-nav__item">
   <a href="#762-example-20-filtering-an-observable-with-observablefilter" class="md-nav__link">
     <span class="md-ellipsis">
@@ -724,6 +813,17 @@
     <span class="md-ellipsis">
       
         7.6.3. Example-21: transforming an observable with [Observable.flatMap]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#764-examples-22-other-methods-of-the-observable-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6.4. Examples-22: Other Methods of the [Observable] Class
       
     </span>
   </a>
@@ -1438,17 +1538,12 @@
   <li>lines 3, 5: element 1 was emitted approximately 400 ms after element 0;
   </li>
   <li>lines 5, 7: element 2 was emitted approximately 300 ms after element 1;
-<a id="refheading6049728728908"></a>
-
-## 7.2. <span style="color: #4f81bd">**Execution thread, observation thread**</span>
-
-<a id="refheading104132374082361"></a>
-
-### 7.2.1. <span style="color: #4f81bd">**Example-06: Observable and observer in a thread other than [main]**</span>
-
   </li>
 </ul>
-
+<p><a id="refheading6049728728908"></a></p>
+<h2 id="72-execution-thread-observation-thread">7.2. <span style="color: #4f81bd"><strong>Execution thread, observation thread</strong></span></h2>
+<p><a id="refheading104132374082361"></a></p>
+<h3 id="721-example-06-observable-and-observer-in-a-thread-other-than-main">7.2.1. <span style="color: #4f81bd"><strong>Example-06: Observable and observer in a thread other than [main]</strong></span></h3>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000D3000000E702EB10EC.png" style="display:inline-block; margin:4px;width:3.911cm;height:4.283cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D3000000E702EB10EC.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>We refactor the previous example as follows [<strong>Example06</strong>]:</p>
@@ -1590,13 +1685,10 @@
   <li>lines 4–11: we observe the behavior seen previously between the observable and its observer, but everything now takes place in the [RxComputationThreadPool-1] thread;
   </li>
   <li>lines 12-13: the observer has lowered the barrier (line 48 of the code) and the thread [RxComputationThreadPool-1] has terminated. The thread [main] takes control and displays two messages;
-<a id="refheading104134374082361"></a>
-
-### 7.2.2. <span style="color: #4f81bd">**Example-07: Observable and observer in two different threads**</span>
-
   </li>
 </ul>
-
+<p><a id="refheading104134374082361"></a></p>
+<h3 id="722-example-07-observable-and-observer-in-two-different-threads">7.2.2. <span style="color: #4f81bd"><strong>Example-07: Observable and observer in two different threads</strong></span></h3>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000D3000000E702EB10EC.png" style="display:inline-block; margin:4px;width:3.911cm;height:4.283cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D3000000E702EB10EC.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>We modify the previous example as follows:</p>
@@ -2086,13 +2178,10 @@
   <li><span style="color: #000000">lines 3, 7, and 11: we see that the emission interval is approximately 500 ms;</span>
   </li>
   <li><span style="color: #000000">the two observers are indeed on two different threads even though the observable had not been configured to run with a specific scheduler. This is the default behavior of the [Observable.interval] observable that we see here;</span>
-<a id="refheading104138374082361"></a>
-
-### 7.3.3. <span style="color: #4f81bd">**Examples-10/12: the Observable.[error, empty, never] methods**</span>
-
   </li>
 </ul>
-
+<p><a id="refheading104138374082361"></a></p>
+<h3 id="733-examples-1012-the-observableerror-empty-never-methods">7.3.3. <span style="color: #4f81bd"><strong>Examples-10/12: the Observable.[error, empty, never] methods</strong></span></h3>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000800000006AFC1227B7.png" style="display:inline-block; margin:4px;width:2.371cm;height:1.963cm;" class="odt-zoomable" data-zoom-src="images/10000000000000800000006AFC1227B7.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000CF0000009893812531.png" style="display:inline-block; margin:4px;width:3.829cm;height:2.812cm;" class="odt-zoomable" data-zoom-src="images/10000000000000CF0000009893812531.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>From now on, we will be more concise in our illustrations of the methods of the [Observable] class. The previous code was as follows:</p>
@@ -2687,13 +2776,10 @@
   <li><span style="color: #000000">lines 9–11: we see that the observer observes elements from both processes [process1] (line 5) and [process2] (lines 6, 7) even though neither has finished (there is mixing);</span>
   </li>
   <li><span style="color: #000000">process [process12] terminates (line 17) when both processes, </span><i><span style="color: #000000">process1 </span></i><span style="color: #000000">and </span><i><span style="color: #000000">process2, </span></i><span style="color: #000000">have finished;</span>
-<a id="refheading104144374082361"></a>
-
-### 7.5.2. <span style="color: #4f81bd">**<span style="color: #000000">Example-15: Concatenating two observables with [Observable.concat]</span>**</span>
-
   </li>
 </ul>
-
+<p><a id="refheading104144374082361"></a></p>
+<h3 id="752-example-15-concatenating-two-observables-with-observableconcat">7.5.2. <span style="color: #4f81bd"><strong><span style="color: #000000">Example-15: Concatenating two observables with [Observable.concat]</span></strong></span></h3>
 <p><span style="color: #000000">We will now examine the following code:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">dvp.rxjava.observables.examples;</span></span>
@@ -3023,17 +3109,12 @@
   <li><span style="color: #000000">line 4: </span><i><span style="color: #000000">process2</span></i><span style="color: #000000"> is the first to emit;</span>
   </li>
   <li><span style="color: #000000">Lines 8, 12: </span><i><span style="color: #000000">process12 </span></i><span style="color: #000000">emits all elements emitted by </span><i><span style="color: #000000">process2 </span></i><span style="color: #000000">(lines 4, 11);</span>
-<a id="refheading6050528728908"></a>
-
-## 7.6. <span style="color: #4f81bd">**Processing chain for an observable**</span>
-
-<a id="refheading104152374082361"></a>
-
-### 7.6.1. <span style="color: #4f81bd">**<span style="color: #000000">Example-19: transforming an observable with [Observable.map]</span>**</span>
-
   </li>
 </ul>
-
+<p><a id="refheading6050528728908"></a></p>
+<h2 id="76-processing-chain-for-an-observable">7.6. <span style="color: #4f81bd"><strong>Processing chain for an observable</strong></span></h2>
+<p><a id="refheading104152374082361"></a></p>
+<h3 id="761-example-19-transforming-an-observable-with-observablemap">7.6.1. <span style="color: #4f81bd"><strong><span style="color: #000000">Example-19: transforming an observable with [Observable.map]</span></strong></span></h3>
 <p><span style="color: #000000">In the previous examples, we examined various combinations of two observables into a third observable. We now present static methods of the [Observable] class that allow for transformation, filtering, and aggregation operations on an observable. Here we will find methods analogous to those of the [Stream] class studied in Section</span><a href="#refheading173491349222571"><u><span style="color: #0563c1"> 5</span></u></a><span style="color: #000000">.</span></p>
 <p><span style="color: #000000">Our first example will be as follows:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -3554,13 +3635,10 @@
   <li><span style="color: #000000">line 15: the observer receives element #0 emitted by the second </span><i><span style="color: #000000">process2</span></i><span style="color: #000000"> observable on line 13. The story does not explain why it did not previously receive elements 1 and 2 emitted by the first </span><i><span style="color: #000000">process2</span></i><span style="color: #000000"> observable on lines 7 and 8. In any case, the first </span><i><span style="color: #000000">process2</span></i><span style="color: #000000"> observable is abandoned;</span>
   </li>
   <li><span style="color: #000000">in the end, the observer sees only 4 elements (lines 14, 15, 17, 20) instead of the 6 that were emitted;</span>
-<a id="refheading104158374082361"></a>
-
-### 7.6.4. <span style="color: #4f81bd">**<span style="color: #000000">Examples-22: Other Methods of the [Observable] Class</span>**</span>
-
   </li>
 </ul>
-
+<p><a id="refheading104158374082361"></a></p>
+<h3 id="764-examples-22-other-methods-of-the-observable-class">7.6.4. <span style="color: #4f81bd"><strong><span style="color: #000000">Examples-22: Other Methods of the [Observable] Class</span></strong></span></h3>
 <p><span style="color: #000000">The [Observable] class includes many methods from the [Stream] class that work in a similar way. Here are a few of them. We will simply provide the code and its results.</span></p>
 <p><span style="color: #000000">[Example22a - </span><strong><span style="color: #000000">take=limit</span></strong><span style="color: #000000">]</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
