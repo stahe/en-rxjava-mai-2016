@@ -730,9 +730,9 @@
 
 
 <p><a id="refheading2073091760159442"></a></p>
-<h1 id="8-rxjava-in-the-swing-environment">8. <span style="color: #365f91"><strong><span style="color: #000000">RxJava in the Swing Environment</span></strong></span></h1>
+<h1 id="8-rxjava-in-the-swing-environment">8. <span style="color: #000000">RxJava in the Swing Environment</span></h1>
 <p><a id="refheading104170374082361"></a></p>
-<h2 id="81-introduction">8.1. <span style="color: #4f81bd"><strong><span style="color: #000000">Introduction</span></strong></span></h2>
+<h2 id="81-introduction">8.1. <span style="color: #000000">Introduction</span></h2>
 <p><span style="color: #000000">Here, we will revisit the Swing application presented in Section</span><a href="#refheading51101774887325"><u><span style="color: #0563c1"> 2</span></u></a><span style="color: #000000">. </span></p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000010200000106D68BC268.png" style="display:inline-block; margin:4px;width:4.78cm;height:4.854cm;" class="odt-zoomable" data-zoom-src="images/100000000000010200000106D68BC268.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
@@ -740,27 +740,27 @@
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000E700000145BFD7B82F.png" style="display:inline-block; margin:4px;width:4.279cm;height:6.02cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E700000145BFD7B82F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">buildscript {</span></span>
-<span class="odt-code-line"><span style="color:#000000">    repositories {</span></span>
-<span class="odt-code-line"><span style="color:#000000">        mavenCentral()</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">buildscript {</span>
+<span class="odt-code-line">    repositories {</span>
+<span class="odt-code-line">        mavenCentral()</span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 <span class="odt-code-line"><span style="color:#000000">apply </span><span style="color:#008000">plugin</span><span style="color:#000000">: </span><span style="color:#008000">&#x27;java&#x27;</span></span>
-<span class="odt-code-line"><span style="color:#000000">jar {</span></span>
+<span class="odt-code-line">jar {</span>
 <span class="odt-code-line"><span style="color:#000000">    baseName = </span><span style="color:#008000">&#x27;examples-01&#x27;</span></span>
 <span class="odt-code-line"><span style="color:#008000">    </span><span style="color:#000000">version = </span><span style="color:#008000">&#x27;0.0.1-SNAPSHOT&#x27;</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
-<span class="odt-code-line"><span style="color:#000000">repositories {</span></span>
-<span class="odt-code-line"><span style="color:#000000">    mavenCentral()</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
-<span class="odt-code-line"><span style="color:#000000">dependencies {</span></span>
+<span class="odt-code-line">}</span>
+<span class="odt-code-line">repositories {</span>
+<span class="odt-code-line">    mavenCentral()</span>
+<span class="odt-code-line">}</span>
+<span class="odt-code-line">dependencies {</span>
 <span class="odt-code-line"><span style="color:#000000">    compile(</span><span style="font-weight:bold;color:#008000">&#x27;io.reactivex:rxswing:0.25.</span><span style="color:#008000">0&#x27;</span><span style="color:#000000">)</span></span>
 <span class="odt-code-line"><span style="color:#000000">    compile(</span><span style="color:#008000">&#x27;io.reactivex:rxjava:1.1.3&#x27;</span><span style="color:#000000">)</span></span>
 <span class="odt-code-line"><span style="color:#000000">    compile(</span><span style="color:#008000">&#x27;com.fasterxml.jackson.core:jackson-databind:2.7.3&#x27;</span><span style="color:#000000">)</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 <span class="odt-code-line"><span style="color:#000000">task wrapper(</span><span style="color:#008000">type</span><span style="color:#000000">: Wrapper) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    gradleVersion = </span><span style="color:#008000">&#x27;2.9&#x27;</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -785,7 +785,7 @@
 <p><span style="color: #000000">where the scheduler [Schedulers.computation()] can be replaced by another scheduler depending on the use case.</span></p>
 <p><span style="color: #000000">The reader is invited to reread paragraph</span><a href="#refheading51101774887325"><u><span style="color: #0563c1"> 2</span></u></a><span style="color: #000000">. They now have the knowledge to fully understand it.</span></p>
 <p><a id="refheading104172374082361"></a></p>
-<h2 id="82-the-code-structure">8.2. <span style="color: #4f81bd"><strong><span style="color: #000000">The code structure</span></strong></span></h2>
+<h2 id="82-the-code-structure">8.2. <span style="color: #000000">The code structure</span></h2>
 <p><span style="color: #000000">The code implements the following architecture:</span></p>
 <p><img src="images/10000000000003680000015623D3D1A0.png" style="width:11.531cm;height:4.523cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
 <p><span style="color: #000000">The IntelliJ IDEA project implementing this architecture is as follows:</span></p>
@@ -798,7 +798,7 @@
   </li>
 </ul>
 <p><a id="refheading104174374082361"></a></p>
-<h2 id="83-running-the-project">8.3. <span style="color: #4f81bd"><strong>Running the project</strong></span></h2>
+<h2 id="83-running-the-project">8.3. <span style="color: #4f81bd">Running the project</span></h2>
 <p><span style="color: #000000">To run the project in IntelliJ IDEA, follow these steps:</span></p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000022B000001C9C401E0D0.png" style="display:inline-block; margin:4px;width:10.28cm;height:8.465cm;" class="odt-zoomable" data-zoom-src="images/100000000000022B000001C9C401E0D0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
@@ -817,7 +817,7 @@
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// the numbers are generated after a delay of delay milliseconds,</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// where [delay] is itself a random number in the interval [minDelay, maxDelay]</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">ServiceResponse getRandom(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p><span style="color: #000000">The [ServiceResponse] type of the service response is as follows:</span></p>
@@ -840,7 +840,7 @@
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">ServiceResponse() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#3f7f5f">// execution thread</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#0000c0">executedOn </span><span style="color:#000000">= Thread.</span><span style="font-style:italic;color:#000000">currentThread</span><span style="color:#000000">().getName();</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">ServiceResponse(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">delay</span><span style="color:#000000">, List&lt;Integer&gt; </span><span style="color:#6a3e3e">aleas</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#3f7f5f">// local constructor</span></span>
@@ -848,11 +848,11 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// other initializations</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">delay </span><span style="color:#000000">= </span><span style="color:#6a3e3e">delay</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">aleas </span><span style="color:#000000">= </span><span style="color:#6a3e3e">aleas</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// getters and setters</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p><span style="color: #000000">The [IService] interface is implemented by the following [Service] class:</span></p>
@@ -876,35 +876,35 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">a </span><span style="color:#000000">&lt; 0) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#6a3e3e">messages</span><span style="color:#000000">.add(</span><span style="color:#2a00ff">&quot;The number a from the generation interval [a,b] must be greater than 0&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#6a3e3e">error </span><span style="color:#000000">|= 2;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">a </span><span style="color:#000000">&gt;= </span><span style="color:#6a3e3e">b</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#6a3e3e">messages</span><span style="color:#000000">.add(</span><span style="color:#2a00ff">&quot;In the generation interval [a,b], a must be less than b&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#6a3e3e">error </span><span style="color:#000000">|= 4;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">minCount </span><span style="color:#000000">&lt; 0) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#6a3e3e">messages</span><span style="color:#000000">.add(</span><span style="color:#2a00ff">&quot;The minimum number in the [min, count] interval of generated values must be greater than 0&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#6a3e3e">error </span><span style="color:#000000">|= 16;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">minCount </span><span style="color:#000000">&gt; </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#6a3e3e">messages</span><span style="color:#000000">.add(</span><span style="color:#2a00ff">&quot;In the interval [min, count] of the number of generated values, min must be less than or equal to max&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#6a3e3e">error </span><span style="color:#000000">|= 32;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">minDelay </span><span style="color:#000000">&lt; 0) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#6a3e3e">messages</span><span style="color:#000000">.add(</span><span style="color:#2a00ff">&quot;The minimum value in the [min, count] range of the wait time must be greater than 0&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#6a3e3e">error </span><span style="color:#000000">|= 64;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">minCount </span><span style="color:#000000">&gt; </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#6a3e3e">messages</span><span style="color:#000000">.add(</span><span style="color:#2a00ff">&quot;In the interval [min, count] of the timeout, min must be less than or equal to max&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#6a3e3e">error </span><span style="color:#000000">|= 128;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">maxDelay </span><span style="color:#000000">&gt; 5000) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#6a3e3e">messages</span><span style="color:#000000">.add(</span><span style="color:#2a00ff">&quot;The wait time in milliseconds before generating numbers must be in the range [0,5000]&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#6a3e3e">error </span><span style="color:#000000">|= 256;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// errors?</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(!</span><span style="color:#6a3e3e">messages</span><span style="color:#000000">.isEmpty()) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">throw new </span><span style="color:#000000">AleasException(String.</span><span style="font-style:italic;color:#000000">join</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot; [---] &quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">messages</span><span style="color:#000000">), </span><span style="color:#6a3e3e">error</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// random number generator</span></span>
 <span class="odt-code-line"><span style="color:#000000">    Random </span><span style="color:#6a3e3e">random </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Random();</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// wait?</span></span>
@@ -914,19 +914,19 @@
 <span class="odt-code-line"><span style="color:#000000">        Thread.</span><span style="font-style:italic;color:#000000">sleep</span><span style="color:#000000">(</span><span style="color:#6a3e3e">delay</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(InterruptedException </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">throw new </span><span style="color:#000000">AleasException(String.</span><span style="font-style:italic;color:#000000">format</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;[%s : %s]&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">e</span><span style="color:#000000">.getClass().getName(), </span><span style="color:#6a3e3e">e</span><span style="color:#000000">.getMessage()), 1024);</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">      }</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// generate result</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">count </span><span style="color:#000000">= </span><span style="color:#6a3e3e">minCount </span><span style="color:#000000">+ </span><span style="color:#6a3e3e">random</span><span style="color:#000000">.nextInt(</span><span style="color:#6a3e3e">maxCount </span><span style="color:#000000">- </span><span style="color:#6a3e3e">minCount </span><span style="color:#000000">+ 1);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    List&lt;Integer&gt; </span><span style="color:#6a3e3e">numbers </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ArrayList&lt;&gt;();</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">i </span><span style="color:#000000">= 0; </span><span style="color:#6a3e3e">i </span><span style="color:#000000">&lt; </span><span style="color:#6a3e3e">count</span><span style="color:#000000">; i++) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.add(</span><span style="color:#6a3e3e">a </span><span style="color:#000000">+ </span><span style="color:#6a3e3e">random</span><span style="color:#000000">.nextInt(</span><span style="color:#6a3e3e">b </span><span style="color:#000000">- </span><span style="color:#6a3e3e">a </span><span style="color:#000000">+ 1));</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// return result</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return new </span><span style="color:#000000">ServiceResponse(</span><span style="color:#6a3e3e">delay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p><span style="color: #000000">The exception class [AleasException] used by the service is as follows:</span></p>
@@ -941,26 +941,26 @@
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// constructors</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">AleasException() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">AleasException(String </span><span style="color:#6a3e3e">detailMessage</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">code</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">super</span><span style="color:#000000">(</span><span style="color:#6a3e3e">detailMessage</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">code </span><span style="color:#000000">= </span><span style="color:#6a3e3e">code</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">AleasException(Throwable </span><span style="color:#6a3e3e">throwable</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">code</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">super</span><span style="color:#000000">(</span><span style="color:#6a3e3e">throwable</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">code </span><span style="color:#000000">= </span><span style="color:#6a3e3e">code</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">AleasException(String </span><span style="color:#6a3e3e">detailMessage</span><span style="color:#000000">, Throwable </span><span style="color:#6a3e3e">throwable</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">code</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">super</span><span style="color:#000000">(</span><span style="color:#6a3e3e">detailMessage</span><span style="color:#000000">, </span><span style="color:#6a3e3e">throwable</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">code </span><span style="color:#000000">= </span><span style="color:#6a3e3e">code</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// getters and setters</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -970,7 +970,7 @@
   </li>
 </ul>
 <p><a id="refheading104176374082361"></a></p>
-<h2 id="85-the-asynchronous-service">8.5. <span style="color: #4f81bd"><strong><span style="color: #000000">The asynchronous service</span></strong></span></h2>
+<h2 id="85-the-asynchronous-service">8.5. <span style="color: #000000">The asynchronous service</span></h2>
 <p><img src="images/100000000000036800000156568B96A0.png" style="width:11.531cm;height:4.523cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000036800000156568B96A0.png" /></p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000102000001066C9809D8.png" style="display:inline-block; margin:4px;width:4.78cm;height:4.854cm;" class="odt-zoomable" data-zoom-src="images/1000000000000102000001066C9809D8.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
@@ -987,7 +987,7 @@
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// the numbers are generated after a delay of delay milliseconds,</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// where [delay] is itself a random number in the interval [minDelay, maxDelay]</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="font-weight:bold;color:#ff0000">Observable&lt;UiResponse&gt; </span><span style="color:#000000">getRandom(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">, UiResponse </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1024,17 +1024,17 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#0000c0">observedOn </span><span style="color:#000000">= Thread.</span><span style="font-style:italic;color:#000000">currentThread</span><span style="color:#000000">().getName();</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// request time</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#0000c0">requestAt </span><span style="color:#000000">= getTimeStamp();</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// private methods</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">String getTimeStamp() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return new </span><span style="color:#000000">SimpleDateFormat(</span><span style="color:#2a00ff">&quot;hh:mm:ss:SSS&quot;</span><span style="color:#000000">).format(Calendar.</span><span style="font-style:italic;color:#000000">getInstance</span><span style="color:#000000">().getTime());</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// getters and setters</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1059,7 +1059,7 @@
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// constructor</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">RxService(IService </span><span style="color:#6a3e3e">service</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">service </span><span style="color:#000000">= </span><span style="color:#6a3e3e">service</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Observable&lt;UiResponse&gt; getAleas(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">, UiResponse </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">) {</span></span>
@@ -1076,10 +1076,10 @@
 <span class="odt-code-line"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">          </span><span style="color:#3f7f5f">// Notify the observer that the emissions are finished</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000">.onCompleted();</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    });</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">      }</span>
+<span class="odt-code-line">    });</span>
+<span class="odt-code-line">  }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1098,7 +1098,7 @@
 </ul>
 
 <p><a id="refheading104178374082361"></a></p>
-<h2 id="86-the-graphical-user-interface">8.6. <span style="color: #4f81bd"><strong>The graphical user interface</strong></span></h2>
+<h2 id="86-the-graphical-user-interface">8.6. <span style="color: #4f81bd">The graphical user interface</span></h2>
 <p><img src="images/1000000000000368000001566AD8AE90.png" style="width:11.531cm;height:4.523cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000368000001566AD8AE90.png" /></p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FD0000009224BC16BC.png" style="display:inline-block; margin:4px;width:4.68cm;height:2.701cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FD0000009224BC16BC.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
@@ -1126,7 +1126,7 @@
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>No.</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>type</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>name</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>role</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">JLabel</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">jLabelDuration</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">the total execution time in milliseconds of the requests</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">JLabel</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">jLabelNbResponses</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">the total number of observed responses (may differ from the number of requests, as each request may return multiple values to be observed)</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">3</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">JList</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">jListNumbers</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">display of observed (received) values</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">4</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">JButton</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">jButtonCancel</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">cancels requests currently being executed</div></td></tr></table>
 
 <p><a id="refheading104180374082361"></a></p>
-<h2 id="87-instantiation-of-the-graphical-user-interface">8.7. <span style="color: #4f81bd"><strong>Instantiation of the graphical user interface</strong></span></h2>
+<h2 id="87-instantiation-of-the-graphical-user-interface">8.7. <span style="color: #4f81bd">Instantiation of the graphical user interface</span></h2>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FD00000092CB4BA83C.png" style="display:inline-block; margin:4px;width:4.68cm;height:2.701cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FD00000092CB4BA83C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p><span style="color: #000000">The [JFrameAleasEvents] class handles GUI events, including clicks on the [Generate] button. It is an executable class that runs in the following context:</span></p>
@@ -1168,13 +1168,13 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// parent</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">super</span><span style="color:#000000">();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// local</span></span>
-<span class="odt-code-line"><span style="color:#000000">        initJFrame();</span></span>
+<span class="odt-code-line">        initJFrame();</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// services</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#0000c0">service </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Service();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#0000c0">rxService </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">RxService(</span><span style="color:#0000c0">service</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// JSON mapper</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#0000c0">jsonMapper </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ObjectMapper();</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">initJFrame() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// hide error messages</span></span>
@@ -1196,7 +1196,7 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#0000c0">jListNumbers</span><span style="color:#000000">.setModel(</span><span style="color:#0000c0">model</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// number of cores</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;The JVM detected [%s] cores on your machine%n&quot;</span><span style="color:#000000">, Runtime.</span><span style="font-style:italic;color:#000000">getRuntime</span><span style="color:#000000">().availableProcessors());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">main(String </span><span style="color:#6a3e3e">args</span><span style="color:#000000">[]) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
@@ -1205,13 +1205,13 @@
 <span class="odt-code-line"><span style="color:#000000">                | IllegalAccessException </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">e</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-style:italic">exit</span><span style="color:#000000">(0);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">/* Create and display the form */</span></span>
 <span class="odt-code-line"><span style="color:#000000">        java.awt.EventQueue.</span><span style="font-style:italic">invokeLater</span><span style="color:#000000">(() -&gt; {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">JFrameAleasEvents().setVisible(</span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        });</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">        });</span>
+<span class="odt-code-line">    }</span>
 </code></pre></div>
 
 <ul>
@@ -1243,16 +1243,16 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Are the entries valid?</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(!isPageValid()) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// rx or not?</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#0000c0">jCheckBoxRxSwing</span><span style="color:#000000">.isSelected()) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// asynchronous requests</span></span>
-<span class="odt-code-line"><span style="color:#000000">            doGenerateWithRxService();</span></span>
+<span class="odt-code-line">            doGenerateWithRxService();</span>
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">else </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// synchronous requests</span></span>
-<span class="odt-code-line"><span style="color:#000000">            doGenerateWithService();</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">            doGenerateWithService();</span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1269,7 +1269,7 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// synchronous generation</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">doGenerateWithService() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// start waiting</span></span>
-<span class="odt-code-line"><span style="color:#000000">        beginWaiting();</span></span>
+<span class="odt-code-line">        beginWaiting();</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">i </span><span style="color:#000000">= 0; </span><span style="color:#6a3e3e">i </span><span style="color:#000000">&lt; </span><span style="color:#0000c0">nbRequests</span><span style="color:#000000">; i++) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#3f7f5f">// prepare response</span></span>
@@ -1284,14 +1284,14 @@
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#0000c0">model</span><span style="color:#000000">.add(0, </span><span style="color:#0000c0">jsonMapper</span><span style="color:#000000">.writeValueAsString(</span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">));</span></span>
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#3f7f5f">// update the number of responses</span></span>
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#0000c0">jLabelNbReponses</span><span style="color:#000000">.setText(String.</span><span style="font-style:italic;color:#000000">valueOf</span><span style="color:#000000">(Integer.</span><span style="font-style:italic;color:#000000">parseInt</span><span style="color:#000000">(</span><span style="color:#0000c0">jLabelNbReponses</span><span style="color:#000000">.getText()) + 1));</span></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line">            }</span>
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(JsonProcessingException | RuntimeException </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            JOptionPane.</span><span style="font-style:italic;color:#000000">showMessageDialog</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">, getInfoForThrowable(</span><span style="color:#2a00ff">&quot;The following error occurred&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">e</span><span style="color:#000000">), </span><span style="color:#2a00ff">&quot;Information&quot;</span><span style="color:#000000">,</span></span>
 <span class="odt-code-line"><span style="color:#000000">                    JOptionPane.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">PLAIN_MESSAGE</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// end wait</span></span>
-<span class="odt-code-line"><span style="color:#000000">        endWaiting();</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">        endWaiting();</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1320,7 +1320,7 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#0000c0">jLabelDuration</span><span style="color:#000000">.setText(</span><span style="color:#2a00ff">&quot;&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// start execution</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#0000c0">start </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime();</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1332,12 +1332,12 @@
 
 <p><span style="color: #000000">The synchronous interface clearly has shortcomings. These are overcome by the asynchronous interface.</span></p>
 <p><a id="refheading104184374082361"></a></p>
-<h2 id="89-executing-asynchronous-requests">8.9. <span style="color: #4f81bd"><strong>Executing Asynchronous Requests</strong></span></h2>
+<h2 id="89-executing-asynchronous-requests">8.9. <span style="color: #4f81bd">Executing Asynchronous Requests</span></h2>
 <p><span style="color: #000000">The code for executing asynchronous requests is as follows:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">doGenerateWithRxService() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// start waiting</span></span>
-<span class="odt-code-line"><span style="color:#000000">        beginWaiting();</span></span>
+<span class="odt-code-line">        beginWaiting();</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// we will obtain the random numbers as an observable</span></span>
 <span class="odt-code-line"><span style="color:#000000">        Observable&lt;UiResponse&gt; </span><span style="color:#6a3e3e">observable </span><span style="color:#000000">= Observable.</span><span style="font-style:italic;color:#000000">empty</span><span style="color:#000000">();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Scheduler for executing the various observables</span></span>
@@ -1353,7 +1353,7 @@
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// then merge the resulting observable with the main observable</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">observable </span><span style="color:#000000">= </span><span style="color:#6a3e3e">observable</span><span style="color:#000000">.mergeWith(</span></span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#0000c0">rxService</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">).subscribeOn(</span><span style="color:#6a3e3e">scheduler</span><span style="color:#000000">));</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// observer</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">observable </span><span style="color:#000000">= </span><span style="color:#6a3e3e">observable</span><span style="color:#000000">.observeOn(SwingScheduler.</span><span style="font-style:italic;color:#000000">getInstance</span><span style="color:#000000">());</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// so far, we&#x27;ve just done some configuration</span></span>
@@ -1367,15 +1367,15 @@
 <span class="odt-code-line"><span style="color:#000000">                        </span><span style="color:#3f7f5f">// update the UI with the response</span></span>
 <span class="odt-code-line"><span style="color:#000000">                        </span><span style="color:#3f7f5f">// this is possible because the observation takes place in the UI thread</span></span>
 <span class="odt-code-line"><span style="color:#000000">                        updateUi(</span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    },</span></span>
+<span class="odt-code-line">                    },</span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#3f7f5f">// error notification</span></span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#6a3e3e">th </span><span style="color:#000000">-&gt; {</span></span>
 <span class="odt-code-line"><span style="color:#000000">                        </span><span style="color:#3f7f5f">// error case - display it</span></span>
 <span class="odt-code-line"><span style="color:#000000">                        String </span><span style="color:#6a3e3e">message </span><span style="color:#000000">= getInfoForThrowable(</span><span style="color:#2a00ff">&quot;The following error occurred&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">th</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">                        JOptionPane.</span><span style="font-style:italic;color:#000000">showMessageDialog</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">, </span><span style="color:#6a3e3e">message</span><span style="color:#000000">, </span><span style="color:#2a00ff">&quot;Information&quot;</span><span style="color:#000000">, JOptionPane.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">PLAIN_MESSAGE</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">                        </span><span style="color:#3f7f5f">// cancel requests</span></span>
-<span class="odt-code-line"><span style="color:#000000">                        doCancel();</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    },</span></span>
+<span class="odt-code-line">                        doCancel();</span>
+<span class="odt-code-line">                    },</span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#3f7f5f">// [onCompleted] notification</span></span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#3f7f5f">// end of wait</span></span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">::endWaiting));</span></span>
@@ -1384,9 +1384,9 @@
 <span class="odt-code-line"><span style="color:#000000">            String </span><span style="color:#6a3e3e">message </span><span style="color:#000000">= getInfoForThrowable(</span><span style="color:#2a00ff">&quot;The following error occurred&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">th</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">            JOptionPane.</span><span style="font-style:italic;color:#000000">showMessageDialog</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">, </span><span style="color:#6a3e3e">message</span><span style="color:#000000">, </span><span style="color:#2a00ff">&quot;Information&quot;</span><span style="color:#000000">, JOptionPane.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">PLAIN_MESSAGE</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// cancel the requests</span></span>
-<span class="odt-code-line"><span style="color:#000000">            doCancel();</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">            doCancel();</span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">    }</span>
 </code></pre></div>
 
 <ul>
@@ -1420,10 +1420,8 @@
   </li>
 </ul>
 
-<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000"> ()-&gt;{endWaiting();}</span></span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a> ()-&gt;{endWaiting();}
 </code></pre></div>
-
 <p><span style="color: #000000">Here, we chose to use a method reference;</span></p>
 <ul>
   <li><span style="color: #000000">lines 45–51: certain exceptions do not go through lines 34–41. This happens when too many requests are made. Once a certain limit—which depends on the runtime environment—is exceeded, a [StackOverflowError] occurs, which is handled by lines 45–51;</span>
@@ -1448,8 +1446,8 @@
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#0000c0">model</span><span style="color:#000000">.add(0, </span><span style="color:#0000c0">jsonMapper</span><span style="color:#000000">.writeValueAsString(</span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">));</span></span>
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(JsonProcessingException </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">e</span><span style="color:#000000">.printStackTrace();</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p><span style="color: #000000">Here we see that components of the graphical user interface are updated (lines 7, 9, 12). For this to be possible, you must be in the UI thread (</span><em>event loop</em><span style="color: #000000">).</span></p>
@@ -1466,25 +1464,25 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#0000c0">jTabbedPane1</span><span style="color:#000000">.setSelectedIndex(1);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// update duration one last time</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#0000c0">jLabelDuree</span><span style="color:#000000">.setText(String.</span><span style="font-style:italic;color:#000000">valueOf</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime() - </span><span style="color:#0000c0">start</span><span style="color:#000000">));</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p><span style="color: #000000">The [doCancel] method is called when an error occurs during the execution of asynchronous requests or when the user clicks the [Cancel] button. Its code is as follows:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
-<span class="odt-code-line"><span style="color:#3f7f5f">// subscriptions to observables</span></span>
+<span class="odt-code-line">// subscriptions to observables</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">List&lt;Subscription&gt; </span><span style="color:#0000c0">subscriptions </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ArrayList&lt;Subscription&gt;();</span></span>
-<span class="odt-code-line"><span style="color:#000000">....</span></span>
+<span class="odt-code-line">....</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doCancel() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// end waiting</span></span>
-<span class="odt-code-line"><span style="color:#000000">        endWaiting();</span></span>
+<span class="odt-code-line">        endWaiting();</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// if there are subscriptions</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#0000c0">jCheckBoxRxSwing</span><span style="color:#000000">.isSelected() &amp;&amp; </span><span style="color:#0000c0">subscriptions </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#0000c0">subscriptions</span><span style="color:#000000">.forEach(Subscription::unsubscribe);</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">//subscriptions.forEach(s -&gt; s.unsubscribe());</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 </code></pre></div>
 
@@ -1524,7 +1522,7 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#0000c0">jLabelDuration</span><span style="color:#000000">.setText(</span><span style="color:#2a00ff">&quot;&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// start execution</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#0000c0">start </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime();</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p><span style="color: #000000">Virtually every line of this code affects the graphical user interface. This update does not occur immediately: events are placed in the </span><em>event loop</em><span style="color: #000000"> queue. Once the click event on the [Generate] button is processed, these events are executed in turn, and the user can see the graphical user interface change:</span></p>
@@ -1557,8 +1555,8 @@
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#0000c0">model</span><span style="color:#000000">.add(0, </span><span style="color:#0000c0">jsonMapper</span><span style="color:#000000">.writeValueAsString(</span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">));</span></span>
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(JsonProcessingException </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">e</span><span style="color:#000000">.printStackTrace();</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p><span style="color: #000000">When the UI thread is active:</span></p>

@@ -664,7 +664,7 @@
 
 
 <p><a id="refheading2073051760159442"></a></p>
-<h1 id="6-the-functional-interfaces-of-the-rxjava-library">6. <span style="color: #365f91"><strong>The functional interfaces of the RxJava library</strong></span></h1>
+<h1 id="6-the-functional-interfaces-of-the-rxjava-library">6. <span style="color: #365f91">The functional interfaces of the RxJava library</span></h1>
 <p>The <em>Observable</em> class forms the basis of the RxJava asynchronous library. It shares many similarities with the <em>Stream</em> class we just discussed. Like Stream, it offers a large number of methods—several dozen. And like Stream, these methods accept instances of functional interfaces as parameters. We’ll start by introducing the most common ones: [Action] and [Function].</p>
 <p><a id="refheading174751349222571"></a></p>
 <h2 id="61-example-01-the-action0-functional-interface">6.1. <span style="color: #4f81bd"><strong>Example-01: The [Action0] functional interface</strong></span></h2>
@@ -693,14 +693,14 @@
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">call() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;anonymous a01.call&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    };</span></span>
+<span class="odt-code-line">      }</span>
+<span class="odt-code-line">    };</span>
 <span class="odt-code-line"><span style="color:#000000">    Action0 </span><span style="color:#6a3e3e">a02 </span><span style="color:#000000">= () -&gt; System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;lambda ao2.call&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// output</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#6a3e3e">a01</span><span style="color:#000000">.call();</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#6a3e3e">a02</span><span style="color:#000000">.call();</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">  }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -711,11 +711,10 @@
 </ul>
 
 <p>The results are as follows:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">anonymous a01.call</span></span>
-<span class="odt-code-line"><span style="color:#000000">lambda ao2.call</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>anonymous a01.call
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>lambda ao2.call
+</code></pre></div></td></tr></table></div>
 <p><a id="refheading174701349222571"></a></p>
 <h2 id="62-example-02-03-the-functional-interface-actioni">6.2. <span style="color: #4f81bd"><strong>Example-02, 03: the functional interface [Actioni]</strong></span></h2>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FE0000015A206EE307.png" style="display:inline-block; margin:4px;width:4.701cm;height:6.405cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE0000015A206EE307.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
@@ -736,23 +735,22 @@
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">call(Integer </span><span style="color:#6a3e3e">integer</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;anonymous a10.call (%s)%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">integer</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    };</span></span>
+<span class="odt-code-line">      }</span>
+<span class="odt-code-line">    };</span>
 <span class="odt-code-line"><span style="color:#000000">    Action1&lt;Double&gt; </span><span style="color:#6a3e3e">a11 </span><span style="color:#000000">= (</span><span style="color:#6a3e3e">d </span><span style="color:#000000">-&gt; System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;lambda a11.call (%s)%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">d</span><span style="color:#000000">));</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// executions</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#6a3e3e">a10</span><span style="color:#000000">.call(20);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#6a3e3e">a11</span><span style="color:#000000">.call(17.4);</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">  }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>which gives the following result:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">anonymous a10.call (20)</span></span>
-<span class="odt-code-line"><span style="color:#000000">lambda a11.call (17.4)</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>anonymous a10.call (20)
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>lambda a11.call (17.4)
+</code></pre></div></td></tr></table></div>
 <p>In general, [Actioni] (0 &lt;= i &lt;= 9) is a functional interface with a single method of the following signature: <strong>void call(T1 t1, T2 t2, ..., Ti ti)</strong>. Here is an example for [Action2] (<strong>Example03</strong>):</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">dvp.rxjava.lamdbas;</span></span>
@@ -766,22 +764,20 @@
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">call(Integer </span><span style="color:#6a3e3e">integer</span><span style="color:#000000">, Double </span><span style="color:#6a3e3e">aDouble</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;anonymous a20.call(%s,%s)%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">integer</span><span style="color:#000000">, </span><span style="color:#6a3e3e">aDouble</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    };</span></span>
+<span class="odt-code-line">      }</span>
+<span class="odt-code-line">    };</span>
 <span class="odt-code-line"><span style="color:#000000">    Action2&lt;Integer, Double&gt; </span><span style="color:#6a3e3e">a21 </span><span style="color:#000000">= (</span><span style="color:#6a3e3e">i</span><span style="color:#000000">, </span><span style="color:#6a3e3e">d</span><span style="color:#000000">) -&gt; System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;lambda a21.call(%s,%s)%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">i</span><span style="color:#000000">, </span><span style="color:#6a3e3e">d</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// executions</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#6a3e3e">a20</span><span style="color:#000000">.call(10, 11.3);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#6a3e3e">a21</span><span style="color:#000000">.call(5, 5.6);</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">  }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>The result is as follows:</p>
-<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">anonymous a20.call(10,11.3)</span></span>
-<span class="odt-code-line"><span style="color:#000000">lambda a21.call(5,5.6)</span></span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>anonymous a20.call(10,11.3)
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>lambda a21.call(5,5.6)
 </code></pre></div>
-
 <p><a id="refheading104126374082361"></a></p>
 <h2 id="63-example-04-05-the-functional-interface-funci">6.3. <span style="color: #4f81bd"><strong>Example-04, 05: the functional interface [Funci]</strong></span></h2>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000B0000000AA1102BA48.png" style="display:inline-block; margin:4px;width:3.26cm;height:3.149cm;" class="odt-zoomable" data-zoom-src="images/10000000000000B0000000AA1102BA48.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
@@ -803,20 +799,20 @@
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">String call() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#2a00ff">&quot;anonymous f00.call&quot;</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    };</span></span>
+<span class="odt-code-line">      }</span>
+<span class="odt-code-line">    };</span>
 <span class="odt-code-line"><span style="color:#000000">    Func0&lt;String&gt; </span><span style="color:#6a3e3e">f01 </span><span style="color:#000000">= () -&gt; </span><span style="color:#2a00ff">&quot;lambda f01.call&quot;</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// executions</span></span>
 <span class="odt-code-line"><span style="color:#000000">    System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">f00</span><span style="color:#000000">.call());</span></span>
 <span class="odt-code-line"><span style="color:#000000">    System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">f01</span><span style="color:#000000">.call());</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">  }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p><span style="color: #000000">which produces the following results:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span style="color:#000000">anonymous a20.call(10,11.3)</span></span>
-<span class="odt-code-line"><span style="color:#000000">lambda a21.call(5,5.6)</span></span>
+<span class="odt-code-line">lambda a21.call(5,5.6)</span>
 </code></pre></div>
 
 <p><span style="color: #000000">In general, [Funci] (0&lt;=i&lt;=9) is a functional interface with a single method signature: </span><strong><span style="color: #000000">R call(T1 t1, T2 t2, ..., Ti ti)</span></strong><span style="color: #000000">. Here is an example for [Func2] (</span><strong><span style="color: #000000">Example05</span></strong><span style="color: #000000">): </span></p>
@@ -832,21 +828,21 @@
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">String call(Integer </span><span style="color:#6a3e3e">integer</span><span style="color:#000000">, Double </span><span style="color:#6a3e3e">aDouble</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#000000">String.</span><span style="font-style:italic;color:#000000">format</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;anonymous f20.call(%s,%s)&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">integer</span><span style="color:#000000">, </span><span style="color:#6a3e3e">aDouble</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    };</span></span>
+<span class="odt-code-line">      }</span>
+<span class="odt-code-line">    };</span>
 <span class="odt-code-line"><span style="color:#000000">    Func2&lt;Integer, Double, String&gt; </span><span style="color:#6a3e3e">f21 </span><span style="color:#000000">= (</span><span style="color:#6a3e3e">i</span><span style="color:#000000">, </span><span style="color:#6a3e3e">d</span><span style="color:#000000">) -&gt; String.</span><span style="font-style:italic;color:#000000">format</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;anonymous f21.call(%s,%s)&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">i</span><span style="color:#000000">, </span><span style="color:#6a3e3e">d</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// output</span></span>
 <span class="odt-code-line"><span style="color:#000000">    System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">f20</span><span style="color:#000000">.call(10, 10.2));</span></span>
 <span class="odt-code-line"><span style="color:#000000">    System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">f21</span><span style="color:#000000">.call(100, 100.3));</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">  }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p><span style="color: #000000">which gives the following results:</span></p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">anonymous f20.call(10, 10.2)</span></span>
-<span class="odt-code-line"><span style="color:#000000">anonymous f21.call(100,100.3)</span></span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<span class="normal"><a href="#__codelineno-3-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>anonymous f20.call(10, 10.2)
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>anonymous f21.call(100,100.3)
+</code></pre></div></td></tr></table></div>
 
 
 

@@ -846,9 +846,9 @@
 
 
 <p><a id="refheading173491349222571"></a></p>
-<h1 id="5-the-streamt-type-in-java-8">5. <span style="color: #365f91"><strong><span style="color: #000000">The Stream&lt;T&gt; type in Java 8</span></strong></span></h1>
+<h1 id="5-the-streamt-type-in-java-8">5. <span style="color: #000000">The Stream&lt;T&gt; type in Java 8</span></h1>
 <p><a id="refheading104100374082361"></a></p>
-<h2 id="51-example-01-the-stream-class">5.1. <span style="color: #4f81bd"><strong>Example-01 - The Stream class</strong></span></h2>
+<h2 id="51-example-01-the-stream-class">5.1. <span style="color: #4f81bd">Example-01 - The Stream class</span></h2>
 <p><span style="color: #000000">Operations on </span><em>Observable</em><span style="color: #000000"> streams have many similarities with </span><em>Streams</em><span style="color: #000000">. One difference is that an element of a </span><em>Stream</em> <span style="color: #000000">cannot be processed until the entire </span><em>Stream</em> <span style="color: #000000">has been obtained, whereas an element of an </span><em>Observable</em><span style="color: #000000"> stream can be processed (observed) as soon as it is obtained, without waiting for the entire </span><em>Observable</em><span style="color: #000000"> stream to be obtained. Another difference is that once the </span><em>Stream</em> <span style="color: #000000">is obtained, its values are utilized by pulling them one by one from </span><em>the Stream</em><span style="color: #000000">. For the Observable, it’s different. As soon as it emits a value, that value is pushed to its subscriber.</span></p>
 <p><span style="color: #000000">Several classes implement the concept of </span><em>a Stream</em><span style="color: #000000">. Here we present the </span><em>Stream&lt;T&gt;</em> <span style="color: #000000">class:</span></p>
 <p><img src="images/10000000000003690000028BA681207C.png" style="width:11.55cm;height:8.613cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003690000028BA681207C.png" /></p>
@@ -870,12 +870,12 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// display 1</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().forEach(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">p</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        });</span></span>
+<span class="odt-code-line">        });</span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;----------------&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// display 2</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().forEach(System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">::println);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -898,7 +898,7 @@
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().forEach(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">p</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">});</span></span>
+<span class="odt-code-line">});</span>
 </code></pre></div>
 
 <ul>
@@ -913,16 +913,20 @@
 
 <p><span style="color: #000000">Rather than passing the </span><strong>value</strong> <span style="color: #000000">of a lambda function as a parameter, we pass the </span><strong>reference</strong> <span style="color: #000000">to an existing method, in this case the </span><em>println</em><span style="color: #000000"> method of the </span><em>System.out</em> <span style="color: #000000">class. Of course, this method must have the correct </span><span style="color: #000000">signature, in this case the signature of the [Consumer.accept] method: </span><strong>void accept(T t)</strong><span style="color: #000000">. As mentioned earlier, the parameter of the [accept] method will be of type [Person];</span></p>
 <p><span style="color: #000000">We obtain the following results:</span></p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">----------------</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;}</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span>
+<span class="normal"><a href="#__codelineno-0-5">5</a></span>
+<span class="normal"><a href="#__codelineno-0-6">6</a></span>
+<span class="normal"><a href="#__codelineno-0-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;}
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;}
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;}
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>----------------
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a>{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;}
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a>{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;}
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a>{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;}
+</code></pre></div></td></tr></table></div>
 <p><span style="color: #000000">Once a Stream has been processed, it can no longer be processed. It must be reconstructed if you wish to process it again. This is demonstrated by the following code [</span><strong>Example01b</strong><span style="color: #000000">]:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">dvp.java8.streams;</span></span>
@@ -939,12 +943,12 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// display 1</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.forEach(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">p</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        });</span></span>
+<span class="odt-code-line">        });</span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;----------------&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// display 2</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.forEach(System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">::println);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -953,19 +957,19 @@
 </ul>
 
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">----------------</span></span>
+<span class="odt-code-line">{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;}</span>
+<span class="odt-code-line">{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;}</span>
+<span class="odt-code-line">{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;}</span>
+<span class="odt-code-line">----------------</span>
 <span class="odt-code-line"><span style="color:#ff0000">Exception in thread &quot;main&quot; </span><span style="text-decoration:underline;color:#0066cc">java.lang.IllegalStateException</span><span style="color:#ff0000">: stream has already been operated upon or closed</span></span>
-<span class="odt-code-line"><span style="color:#000000">    at java.util.stream.AbstractPipeline.sourceStageSpliterator(Unknown Source)</span></span>
-<span class="odt-code-line"><span style="color:#000000">    at java.util.stream.ReferencePipeline$Head.forEach(Unknown Source)</span></span>
+<span class="odt-code-line">    at java.util.stream.AbstractPipeline.sourceStageSpliterator(Unknown Source)</span>
+<span class="odt-code-line">    at java.util.stream.ReferencePipeline$Head.forEach(Unknown Source)</span>
 <span class="odt-code-line"><span style="color:#ff0000">at dvp.java8.streams.Exemple02b.main(</span><span style="text-decoration:underline;color:#0066cc">Exemple02b.java:18</span><span style="color:#ff0000">)</span></span>
 </code></pre></div>
 
 <p><span style="color: #000000">Every time you want to use a </span><em>Stream</em><span style="color: #000000">, you must construct it, even if it has been constructed previously.</span></p>
 <p><a id="refheading104102374082361"></a></p>
-<h2 id="52-example-02-parallel-processing-of-elements-in-a-stream">5.2. <span style="color: #4f81bd"><strong>Example-02 - Parallel processing of elements in a Stream</strong></span></h2>
+<h2 id="52-example-02-parallel-processing-of-elements-in-a-stream">5.2. <span style="color: #4f81bd">Example-02 - Parallel processing of elements in a Stream</span></h2>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000012D00000145A7845163.png" style="display:inline-block; margin:4px;width:5.57cm;height:6.015cm;" class="odt-zoomable" data-zoom-src="images/100000000000012D00000145A7845163.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p><span style="color: #000000">Consider the following code:</span></p>
@@ -986,12 +990,12 @@
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;-----------------&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// display 2</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().parallel().forEach(Example02::</span><span style="font-style:italic;color:#000000">display</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">display(Person </span><span style="color:#6a3e3e">p</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;Person %s on thread %s%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">p</span><span style="color:#000000">, Thread.</span><span style="font-style:italic;color:#000000">currentThread</span><span style="color:#000000">().getName());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1003,10 +1007,8 @@
   </li>
 </ul>
 
-<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">stream.m1(e1-&gt;...).m2(e2-&gt;..).m3(e3-&gt;...)...</span></span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>stream.m1(e1-&gt;...).m2(e2-&gt;..).m3(e3-&gt;...)...
 </code></pre></div>
-
 <ul>
   <li><span style="color: #000000">(continued)</span>
     <ul>
@@ -1022,19 +1024,23 @@
 
 <p><span style="color: #000000">The type of elements e1, e2, e3 may change as the initial stream undergoes processing.</span></p>
 <p><span style="color: #000000">Executing this code yields the following result:</span></p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">Person {&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;} on the main thread</span></span>
-<span class="odt-code-line"><span style="color:#000000">Person {&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;} on main thread</span></span>
-<span class="odt-code-line"><span style="color:#000000">Person {&quot;name&quot;:&quot;Camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;} on main thread</span></span>
-<span class="odt-code-line"><span style="color:#000000">-----------------</span></span>
-<span class="odt-code-line"><span style="color:#000000">Person {&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;} on main thread</span></span>
-<span class="odt-code-line"><span style="color:#000000">Person {&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;} on thread ForkJoinPool.commonPool-worker-1</span></span>
-<span class="odt-code-line"><span style="color:#000000">Person {&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;} on thread ForkJoinPool.commonPool-worker-2</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span>
+<span class="normal"><a href="#__codelineno-2-3">3</a></span>
+<span class="normal"><a href="#__codelineno-2-4">4</a></span>
+<span class="normal"><a href="#__codelineno-2-5">5</a></span>
+<span class="normal"><a href="#__codelineno-2-6">6</a></span>
+<span class="normal"><a href="#__codelineno-2-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>Person {&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;} on the main thread
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>Person {&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;} on main thread
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a>Person {&quot;name&quot;:&quot;Camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;} on main thread
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>-----------------
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a>Person {&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;} on main thread
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a>Person {&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;} on thread ForkJoinPool.commonPool-worker-1
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a>Person {&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;} on thread ForkJoinPool.commonPool-worker-2
+</code></pre></div></td></tr></table></div>
 <p>We can see that the parallel execution (lines 5–7) took place on three different threads and did not follow the order of the elements as shown in lines 1–3. In this document, we will not focus much on the parallel processing of elements in a <em>Stream</em>, because that would require discussing the conditions that make such processing possible. We then discover that few operations can be performed in parallel. One that lends itself naturally to parallelism is the sum of the numerical elements of a stream, which we will now present.</p>
 <p><a id="refheading129501128277407"></a></p>
-<h2 id="53-example-03-parallel-processing-of-stream-elements">5.3. <span style="color: #4f81bd"><strong>Example-03 - Parallel Processing of Stream Elements</strong></span></h2>
+<h2 id="53-example-03-parallel-processing-of-stream-elements">5.3. <span style="color: #4f81bd">Example-03 - Parallel Processing of Stream Elements</span></h2>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000CA0000007A6D1E72A5.png" style="display:inline-block; margin:4px;width:3.739cm;height:2.258cm;" class="odt-zoomable" data-zoom-src="images/10000000000000CA0000007A6D1E72A5.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p><span style="color: #000000">Consider the following code (</span><strong>Example 03a</strong><span style="color: #000000">):</span></p>
@@ -1056,14 +1062,14 @@
 <span class="odt-code-line"><span style="color:#000000">        List&lt;Long&gt; </span><span style="color:#6a3e3e">numbers </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ArrayList&lt;&gt;();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">long </span><span style="color:#6a3e3e">i </span><span style="color:#000000">= 0; </span><span style="color:#6a3e3e">i </span><span style="color:#000000">&lt; </span><span style="color:#6a3e3e">limit</span><span style="color:#000000">; i++) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.add(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;Creating a list of %s numbers in %s ms%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">limit</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime() - </span><span style="color:#6a3e3e">start</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Sum of numbers - sequential method</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">start </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">long </span><span style="color:#6a3e3e">sum </span><span style="color:#000000">= </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.stream().reduce(0L, (</span><span style="color:#6a3e3e">s</span><span style="color:#000000">, </span><span style="color:#6a3e3e">i</span><span style="color:#000000">) -&gt; </span><span style="color:#6a3e3e">s </span><span style="color:#000000">+ </span><span style="color:#6a3e3e">i</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;sequential sum: sum=%s, duration (ms)=%s%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">sum</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime() - </span><span style="color:#6a3e3e">start</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1091,24 +1097,24 @@
 </ul>
 
 <p><span style="color: #000000">We obtain the following results:</span></p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">The JVM detected [8] cores on your machine</span></span>
-<span class="odt-code-line"><span style="color:#000000">creation of the list of 10,000,000 numbers in 4,336 ms</span></span>
-<span class="odt-code-line"><span style="color:#000000">Sequential sum: sum=49999995000000, duration (ms)=225</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<span class="normal"><a href="#__codelineno-3-2">2</a></span>
+<span class="normal"><a href="#__codelineno-3-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>The JVM detected [8] cores on your machine
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>creation of the list of 10,000,000 numbers in 4,336 ms
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a>Sequential sum: sum=49999995000000, duration (ms)=225
+</code></pre></div></td></tr></table></div>
 <p><span style="color: #000000">Now, let’s replace line 22 of the code with the following (</span><strong>Example03b</strong><span style="color: #000000">):</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">long </span><span style="color:#6a3e3e">sum </span><span style="color:#000000">= </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.stream().parallel().reduce(0L, (</span><span style="color:#6a3e3e">s</span><span style="color:#000000">, </span><span style="color:#6a3e3e">i</span><span style="color:#000000">) -&gt; </span><span style="color:#6a3e3e">s </span><span style="color:#000000">+ </span><span style="color:#6a3e3e">i</span><span style="color:#000000">);</span></span>
 </code></pre></div>
 
 <p><span style="color: #000000">We instruct the Stream elements to be processed in parallel using multiple threads. This is possible because the order in which the numbers are summed does not matter. We can therefore assign n1 numbers to thread T1, n2 numbers to thread T2, ... and finally sum the results provided by these different threads. We then obtain the following results:</span></p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">The JVM has detected [8] cores on your machine</span></span>
-<span class="odt-code-line"><span style="color:#000000">Generating a list of 10,000,000 numbers in 4,332 ms</span></span>
-<span class="odt-code-line"><span style="color:#000000">parallel sum: sum=49999995000000, duration (ms)=184</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
+<span class="normal"><a href="#__codelineno-4-2">2</a></span>
+<span class="normal"><a href="#__codelineno-4-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>The JVM has detected [8] cores on your machine
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a>Generating a list of 10,000,000 numbers in 4,332 ms
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a>parallel sum: sum=49999995000000, duration (ms)=184
+</code></pre></div></td></tr></table></div>
 <p><span style="color: #000000">There is therefore virtually no performance gain. This will often be the case in the examples that follow. Thread management itself is time-consuming. The operation performed by each core must be sufficiently complex for the performance gain to be noticeable. This is </span>demonstrated<span style="color: #000000"> by the following example (</span><strong>Example03c</strong><span style="color: #000000">):</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">dvp.java8.streams;</span></span>
@@ -1129,7 +1135,7 @@
 <span class="odt-code-line"><span style="color:#000000">        List&lt;Long&gt; </span><span style="color:#6a3e3e">numbers </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ArrayList&lt;&gt;();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">long </span><span style="color:#6a3e3e">i </span><span style="color:#000000">= 0; </span><span style="color:#6a3e3e">i </span><span style="color:#000000">&lt; </span><span style="color:#6a3e3e">limit</span><span style="color:#000000">; i++) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.add(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;Creating a list of %s numbers in %s ms%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">limit</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime() - </span><span style="color:#6a3e3e">start</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Sum of numbers - sequential method</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">start </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime();</span></span>
@@ -1137,13 +1143,13 @@
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">                Thread.</span><span style="font-style:italic">sleep</span><span style="color:#000000">(1);</span></span>
 <span class="odt-code-line"><span style="color:#000000">            } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(InterruptedException </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line">            }</span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#6a3e3e">s </span><span style="color:#000000">+ </span><span style="color:#6a3e3e">i</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        };</span></span>
+<span class="odt-code-line">        };</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">long </span><span style="color:#6a3e3e">sum </span><span style="color:#000000">= </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.stream().reduce(0L, </span><span style="color:#6a3e3e">bo</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;sequential sum: sum=%s, duration (ms)=%s%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">sum</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime() - </span><span style="color:#6a3e3e">start</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1156,24 +1162,24 @@
 </ul>
 
 <p><span style="color: #000000">We then obtain the following results:</span></p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">The JVM detected [8] cores on your machine</span></span>
-<span class="odt-code-line"><span style="color:#000000">creation of the list of 10,000 numbers in 2 ms</span></span>
-<span class="odt-code-line"><span style="color:#000000">sequential sum: sum=49995000, duration (ms)=13617</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span>
+<span class="normal"><a href="#__codelineno-5-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>The JVM detected [8] cores on your machine
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a>creation of the list of 10,000 numbers in 2 ms
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a>sequential sum: sum=49995000, duration (ms)=13617
+</code></pre></div></td></tr></table></div>
 <p><span style="color: #000000">Now, if we replace line 30 with the following:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">long </span><span style="color:#6a3e3e">sum </span><span style="color:#000000">= </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.stream().parallel().reduce(0L, </span><span style="color:#6a3e3e">bo</span><span style="color:#000000">);</span></span>
 </code></pre></div>
 
 <p><span style="color: #000000">we get the following results:</span></p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">The JVM detected [8] cores on your machine</span></span>
-<span class="odt-code-line"><span style="color:#000000">creation of the list of 10,000 numbers in 2 ms</span></span>
-<span class="odt-code-line"><span style="color:#000000">Sequential sum: sum=49995000, duration (ms)=1598</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span>
+<span class="normal"><a href="#__codelineno-6-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>The JVM detected [8] cores on your machine
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>creation of the list of 10,000 numbers in 2 ms
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>Sequential sum: sum=49995000, duration (ms)=1598
+</code></pre></div></td></tr></table></div>
 <p><span style="color: #000000">We can clearly see the performance gain achieved by executing the sum calculation in parallel. For processing 8 numbers:</span></p>
 <ul>
   <li><span style="color: #000000">the sequential thread waits 8 times 1 millisecond, or 8 ms;</span>
@@ -1184,7 +1190,7 @@
 
 <p><span style="color: #000000">We can therefore expect parallel execution to be 8 times faster than sequential execution. That is roughly the case here.</span></p>
 <p><a id="refheading249741002124660"></a></p>
-<h2 id="54-example-04-filtering-a-stream">5.4. <span style="color: #4f81bd"><strong>Example-04 - Filtering a Stream</strong></span></h2>
+<h2 id="54-example-04-filtering-a-stream">5.4. <span style="color: #4f81bd">Example-04 - Filtering a Stream</span></h2>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000CB000000AA8F6AC2E9.png" style="display:inline-block; margin:4px;width:3.739cm;height:3.131cm;" class="odt-zoomable" data-zoom-src="images/10000000000000CB000000AA8F6AC2E9.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p><span style="color: #000000">Consider the following code:</span></p>
@@ -1204,17 +1210,17 @@
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;age &lt; 28 ----------------------&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().filter(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getAge() &lt; 28).forEach(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">p</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        });</span></span>
+<span class="odt-code-line">        });</span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;weight &lt; 50 ----------------------&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().filter(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getWeight() &lt; 50).forEach(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">p</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        });</span></span>
+<span class="odt-code-line">        });</span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;age &lt; 28 ----------------------&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().filter(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getAge() &lt; 28).forEach(System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">::println);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;weight &lt; 50 ----------------------&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().filter(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getWeight() &lt; 50).forEach(System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">::println);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1248,17 +1254,17 @@
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;age &lt; 28 ----------------------&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().filter(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getAge() &lt; 28).forEach(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">p</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        });</span></span>
+<span class="odt-code-line">        });</span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;weight &lt; 50 ----------------------&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().filter(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getWeight() &lt; 50).forEach(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">p</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        });</span></span>
+<span class="odt-code-line">        });</span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;age &lt; 28 ----------------------&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().filter(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getAge() &lt; 28).forEach(System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">::println);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;weight &lt; 50 ----------------------&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().filter(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getWeight() &lt; 50).forEach(System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">::println);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1273,21 +1279,28 @@
 </ul>
 
 <p><span style="color: #000000">The results of the execution are as follows:</span></p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">age &lt; 28 ----------------------</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">weight &lt; 50 ----------------------</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">age &lt; 28 ----------------------</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">weight &lt; 50 ----------------------</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;}</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-7-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-7-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-7-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-7-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-7-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-7-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-7-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-7-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-7-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a>age &lt; 28 ----------------------
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a>{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;}
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a>{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;}
+<a id="__codelineno-7-4" name="__codelineno-7-4"></a>weight &lt; 50 ----------------------
+<a id="__codelineno-7-5" name="__codelineno-7-5"></a>{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;}
+<a id="__codelineno-7-6" name="__codelineno-7-6"></a>age &lt; 28 ----------------------
+<a id="__codelineno-7-7" name="__codelineno-7-7"></a>{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;}
+<a id="__codelineno-7-8" name="__codelineno-7-8"></a>{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;}
+<a id="__codelineno-7-9" name="__codelineno-7-9"></a>weight &lt; 50 ----------------------
+<a id="__codelineno-7-10" name="__codelineno-7-10"></a>{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;}
+</code></pre></div></td></tr></table></div>
 <p><a id="refheading137031128277407"></a></p>
-<h2 id="55-example-05-create-a-streamt2-from-a-streamt1">5.5. <span style="color: #4f81bd"><strong>Example-05 - Create a Stream&lt;T2&gt; from a Stream&lt;T1&gt;</strong></span></h2>
+<h2 id="55-example-05-create-a-streamt2-from-a-streamt1">5.5. <span style="color: #4f81bd">Example-05 - Create a Stream&lt;T2&gt; from a Stream&lt;T1&gt;</span></h2>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000CB000000AAA890ECBB.png" style="display:inline-block; margin:4px;width:3.739cm;height:3.131cm;" class="odt-zoomable" data-zoom-src="images/10000000000000CB000000AAA890ECBB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p><span style="color: #000000">Consider the following code:</span></p>
@@ -1308,8 +1321,8 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().map(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getName()).forEach(System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">::println);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;Person --&gt; Integer ----------------------&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().map(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getAge()).forEach(System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">::println);</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">  }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1329,19 +1342,24 @@
 </ul>
 
 <p><span style="color: #000000">The results obtained are as follows:</span></p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">Person --&gt; String ----------------------</span></span>
-<span class="odt-code-line"><span style="color:#000000">jean</span></span>
-<span class="odt-code-line"><span style="color:#000000">Marie</span></span>
-<span class="odt-code-line"><span style="color:#000000">Camille</span></span>
-<span class="odt-code-line"><span style="color:#000000">Person --&gt; Integer ----------------------</span></span>
-<span class="odt-code-line"><span style="color:#000000">20</span></span>
-<span class="odt-code-line"><span style="color:#000000">10</span></span>
-<span class="odt-code-line"><span style="color:#000000">30</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span>
+<span class="normal"><a href="#__codelineno-8-2">2</a></span>
+<span class="normal"><a href="#__codelineno-8-3">3</a></span>
+<span class="normal"><a href="#__codelineno-8-4">4</a></span>
+<span class="normal"><a href="#__codelineno-8-5">5</a></span>
+<span class="normal"><a href="#__codelineno-8-6">6</a></span>
+<span class="normal"><a href="#__codelineno-8-7">7</a></span>
+<span class="normal"><a href="#__codelineno-8-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a>Person --&gt; String ----------------------
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a>jean
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a>Marie
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a>Camille
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a>Person --&gt; Integer ----------------------
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a>20
+<a id="__codelineno-8-7" name="__codelineno-8-7"></a>10
+<a id="__codelineno-8-8" name="__codelineno-8-8"></a>30
+</code></pre></div></td></tr></table></div>
 <p><a id="refheading104104374082361"></a></p>
-<h2 id="56-example-06-other-methods-of-the-streamt-class">5.6. <span style="color: #4f81bd"><strong>Example-06 - Other methods of the Stream&lt;T&gt; class</strong></span></h2>
+<h2 id="56-example-06-other-methods-of-the-streamt-class">5.6. <span style="color: #4f81bd">Example-06 - Other methods of the Stream&lt;T&gt; class</span></h2>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000D3000000CCEB018C74.png" style="display:inline-block; margin:4px;width:3.911cm;height:3.782cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D3000000CCEB018C74.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p><span style="color: #000000">We illustrate some of the 39 methods of the </span><em>Stream</em><span style="color: #000000"> class with the following code:</span></p>
@@ -1415,13 +1433,13 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-style:italic;color:#000000">print</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;IntStream average&quot;</span><span style="color:#000000">, IntStream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 10, 8).average().getAsDouble());</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// statistics of a stream of integers</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-style:italic;color:#000000">print</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;IntStream summaryStatistics&quot;</span><span style="color:#000000">, IntStream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 10, 8).summaryStatistics());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static </span><span style="color:#000000">&lt;T&gt; </span><span style="font-weight:bold;color:#7f0055">void </span><span style="color:#000000">display(String </span><span style="color:#6a3e3e">message</span><span style="color:#000000">, T </span><span style="color:#6a3e3e">value</span><span style="color:#000000">) </span><span style="font-weight:bold;color:#7f0055">throws </span><span style="color:#000000">JsonProcessingException {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(String.</span><span style="font-style:italic;color:#000000">format</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;%s ----&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">message</span><span style="color:#000000">));</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="font-style:italic;color:#0000c0">jsonMapper</span><span style="color:#000000">.writeValueAsString(</span><span style="color:#6a3e3e">value</span><span style="color:#000000">));</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1431,15 +1449,14 @@
   </li>
 </ul>
 
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">all ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">[{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;&quot;gender&quot;:&quot;MALE&quot;},{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;},{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;}]</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span>
+<span class="normal"><a href="#__codelineno-9-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>all ----
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a>[{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;&quot;gender&quot;:&quot;MALE&quot;},{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;},{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;}]
+</code></pre></div></td></tr></table></div>
 <p><a id="refheading104106374082361"></a></p>
 <h3 id="561-findfirst">5.6.1. <span style="color: #4f81bd"><strong>[findFirst]</strong></span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#3f7f5f">// the first person</span></span>
+<span class="odt-code-line">// the first person</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">display</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;findFirst&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().findFirst().get());</span></span>
 </code></pre></div>
 
@@ -1468,7 +1485,7 @@
 <span class="odt-code-line"><span style="color:#000000">        Optional&lt;Integer&gt; </span><span style="color:#6a3e3e">o2 </span><span style="color:#000000">= </span><span style="font-style:italic;color:#000000">m2</span><span style="color:#000000">();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">o2</span><span style="color:#000000">.isPresent());</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-style:italic;color:#000000">display</span><span style="color:#000000">(</span><span style="color:#6a3e3e">o2</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private static void </span><span style="color:#000000">display(Optional&lt;Integer&gt; </span><span style="color:#6a3e3e">o1</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
@@ -1477,33 +1494,33 @@
 <span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">o1</span><span style="color:#000000">.get());</span></span>
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(Throwable </span><span style="color:#6a3e3e">th</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;%s: %s%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">th</span><span style="color:#000000">.getClass().getName(), </span><span style="color:#6a3e3e">th</span><span style="color:#000000">.getMessage());</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static </span><span style="color:#000000">Optional&lt;Integer&gt; m1() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// no value</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#000000">Optional.</span><span style="font-style:italic;color:#000000">empty</span><span style="color:#000000">();</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static </span><span style="color:#000000">Optional&lt;Integer&gt; m2() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// a value</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#000000">Optional.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(10);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>The results are as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">false</span></span>
+<span class="odt-code-line">false</span>
 <span class="odt-code-line"><span style="text-decoration:underline;color:#0066cc">java.util.NoSuchElementException</span><span style="color:#000000">: No value present</span></span>
-<span class="odt-code-line"><span style="color:#000000">true</span></span>
-<span class="odt-code-line"><span style="color:#000000">10</span></span>
+<span class="odt-code-line">true</span>
+<span class="odt-code-line">10</span>
 </code></pre></div>
 
 <p>Let&#x27;s return to the code illustrating the [findFirst] method:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#3f7f5f">// the first person</span></span>
+<span class="odt-code-line">// the first person</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">display</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;findFirst&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().findFirst().get());</span></span>
 </code></pre></div>
 
@@ -1513,15 +1530,14 @@
 </ul>
 
 <p>The result is as follows:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">findFirst ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;}</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span>
+<span class="normal"><a href="#__codelineno-10-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a>findFirst ----
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a>{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;}
+</code></pre></div></td></tr></table></div>
 <p><a id="refheading104108374082361"></a></p>
-<h3 id="562-findany">5.6.2. <span style="color: #4f81bd"><strong>[findAny]</strong></span></h3>
+<h3 id="562-findany">5.6.2. <span style="color: #4f81bd">[findAny]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#3f7f5f">// any person</span></span>
+<span class="odt-code-line">// any person</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">display</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;findAny&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().findAny().get());</span></span>
 </code></pre></div>
 
@@ -1554,13 +1570,13 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-style:italic;color:#000000">display</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;findAny parallel&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().parallel().findAny().get());</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// any person</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-style:italic;color:#000000">print</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;findAny sequential&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().findAny().get());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static </span><span style="color:#000000">&lt;T&gt; </span><span style="font-weight:bold;color:#7f0055">void </span><span style="color:#000000">display(String </span><span style="color:#6a3e3e">message</span><span style="color:#000000">, T </span><span style="color:#6a3e3e">value</span><span style="color:#000000">) </span><span style="font-weight:bold;color:#7f0055">throws </span><span style="color:#000000">JsonProcessingException {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(String.</span><span style="font-style:italic;color:#000000">format</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;%s ----&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">message</span><span style="color:#000000">));</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="font-style:italic;color:#0000c0">jsonMapper</span><span style="color:#000000">.writeValueAsString(</span><span style="color:#6a3e3e">value</span><span style="color:#000000">));</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1571,15 +1587,18 @@
 </ul>
 
 <p>The results obtained are as follows:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">all ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">[{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;&quot;gender&quot;:&quot;MALE&quot;},{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;},{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;}]</span></span>
-<span class="odt-code-line"><span style="color:#000000">findAny parallel ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">findAny sequential ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;}</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1">1</a></span>
+<span class="normal"><a href="#__codelineno-11-2">2</a></span>
+<span class="normal"><a href="#__codelineno-11-3">3</a></span>
+<span class="normal"><a href="#__codelineno-11-4">4</a></span>
+<span class="normal"><a href="#__codelineno-11-5">5</a></span>
+<span class="normal"><a href="#__codelineno-11-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a>all ----
+<a id="__codelineno-11-2" name="__codelineno-11-2"></a>[{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;&quot;gender&quot;:&quot;MALE&quot;},{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;},{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;}]
+<a id="__codelineno-11-3" name="__codelineno-11-3"></a>findAny parallel ----
+<a id="__codelineno-11-4" name="__codelineno-11-4"></a>{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;}
+<a id="__codelineno-11-5" name="__codelineno-11-5"></a>findAny sequential ----
+<a id="__codelineno-11-6" name="__codelineno-11-6"></a>{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;}
+</code></pre></div></td></tr></table></div>
 <ul>
   <li>line 4: the parallel execution returned the second element of the list of people. It could have been another one;
   </li>
@@ -1589,9 +1608,9 @@
 
 <p>The use of the [findAny] method seems to make sense only in the parallel processing of a stream.</p>
 <p><a id="refheading132631128277407"></a></p>
-<h3 id="563-skip">5.6.3. <span style="color: #4f81bd"><strong>[skip]</strong></span></h3>
+<h3 id="563-skip">5.6.3. <span style="color: #4f81bd">[skip]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#3f7f5f">// people excluding the first one</span></span>
+<span class="odt-code-line">// people excluding the first one</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">display</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;skip 1&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().skip(1L).collect(Collectors.</span><span style="font-style:italic;color:#000000">toList</span><span style="color:#000000">()));</span></span>
 </code></pre></div>
 
@@ -1607,16 +1626,15 @@
 
 <p>We will use some of these methods later on.</p>
 <p>Execution yields the following result:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">skip 1 ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">[{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;},{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;}]</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1">1</a></span>
+<span class="normal"><a href="#__codelineno-12-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1"></a>skip 1 ----
+<a id="__codelineno-12-2" name="__codelineno-12-2"></a>[{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;},{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;}]
+</code></pre></div></td></tr></table></div>
 <p>The first element of the list (jean) has been omitted.</p>
 <p><a id="refheading104110374082361"></a></p>
-<h3 id="564-limit">5.6.4. <span style="color: #4f81bd"><strong>[limit]</strong></span></h3>
+<h3 id="564-limit">5.6.4. <span style="color: #4f81bd">[limit]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#3f7f5f">// the first 2 people</span></span>
+<span class="odt-code-line">// the first 2 people</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">display</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;limit 2&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().limit(2L).collect(Collectors.</span><span style="font-style:italic;color:#000000">toList</span><span style="color:#000000">()));</span></span>
 </code></pre></div>
 
@@ -1625,15 +1643,14 @@
 
 <p>The [limit] method allows you to keep only the first n elements of a stream. It is not suitable for parallel processing.</p>
 <p>The execution yields the following result:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">limit 2 ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">[{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;},{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;}]</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1">1</a></span>
+<span class="normal"><a href="#__codelineno-13-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1"></a>limit 2 ----
+<a id="__codelineno-13-2" name="__codelineno-13-2"></a>[{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;},{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;}]
+</code></pre></div></td></tr></table></div>
 <p><a id="refheading104112374082361"></a></p>
-<h3 id="565-count">5.6.5. <span style="color: #4f81bd"><strong>[count]</strong></span></h3>
+<h3 id="565-count">5.6.5. <span style="color: #4f81bd">[count]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#3f7f5f">// the number of people</span></span>
+<span class="odt-code-line">// the number of people</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">display</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;count&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().count());</span></span>
 </code></pre></div>
 
@@ -1660,15 +1677,15 @@
 <span class="odt-code-line"><span style="color:#000000">        List&lt;Long&gt; </span><span style="color:#6a3e3e">numbers </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ArrayList&lt;&gt;();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">long </span><span style="color:#6a3e3e">i </span><span style="color:#000000">= 0; </span><span style="color:#6a3e3e">i </span><span style="color:#000000">&lt; </span><span style="color:#6a3e3e">limit</span><span style="color:#000000">; i++) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.add(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;Creating the list of %s numbers in %s ms%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">limit</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime() - </span><span style="color:#6a3e3e">start</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Counting numbers - sequential method</span></span>
 <span class="odt-code-line"><span style="color:#000000">        Stream&lt;Long&gt; </span><span style="color:#6a3e3e">sNumbers </span><span style="color:#000000">= </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.stream();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">start </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">long </span><span style="color:#6a3e3e">count </span><span style="color:#000000">= </span><span style="color:#6a3e3e">sNumbers</span><span style="color:#000000">.count();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;sequential counting: count=%s, duration (ms)=%s%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">count</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime() - </span><span style="color:#6a3e3e">start</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1679,12 +1696,12 @@
 </ul>
 
 <p>The execution yields the following result:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">The JVM detected [8] cores on your machine</span></span>
-<span class="odt-code-line"><span style="color:#000000">creation of the list of 100,000,000 numbers in 4,407 ms</span></span>
-<span class="odt-code-line"><span style="color:#000000">Sequential count: counter=10000000, duration (ms)=67</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1">1</a></span>
+<span class="normal"><a href="#__codelineno-14-2">2</a></span>
+<span class="normal"><a href="#__codelineno-14-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1"></a>The JVM detected [8] cores on your machine
+<a id="__codelineno-14-2" name="__codelineno-14-2"></a>creation of the list of 100,000,000 numbers in 4,407 ms
+<a id="__codelineno-14-3" name="__codelineno-14-3"></a>Sequential count: counter=10000000, duration (ms)=67
+</code></pre></div></td></tr></table></div>
 <p>If we replace line 22 of the code with the following (<strong><span style="color: #000000">Example06d2</span></strong>):</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span style="color:#000000">Stream&lt;Long&gt; </span><span style="color:#6a3e3e">sNumbers </span><span style="color:#000000">= </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.stream().parallel();</span></span>
@@ -1693,14 +1710,14 @@
 <p>we get the following results:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span style="color:#000000">The JVM detected [8] cores on your machine</span></span>
-<span class="odt-code-line"><span style="color:#000000">Creation of the list of 100,000,000 numbers in 4,341 ms</span></span>
-<span class="odt-code-line"><span style="color:#000000">parallel counting: counter=10000000, duration (ms)=100</span></span>
+<span class="odt-code-line">Creation of the list of 100,000,000 numbers in 4,341 ms</span>
+<span class="odt-code-line">parallel counting: counter=10000000, duration (ms)=100</span>
 </code></pre></div>
 
 <p><a id="refheading129531128277407"></a></p>
-<h3 id="566-max-min">5.6.6. <span style="color: #4f81bd"><strong>[max, min]</strong></span></h3>
+<h3 id="566-max-min">5.6.6. <span style="color: #4f81bd">[max, min]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#3f7f5f">// the oldest person</span></span>
+<span class="odt-code-line">// the oldest person</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">display</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;max age&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().max(Comparator.</span><span style="font-style:italic;color:#000000">comparingInt</span><span style="color:#000000">(Person::getAge)).get());</span></span>
 </code></pre></div>
 
@@ -1724,11 +1741,10 @@
 </code></pre></div>
 
 <p>The actual parameter of the [Comparator.comparingInt] method must be a Person --&gt; int lambda here. We pass the reference to the [Person.getAge] method, which has this signature. Ultimately, we will get the person with the oldest age. We obtain an <em>Optional&lt;Person&gt;</em> type, from which we extract the value using the [Optional.get] method. We get the following result:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">max age ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;}</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1">1</a></span>
+<span class="normal"><a href="#__codelineno-15-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1"></a>max age ----
+<a id="__codelineno-15-2" name="__codelineno-15-2"></a>{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;}
+</code></pre></div></td></tr></table></div>
 <p>Calculating the <em>maximum</em> in parallel does not result in any performance gains, as shown in the following example: (<strong><span style="color: #000000">Example06e1</span></strong>):</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">dvp.java8.streams;</span></span>
@@ -1756,7 +1772,7 @@
 <span class="odt-code-line"><span style="color:#000000">        List&lt;Long&gt; </span><span style="color:#6a3e3e">numbers </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ArrayList&lt;&gt;();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">long </span><span style="color:#6a3e3e">i </span><span style="color:#000000">= 0; </span><span style="color:#6a3e3e">i </span><span style="color:#000000">&lt; </span><span style="color:#6a3e3e">limit</span><span style="color:#000000">; i++) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.add(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Random().nextLong());</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;Creating a list of %s numbers in %s ms%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">limit</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime() - </span><span style="color:#6a3e3e">start</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// maximum of the numbers - sequential method</span></span>
 <span class="odt-code-line"><span style="color:#000000">        Stream&lt;Long&gt; </span><span style="color:#6a3e3e">sNumbers </span><span style="color:#000000">= </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.stream();</span></span>
@@ -1764,7 +1780,7 @@
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">verbose</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#3f7f5f">// thread</span></span>
 <span class="odt-code-line"><span style="color:#000000">                System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;[%s]&quot;</span><span style="color:#000000">, Thread.</span><span style="font-style:italic;color:#000000">currentThread</span><span style="color:#000000">().getName());</span></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line">            }</span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// comparison</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">long </span><span style="color:#6a3e3e">v1 </span><span style="color:#000000">= </span><span style="color:#6a3e3e">l1</span><span style="color:#000000">.longValue();</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">long </span><span style="color:#6a3e3e">v2 </span><span style="color:#000000">= </span><span style="color:#6a3e3e">l2</span><span style="color:#000000">.longValue();</span></span>
@@ -1775,15 +1791,15 @@
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> 0;</span></span>
 <span class="odt-code-line"><span style="color:#000000">                } </span><span style="font-weight:bold;color:#7f0055">else </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#000000">+1;</span></span>
-<span class="odt-code-line"><span style="color:#000000">                }</span></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
-<span class="odt-code-line"><span style="color:#000000">        };</span></span>
+<span class="odt-code-line">                }</span>
+<span class="odt-code-line">            }</span>
+<span class="odt-code-line">        };</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">start </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// max_length = sNumbers.max(Comparator.naturalOrder()).get();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">long </span><span style="color:#6a3e3e">max </span><span style="color:#000000">= </span><span style="color:#6a3e3e">sNumbers</span><span style="color:#000000">.max(</span><span style="color:#6a3e3e">compLong</span><span style="color:#000000">).get();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;%nSequential max: max=%s, duration (ms)=%s%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">max</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime() - </span><span style="color:#6a3e3e">start</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1807,48 +1823,49 @@
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002D1000000548A8FB754.png" style="display:inline-block; margin:4px;width:11.441cm;height:1.334cm;" class="odt-zoomable" data-zoom-src="images/10000000000002D1000000548A8FB754.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>The parallel execution was therefore slower. If we increase the number of numbers to 10 million with <em><code>verbose=false</code></em>, we get the following results:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">The JVM detected [8] cores on your machine</span></span>
-<span class="odt-code-line"><span style="color:#000000">creation of the list of 100,000,000 numbers in 3764 ms</span></span>
-<span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">Sequential max: max=9223370471463514417, duration (ms)=53</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-16-1">1</a></span>
+<span class="normal"><a href="#__codelineno-16-2">2</a></span>
+<span class="normal"><a href="#__codelineno-16-3">3</a></span>
+<span class="normal"><a href="#__codelineno-16-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1"></a>The JVM detected [8] cores on your machine
+<a id="__codelineno-16-2" name="__codelineno-16-2"></a>creation of the list of 100,000,000 numbers in 3764 ms
+<a id="__codelineno-16-3" name="__codelineno-16-3"></a>
+<a id="__codelineno-16-4" name="__codelineno-16-4"></a>Sequential max: max=9223370471463514417, duration (ms)=53
+</code></pre></div></td></tr></table></div>
 <p>For sequential execution:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">The JVM detected [8] cores on your machine</span></span>
-<span class="odt-code-line"><span style="color:#000000">Creation of the list of 100,000,000 numbers in 3,760 ms</span></span>
-<span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">parallel max: max=9223365260999360873, duration (ms)=77</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-1">1</a></span>
+<span class="normal"><a href="#__codelineno-17-2">2</a></span>
+<span class="normal"><a href="#__codelineno-17-3">3</a></span>
+<span class="normal"><a href="#__codelineno-17-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1"></a>The JVM detected [8] cores on your machine
+<a id="__codelineno-17-2" name="__codelineno-17-2"></a>Creation of the list of 100,000,000 numbers in 3,760 ms
+<a id="__codelineno-17-3" name="__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4"></a>parallel max: max=9223365260999360873, duration (ms)=77
+</code></pre></div></td></tr></table></div>
 <p>for parallel execution, which remains slower.</p>
 <p>We use the [Stream.min] method in a similar way:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#3f7f5f">// the lightest person</span></span>
+<span class="odt-code-line">// the lightest person</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">display</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;min weight&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().min(Comparator.</span><span style="font-style:italic;color:#000000">comparingDouble</span><span style="color:#000000">(Person::getWeight)).get());</span></span>
 </code></pre></div>
 
 <p><a id="refheading104114374082361"></a></p>
-<h3 id="567-reduce">5.6.7. <span style="color: #4f81bd"><strong>[reduce]</strong></span></h3>
+<h3 id="567-reduce">5.6.7. <span style="color: #4f81bd">[reduce]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
-<span class="odt-code-line"><span style="color:#3f7f5f">// the total age of all people</span></span>
+<span class="odt-code-line">// the total age of all people</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">print</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;total age (reduce)&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().map(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getAge()).reduce(0, (</span><span style="color:#6a3e3e">a1</span><span style="color:#000000">, </span><span style="color:#6a3e3e">a2</span><span style="color:#000000">) -&gt; </span><span style="color:#6a3e3e">a1 </span><span style="color:#000000">+ </span><span style="color:#6a3e3e">a2</span><span style="color:#000000">));</span></span>
 </code></pre></div>
 
 <p>The [reduce] method was introduced in Section<a href="#refheading129501128277407"><u><span style="color: #0563c1"> 5.3</span></u></a>. Line 2 above sums the ages of all people. The result is as follows:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">total age (reduce) ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">60</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-18-1">1</a></span>
+<span class="normal"><a href="#__codelineno-18-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1"></a>total age (reduce) ----
+<a id="__codelineno-18-2" name="__codelineno-18-2"></a>60
+</code></pre></div></td></tr></table></div>
 <p><a id="refheading104116374082361"></a></p>
-<h3 id="568-sorted">5.6.8. <span style="color: #4f81bd"><strong>[sorted]</strong></span></h3>
+<h3 id="568-sorted">5.6.8. <span style="color: #4f81bd">[sorted]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#3f7f5f">// people by ascending age</span></span>
+<span class="odt-code-line">// people by ascending age</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">display</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;people by ascending age&quot;</span><span style="color:#000000">,</span></span>
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().sorted(Comparator.</span><span style="font-style:italic;color:#000000">comparingInt</span><span style="color:#000000">(Person::getAge)).collect(Collectors.</span><span style="font-style:italic;color:#000000">toList</span><span style="color:#000000">()));</span></span>
-<span class="odt-code-line"><span style="color:#3f7f5f">// people sorted by alphabetical order of names</span></span>
+<span class="odt-code-line">// people sorted by alphabetical order of names</span>
 <span class="odt-code-line"><span style="color:#000000">List&lt;Person&gt; </span><span style="color:#6a3e3e">people = people</span><span style="color:#000000">.stream().sorted((</span><span style="color:#6a3e3e">p1</span><span style="color:#000000">, </span><span style="color:#6a3e3e">p2</span><span style="color:#000000">) -&gt; </span><span style="color:#6a3e3e">p1</span><span style="color:#000000">.getName().compareTo(</span><span style="color:#6a3e3e">p2</span><span style="color:#000000">.getName())).collect(Collectors.</span><span style="font-style:italic;color:#000000">toList</span><span style="color:#000000">());</span></span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">display</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;people sorted by alphabetical order of names&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">lPeople</span><span style="color:#000000">);</span></span>
 </code></pre></div>
@@ -1863,13 +1880,14 @@
 </code></pre></div>
 
 <p>This lambda compares the names of the people. The results obtained are as follows:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">people in ascending order by age ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">[{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;},{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;},{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;}]</span></span>
-<span class="odt-code-line"><span style="color:#000000">People in alphabetical order by name ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">[{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;},{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;},{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;}]</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-19-1">1</a></span>
+<span class="normal"><a href="#__codelineno-19-2">2</a></span>
+<span class="normal"><a href="#__codelineno-19-3">3</a></span>
+<span class="normal"><a href="#__codelineno-19-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1"></a>people in ascending order by age ----
+<a id="__codelineno-19-2" name="__codelineno-19-2"></a>[{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;},{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;},{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;}]
+<a id="__codelineno-19-3" name="__codelineno-19-3"></a>People in alphabetical order by name ----
+<a id="__codelineno-19-4" name="__codelineno-19-4"></a>[{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;FEMALE&quot;},{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;},{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;FEMALE&quot;}]
+</code></pre></div></td></tr></table></div>
 <p>Parallel execution of the sort does not seem possible, as shown in the following code (<strong><span style="color: #000000">Example06f1</span></strong>):</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">dvp.java8.streams;</span></span>
@@ -1894,8 +1912,8 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// data</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">final long </span><span style="color:#6a3e3e">limit </span><span style="color:#000000">= 100L;</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">final boolean </span><span style="color:#6a3e3e">verbose </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">//        final long limit = 10,000,000L;</span></span>
-<span class="odt-code-line"><span style="color:#000000">//        final boolean verbose = false;</span></span>
+<span class="odt-code-line">//        final long limit = 10,000,000L;</span>
+<span class="odt-code-line">//        final boolean verbose = false;</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// number of processors</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;The JVM detected [%s] cores on your machine%n&quot;</span><span style="color:#000000">, Runtime.</span><span style="font-style:italic;color:#000000">getRuntime</span><span style="color:#000000">().availableProcessors());</span></span>
@@ -1904,7 +1922,7 @@
 <span class="odt-code-line"><span style="color:#000000">        List&lt;Integer&gt; </span><span style="color:#6a3e3e">numbers </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ArrayList&lt;&gt;();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">long </span><span style="color:#6a3e3e">i </span><span style="color:#000000">= 0; </span><span style="color:#6a3e3e">i </span><span style="color:#000000">&lt; </span><span style="color:#6a3e3e">limit</span><span style="color:#000000">; i++) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.add(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Random().nextInt(1000));</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;Creating a list of %s numbers in %s ms%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">limit</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime() - </span><span style="color:#6a3e3e">start</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Sorting the numbers - sequential method</span></span>
 <span class="odt-code-line"><span style="color:#000000">        Stream&lt;Integer&gt; </span><span style="color:#6a3e3e">sNumbers </span><span style="color:#000000">= </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.stream();</span></span>
@@ -1913,7 +1931,7 @@
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">verbose</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#3f7f5f">// thread</span></span>
 <span class="odt-code-line"><span style="color:#000000">                System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;[%s]&quot;</span><span style="color:#000000">, Thread.</span><span style="font-style:italic;color:#000000">currentThread</span><span style="color:#000000">().getName());</span></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line">            }</span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// comparison</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">v1 </span><span style="color:#000000">= </span><span style="color:#6a3e3e">i1</span><span style="color:#000000">.intValue();</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">v2 </span><span style="color:#000000">= </span><span style="color:#6a3e3e">i2</span><span style="color:#000000">.intValue();</span></span>
@@ -1924,21 +1942,21 @@
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> 0;</span></span>
 <span class="odt-code-line"><span style="color:#000000">                } </span><span style="font-weight:bold;color:#7f0055">else </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#000000">-1;</span></span>
-<span class="odt-code-line"><span style="color:#000000">                }</span></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
-<span class="odt-code-line"><span style="color:#000000">        };</span></span>
+<span class="odt-code-line">                }</span>
+<span class="odt-code-line">            }</span>
+<span class="odt-code-line">        };</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">verbose</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">display</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;numbers&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">sNumbers</span><span style="color:#000000">.sorted(</span><span style="color:#6a3e3e">compInt</span><span style="color:#000000">).collect(Collectors.</span><span style="font-style:italic;color:#000000">toList</span><span style="color:#000000">()));</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;sequential sort: duration (ms)=%s%n&quot;</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime() - </span><span style="color:#6a3e3e">start</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    }</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static </span><span style="color:#000000">&lt;T&gt; </span><span style="font-weight:bold;color:#7f0055">void </span><span style="color:#000000">display(String </span><span style="color:#6a3e3e">message</span><span style="color:#000000">, T </span><span style="color:#6a3e3e">value</span><span style="color:#000000">) </span><span style="font-weight:bold;color:#7f0055">throws </span><span style="color:#000000">JsonProcessingException {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(String.</span><span style="font-style:italic;color:#000000">format</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;%s ----&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">message</span><span style="color:#000000">));</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="font-style:italic;color:#0000c0">jsonMapper</span><span style="color:#000000">.writeValueAsString(</span><span style="color:#6a3e3e">value</span><span style="color:#000000">));</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1961,13 +1979,13 @@
 
 <p>Surprisingly, we find that the stream of numbers was sorted using a single thread. There was no parallelism. Or am I missing something?</p>
 <p><a id="refheading104118374082361"></a></p>
-<h3 id="569-anymatch-nonematch-allmatch">5.6.9. <span style="color: #4f81bd"><strong>[anyMatch, noneMatch, allMatch]</strong></span></h3>
+<h3 id="569-anymatch-nonematch-allmatch">5.6.9. <span style="color: #4f81bd">[anyMatch, noneMatch, allMatch]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#3f7f5f">// Are there people over 100 years old?</span></span>
+<span class="odt-code-line">// Are there people over 100 years old?</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">display</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;people over 100 years old (anyMatch)&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().anyMatch(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getAge() &gt; 100));</span></span>
-<span class="odt-code-line"><span style="color:#3f7f5f">// Are all people 100 years old or younger?</span></span>
+<span class="odt-code-line">// Are all people 100 years old or younger?</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">display</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;people over 100 years old (noneMatch)&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().noneMatch(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getAge() &gt; 100));</span></span>
-<span class="odt-code-line"><span style="color:#3f7f5f">// Are all people over 8 years old?</span></span>
+<span class="odt-code-line">// Are all people over 8 years old?</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">display</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;people over 8 years old (allMatch)&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().allMatch(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getAge() &gt; 8));</span></span>
 </code></pre></div>
 
@@ -1982,19 +2000,22 @@
 </ul>
 
 <p>The results obtained are as follows:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">people over 100 years old (anyMatch) ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">false</span></span>
-<span class="odt-code-line"><span style="color:#000000">people over 100 years old (noneMatch) ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">true</span></span>
-<span class="odt-code-line"><span style="color:#000000">people over 8 years old (allMatch) ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">true</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-20-1">1</a></span>
+<span class="normal"><a href="#__codelineno-20-2">2</a></span>
+<span class="normal"><a href="#__codelineno-20-3">3</a></span>
+<span class="normal"><a href="#__codelineno-20-4">4</a></span>
+<span class="normal"><a href="#__codelineno-20-5">5</a></span>
+<span class="normal"><a href="#__codelineno-20-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1"></a>people over 100 years old (anyMatch) ----
+<a id="__codelineno-20-2" name="__codelineno-20-2"></a>false
+<a id="__codelineno-20-3" name="__codelineno-20-3"></a>people over 100 years old (noneMatch) ----
+<a id="__codelineno-20-4" name="__codelineno-20-4"></a>true
+<a id="__codelineno-20-5" name="__codelineno-20-5"></a>people over 8 years old (allMatch) ----
+<a id="__codelineno-20-6" name="__codelineno-20-6"></a>true
+</code></pre></div></td></tr></table></div>
 <p><a id="refheading104120374082361"></a></p>
-<h3 id="5610-collectcollectorsgroupingby">5.6.10. <span style="color: #4f81bd"><strong>[collect(Collectors.groupingBy)]</strong></span></h3>
+<h3 id="5610-collectcollectorsgroupingby">5.6.10. <span style="color: #4f81bd">[collect(Collectors.groupingBy)]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
-<span class="odt-code-line"><span style="color:#3f7f5f">// We group people by gender</span></span>
+<span class="odt-code-line">// We group people by gender</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">print</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;people grouped by gender&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">people</span><span style="color:#000000">.stream().collect(Collectors.</span><span style="font-style:italic;color:#000000">groupingBy</span><span style="color:#000000">(</span><span style="color:#6a3e3e">p </span><span style="color:#000000">-&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getGender())));</span></span>
 </code></pre></div>
 
@@ -2002,11 +2023,10 @@
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000378000002E52A78AF31.png" style="display:inline-block; margin:4px;width:14.09cm;height:11.758cm;" class="odt-zoomable" data-zoom-src="images/1000000000000378000002E52A78AF31.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>The [groupingBy] method creates a <em>Map&lt;K,List&lt;T&gt;&gt;</em> from a <em>Stream&lt;T&gt;</em>. The key <strong>K</strong> is provided by the [groupingBy] method’s parameter of type Function&lt;T,K&gt;, whose sole method has the signature: <strong>K apply(T t)</strong>. If we want to create a map indexed by a person’s gender, we must provide a function that generates the gender from a person. Here, we pass the reference to the [Person.getGender] method as the actual parameter of the [groupingBy] method. The results obtained are as follows:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">people grouped by gender ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;MALE&quot;:[{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;}],&quot;WOMAN&quot;:[{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;WOMAN&quot;},{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;WOMAN&quot;}]}</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-21-1">1</a></span>
+<span class="normal"><a href="#__codelineno-21-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1"></a>people grouped by gender ----
+<a id="__codelineno-21-2" name="__codelineno-21-2"></a>{&quot;MALE&quot;:[{&quot;name&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;weight&quot;:70.0,&quot;gender&quot;:&quot;MALE&quot;}],&quot;WOMAN&quot;:[{&quot;name&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;weight&quot;:30.0,&quot;gender&quot;:&quot;WOMAN&quot;},{&quot;name&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;weight&quot;:55.0,&quot;gender&quot;:&quot;WOMAN&quot;}]}
+</code></pre></div></td></tr></table></div>
 <p>Line 2 contains the JSON string of a dictionary indexed by two keys: MAN and WOMAN.</p>
 <p>Parallel computation does not result in performance gains, as shown in the following example (<strong><span style="color: #000000">Example06g1</span></strong>):</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -2034,8 +2054,8 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// data</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">final long </span><span style="color:#6a3e3e">limit </span><span style="color:#000000">= 100L;</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">final boolean </span><span style="color:#6a3e3e">verbose </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">//        final long limit = 10,000,000L;</span></span>
-<span class="odt-code-line"><span style="color:#000000">//        final boolean verbose = false;</span></span>
+<span class="odt-code-line">//        final long limit = 10,000,000L;</span>
+<span class="odt-code-line">//        final boolean verbose = false;</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// number of processors</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;The JVM detected [%s] cores on your machine%n&quot;</span><span style="color:#000000">, Runtime.</span><span style="font-style:italic;color:#000000">getRuntime</span><span style="color:#000000">().availableProcessors());</span></span>
@@ -2044,16 +2064,16 @@
 <span class="odt-code-line"><span style="color:#000000">        List&lt;Integer&gt; </span><span style="color:#6a3e3e">numbers </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ArrayList&lt;&gt;();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">long </span><span style="color:#6a3e3e">i </span><span style="color:#000000">= 0; </span><span style="color:#6a3e3e">i </span><span style="color:#000000">&lt; </span><span style="color:#6a3e3e">limit</span><span style="color:#000000">; i++) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.add(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Random().nextInt(1000));</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;Creating a list of %s numbers in %s ms%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">limit</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime() - </span><span style="color:#6a3e3e">start</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Grouping numbers by hundreds - sequential method</span></span>
 <span class="odt-code-line"><span style="color:#000000">        Stream&lt;Integer&gt; </span><span style="color:#6a3e3e">sNumbers </span><span style="color:#000000">= </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.stream();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        Function&lt;Integer, Integer&gt; </span><span style="color:#6a3e3e">groupByHundreds </span><span style="color:#000000">= </span><span style="color:#6a3e3e">n </span><span style="color:#000000">-&gt; {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">verbose</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">                System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;[%s]&quot;</span><span style="color:#000000">, Thread.</span><span style="font-style:italic;color:#000000">currentThread</span><span style="color:#000000">().getName());</span></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line">            }</span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#6a3e3e">n </span><span style="color:#000000">/ 100;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        };</span></span>
+<span class="odt-code-line">        };</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">start </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Map&lt;Integer, List&lt;Integer&gt;&gt; numbers = sNumbers.collect(Collectors.groupingBy(number -&gt; number / 100));</span></span>
 <span class="odt-code-line"><span style="color:#000000">        Map&lt;Integer, List&lt;Integer&gt;&gt; </span><span style="color:#6a3e3e">lNumbers </span><span style="color:#000000">= </span><span style="color:#6a3e3e">sNumbers</span><span style="color:#000000">.collect(Collectors.</span><span style="font-style:italic;color:#000000">groupingBy</span><span style="color:#000000">(</span><span style="color:#6a3e3e">groupByCent</span><span style="color:#000000">));</span></span>
@@ -2061,15 +2081,15 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// results</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">verbose</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">print</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;grouped numbers&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">lNumbers</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static </span><span style="color:#000000">&lt;T&gt; </span><span style="font-weight:bold;color:#7f0055">void </span><span style="color:#000000">display(String </span><span style="color:#6a3e3e">message</span><span style="color:#000000">, T </span><span style="color:#6a3e3e">value</span><span style="color:#000000">) </span><span style="font-weight:bold;color:#7f0055">throws </span><span style="color:#000000">JsonProcessingException {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(String.</span><span style="font-style:italic;color:#000000">format</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;%s ----&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">message</span><span style="color:#000000">));</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="font-style:italic;color:#0000c0">jsonMapper</span><span style="color:#000000">.writeValueAsString(</span><span style="color:#6a3e3e">value</span><span style="color:#000000">));</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -2092,9 +2112,9 @@
 
 <p>We can see that parallel execution of the grouping has degraded performance.</p>
 <p><a id="refheading104122374082361"></a></p>
-<h3 id="5611-distinct">5.6.11. <span style="color: #4f81bd"><strong>[distinct]</strong></span></h3>
+<h3 id="5611-distinct">5.6.11. <span style="color: #4f81bd">[distinct]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
-<span class="odt-code-line"><span style="color:#3f7f5f">// Remove duplicate elements from a list</span></span>
+<span class="odt-code-line">// Remove duplicate elements from a list</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">display</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;distinct&quot;</span><span style="color:#000000">, Stream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 2, 1).distinct().collect(Collectors.</span><span style="font-style:italic;color:#000000">toList</span><span style="color:#000000">()));</span></span>
 </code></pre></div>
 
@@ -2105,15 +2125,14 @@
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000024B0000011ABE33D74B.png" style="display:inline-block; margin:4px;width:9.32cm;height:4.477cm;" class="odt-zoomable" data-zoom-src="images/100000000000024B0000011ABE33D74B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>It allows you to create a <em>Stream</em> from explicitly provided values. The results of the execution are as follows:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">distinct ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">[1,2]</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-22-1">1</a></span>
+<span class="normal"><a href="#__codelineno-22-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1"></a>distinct ----
+<a id="__codelineno-22-2" name="__codelineno-22-2"></a>[1,2]
+</code></pre></div></td></tr></table></div>
 <p><a id="refheading249811002124660"></a></p>
-<h3 id="5612-flatmap">5.6.12. <span style="color: #4f81bd"><strong>[flatMap]</strong></span></h3>
+<h3 id="5612-flatmap">5.6.12. <span style="color: #4f81bd">[flatMap]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
-<span class="odt-code-line"><span style="color:#3f7f5f">// From a Stream&lt;Stream&lt;T&gt;&gt;, we create a Stream&lt;T&gt;</span></span>
+<span class="odt-code-line">// From a Stream&lt;Stream&lt;T&gt;&gt;, we create a Stream&lt;T&gt;</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">print</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;flatMap&quot;</span><span style="color:#000000">, Stream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 2, 3).flatMap(</span><span style="color:#6a3e3e">i </span><span style="color:#000000">-&gt; Stream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">, </span><span style="color:#6a3e3e">i </span><span style="color:#000000">+ 10)).collect(Collectors.</span><span style="font-style:italic;color:#000000">toList</span><span style="color:#000000">()));</span></span>
 </code></pre></div>
 
@@ -2129,14 +2148,13 @@
 </ul>
 
 <p>If, instead of the [flatMap] method, we had used the [map] method described in Section<a href="#refheading137031128277407"><u><span style="color: #0563c1"> 5.5</span></u></a>, the result would be a <em>Stream&lt;Stream&lt;R&gt;&gt;</em> type<em>,</em> where each element of type T in the initial stream would have produced a <em>Stream&lt;R&gt;</em> element. The [flatMap] method, on the other hand, returns a <em>Stream&lt;R&gt;</em> type. It flattens the various <em>Stream&lt;R&gt;</em> streams into a single stream. This is what the results of executing the previous code show:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">flatMap ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">[1,11,2,12,3,13]</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-23-1">1</a></span>
+<span class="normal"><a href="#__codelineno-23-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1"></a>flatMap ----
+<a id="__codelineno-23-2" name="__codelineno-23-2"></a>[1,11,2,12,3,13]
+</code></pre></div></td></tr></table></div>
 <p>There are specialized variants of [flatMap]:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
-<span class="odt-code-line"><span style="color:#3f7f5f">// From a Stream&lt;IntStream&gt;, we create an IntStream and calculate its sum</span></span>
+<span class="odt-code-line">// From a Stream&lt;IntStream&gt;, we create an IntStream and calculate its sum</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">print</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;flatMapToInt&quot;</span><span style="color:#000000">, Stream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 2, 3).flatMapToInt(</span><span style="color:#6a3e3e">i </span><span style="color:#000000">-&gt; IntStream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">, </span><span style="color:#6a3e3e">i </span><span style="color:#000000">+ 10)).sum());</span></span>
 </code></pre></div>
 
@@ -2149,19 +2167,20 @@
 <p><em>IntStream</em> is a stream of <em>int</em>. This type is preferable to the <em>Stream&lt;Integer&gt;</em> type because its processing avoids boxing/unboxing between the <em>Integer</em> and <em>int</em> types. This interface inherits many methods from the Stream&lt;T&gt; type and adds others, including the [sum] method above, which sums the elements of <em>the IntStream</em>. </p>
 <p>The following code illustrates the use of the analogous [flatMapToDouble] method:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
-<span class="odt-code-line"><span style="color:#3f7f5f">// From a Stream&lt;DoubleStream&gt;, we create a DoubleStream and then an array</span></span>
+<span class="odt-code-line">// From a Stream&lt;DoubleStream&gt;, we create a DoubleStream and then an array</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">print</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;flatMapToDouble&quot;</span><span style="color:#000000">, Stream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 2, 3).flatMapToDouble(</span><span style="color:#6a3e3e">i </span><span style="color:#000000">-&gt; DoubleStream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">, </span><span style="color:#6a3e3e">i </span><span style="color:#000000">* 1.2)).toArray());</span></span>
 </code></pre></div>
 
 <p>The [DoubleStream.toArray] method allows you to convert from a <em>DoubleStream</em> type to a <em>double[]</em> type.</p>
 <p>The results for these two examples are as follows:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">flatMapToInt ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">42</span></span>
-<span class="odt-code-line"><span style="color:#000000">flatMapToDouble ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">[1.0,1.2,2.0,2.4,3.0,3.5999999999999996]</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-24-1">1</a></span>
+<span class="normal"><a href="#__codelineno-24-2">2</a></span>
+<span class="normal"><a href="#__codelineno-24-3">3</a></span>
+<span class="normal"><a href="#__codelineno-24-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1"></a>flatMapToInt ----
+<a id="__codelineno-24-2" name="__codelineno-24-2"></a>42
+<a id="__codelineno-24-3" name="__codelineno-24-3"></a>flatMapToDouble ----
+<a id="__codelineno-24-4" name="__codelineno-24-4"></a>[1.0,1.2,2.0,2.4,3.0,3.5999999999999996]
+</code></pre></div></td></tr></table></div>
 <p>The following example demonstrates the performance gains achieved by switching from a <em>Stream&lt;Long&gt;</em> type to a <em>LongStream</em> type (<strong>Example06i1</strong>):</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">dvp.java8.streams;</span></span>
@@ -2181,14 +2200,14 @@
 <span class="odt-code-line"><span style="color:#000000">        List&lt;Long&gt; </span><span style="color:#6a3e3e">numbers </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ArrayList&lt;&gt;();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">long </span><span style="color:#6a3e3e">i </span><span style="color:#000000">= 0; </span><span style="color:#6a3e3e">i </span><span style="color:#000000">&lt; </span><span style="color:#6a3e3e">limit</span><span style="color:#000000">; i++) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.add(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;Creating a list of %s numbers in %s ms%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">limit</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime() - </span><span style="color:#6a3e3e">start</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Sum of numbers - sequential method</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">start </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">long </span><span style="color:#6a3e3e">sum </span><span style="color:#000000">= </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.stream().reduce(0L, (</span><span style="color:#6a3e3e">s</span><span style="color:#000000">, </span><span style="color:#6a3e3e">i</span><span style="color:#000000">) -&gt; </span><span style="color:#6a3e3e">s </span><span style="color:#000000">+ </span><span style="color:#6a3e3e">i</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;Sequential sum of the Stream&lt;Integer&gt;: sum=%s, duration (ms)=%s%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">sum</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Date().getTime() - </span><span style="color:#6a3e3e">start</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -2197,50 +2216,55 @@
 </ul>
 
 <p>The following results are obtained:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">The JVM detected [8] cores on your machine</span></span>
-<span class="odt-code-line"><span style="color:#000000">creation of the list of 100,000,000 numbers in 4,537 ms</span></span>
-<span class="odt-code-line"><span style="color:#000000">Sequential sum of the Stream&lt;Integer&gt;: sum=49999995000000, duration (ms)=226</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-25-1">1</a></span>
+<span class="normal"><a href="#__codelineno-25-2">2</a></span>
+<span class="normal"><a href="#__codelineno-25-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1"></a>The JVM detected [8] cores on your machine
+<a id="__codelineno-25-2" name="__codelineno-25-2"></a>creation of the list of 100,000,000 numbers in 4,537 ms
+<a id="__codelineno-25-3" name="__codelineno-25-3"></a>Sequential sum of the Stream&lt;Integer&gt;: sum=49999995000000, duration (ms)=226
+</code></pre></div></td></tr></table></div>
 <p>Now, let’s replace line 22 with the following (<strong>Example06i2</strong>):</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">long </span><span style="color:#6a3e3e">sum </span><span style="color:#000000">= </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.stream().mapToLong(</span><span style="color:#6a3e3e">n </span><span style="color:#000000">-&gt; </span><span style="color:#6a3e3e">n</span><span style="color:#000000">.longValue()).sum();</span></span>
 </code></pre></div>
 
 <p>The <em>Stream&lt;Integer&gt;.mapToLong</em> method allows us to obtain a <em>LongStream</em> of primitive <em>long</em> elements, which we then sum using the <em>sum</em> function. We then obtain the following results:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">The JVM detected [8] cores on your machine</span></span>
-<span class="odt-code-line"><span style="color:#000000">creation of the list of 100,000,000 numbers in 4,511 ms</span></span>
-<span class="odt-code-line"><span style="color:#000000">Sequential sum of the LongStream: sum=49999995000000, duration (ms)=99</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-26-1">1</a></span>
+<span class="normal"><a href="#__codelineno-26-2">2</a></span>
+<span class="normal"><a href="#__codelineno-26-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1"></a>The JVM detected [8] cores on your machine
+<a id="__codelineno-26-2" name="__codelineno-26-2"></a>creation of the list of 100,000,000 numbers in 4,511 ms
+<a id="__codelineno-26-3" name="__codelineno-26-3"></a>Sequential sum of the LongStream: sum=49999995000000, duration (ms)=99
+</code></pre></div></td></tr></table></div>
 <p>The performance gain is clear.</p>
 <p><a id="refheading104124374082361"></a></p>
-<h3 id="5613-primitive-number-stream-methods">5.6.13. <span style="color: #4f81bd"><strong>primitive number stream methods</strong></span></h3>
+<h3 id="5613-primitive-number-stream-methods">5.6.13. <span style="color: #4f81bd">primitive number stream methods</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
-<span class="odt-code-line"><span style="color:#3f7f5f">// max of an int stream</span></span>
+<span class="odt-code-line">// max of an int stream</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">print</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;IntStream max&quot;</span><span style="color:#000000">, IntStream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 10, 8).max());</span></span>
-<span class="odt-code-line"><span style="color:#3f7f5f">// min of a double stream</span></span>
+<span class="odt-code-line">// min of a double stream</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">print</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;DoubleStream min&quot;</span><span style="color:#000000">, DoubleStream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1.5, 10.4, 8.9).min());</span></span>
-<span class="odt-code-line"><span style="color:#3f7f5f">// average of an int stream</span></span>
+<span class="odt-code-line">// average of an int stream</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">print</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;IntStream average&quot;</span><span style="color:#000000">, IntStream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 10, 8).average().getAsDouble());</span></span>
-<span class="odt-code-line"><span style="color:#3f7f5f">// statistics of an int stream</span></span>
+<span class="odt-code-line">// statistics of an int stream</span>
 <span class="odt-code-line"><span style="font-style:italic;color:#000000">print</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;IntStream summaryStatistics&quot;</span><span style="color:#000000">, IntStream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 10, 8).summaryStatistics());</span></span>
 </code></pre></div>
 
 <p>Streams of primitive values (int, long, double) provide methods tailored to these types. The result of executing the previous code is as follows:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">IntStream max ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;asInt&quot;:10,&quot;present&quot;:true}</span></span>
-<span class="odt-code-line"><span style="color:#000000">DoubleStream min ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;asDouble&quot;:1.5,&quot;present&quot;:true}</span></span>
-<span class="odt-code-line"><span style="color:#000000">IntStream average ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">6.333333333333333</span></span>
-<span class="odt-code-line"><span style="color:#000000">IntStream summaryStatistics ----</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;count&quot;:3,&quot;sum&quot;:19,&quot;min&quot;:1,&quot;max&quot;:10,&quot;average&quot;:6.333333333333333}</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-27-1">1</a></span>
+<span class="normal"><a href="#__codelineno-27-2">2</a></span>
+<span class="normal"><a href="#__codelineno-27-3">3</a></span>
+<span class="normal"><a href="#__codelineno-27-4">4</a></span>
+<span class="normal"><a href="#__codelineno-27-5">5</a></span>
+<span class="normal"><a href="#__codelineno-27-6">6</a></span>
+<span class="normal"><a href="#__codelineno-27-7">7</a></span>
+<span class="normal"><a href="#__codelineno-27-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1"></a>IntStream max ----
+<a id="__codelineno-27-2" name="__codelineno-27-2"></a>{&quot;asInt&quot;:10,&quot;present&quot;:true}
+<a id="__codelineno-27-3" name="__codelineno-27-3"></a>DoubleStream min ----
+<a id="__codelineno-27-4" name="__codelineno-27-4"></a>{&quot;asDouble&quot;:1.5,&quot;present&quot;:true}
+<a id="__codelineno-27-5" name="__codelineno-27-5"></a>IntStream average ----
+<a id="__codelineno-27-6" name="__codelineno-27-6"></a>6.333333333333333
+<a id="__codelineno-27-7" name="__codelineno-27-7"></a>IntStream summaryStatistics ----
+<a id="__codelineno-27-8" name="__codelineno-27-8"></a>{&quot;count&quot;:3,&quot;sum&quot;:19,&quot;min&quot;:1,&quot;max&quot;:10,&quot;average&quot;:6.333333333333333}
+</code></pre></div></td></tr></table></div>
 <ul>
   <li>The result of line 2 of the code is an <i>OptionalInt</i> type analogous to <i>the Optional&lt;Integer&gt; </i>type. The value stored in this object can be retrieved using the [getAsInt()] method. The presence of a value can be checked using the [isPresent()] method. Line 2 of the results does not mean that the [OptionalInt] class has fields named [asInt] and [present]. By default, the JSON library uses all public <i>getX </i>and <i>isY </i>methods of the object to be serialized to JSON. And here, there is indeed a [getAsInt] method and another [isPresent] method, even though the [asInt, present] fields themselves do not exist;
   </li>

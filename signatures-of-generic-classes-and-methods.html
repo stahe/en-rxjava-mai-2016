@@ -594,7 +594,7 @@
 
 
 <p><a id="refheading2073011760159442"></a></p>
-<h1 id="3-signatures-of-generic-classes-and-methods">3. <span style="color: #365f91"><strong>Signatures of Generic Classes and Methods</strong></span></h1>
+<h1 id="3-signatures-of-generic-classes-and-methods">3. <span style="color: #365f91">Signatures of Generic Classes and Methods</span></h1>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000E0000000A22E7E1A87.png" style="display:inline-block; margin:4px;width:4.15cm;height:3cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E0000000A22E7E1A87.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>The RxJava library has many methods that accept instances of generic interfaces as parameters. Sometimes, their signatures are complex. Here are a few examples:</p>
@@ -619,8 +619,8 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">List&lt;String&gt; </span><span style="color:#0000c0">messages</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// the body of the response</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">T </span><span style="color:#0000c0">body</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -702,10 +702,8 @@
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000027D000001854D86DED3.png" style="display:inline-block; margin:4px;width:11.786cm;height:7.197cm;" class="odt-zoomable" data-zoom-src="images/100000000000027D000001854D86DED3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p><em>Func1</em> defines a functional interface, i.e., an interface with a single method. Functional interfaces form the basis of Java 8 lambda expressions. Here, the interface’s method is defined as:</p>
-<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">R call(T t)</span></span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>R call(T t)
 </code></pre></div>
-
 <p>So <strong>T</strong> is the type of the parameter passed to [call] and <strong>R is</strong> the type of the result obtained. Let’s return to the definition of the [map] method:</p>
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span style="color:#000000">public final &lt;R&gt; Observable&lt;R&gt; </span><span style="font-weight:bold">map</span><span style="color:#000000">(Func1&lt;? super T,? extends R&gt; func)</span></span>
@@ -730,16 +728,16 @@
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">set(T </span><span style="color:#6a3e3e">t</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">t </span><span style="color:#000000">= </span><span style="color:#6a3e3e">t</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">T get() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#0000c0">t</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">&lt;U </span><span style="font-weight:bold;color:#7f0055">extends </span><span style="color:#000000">Number&gt; </span><span style="font-weight:bold;color:#7f0055">void </span><span style="color:#000000">inspect(U </span><span style="color:#6a3e3e">u</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;T: &quot; </span><span style="color:#000000">+ </span><span style="color:#0000c0">t</span><span style="color:#000000">.getClass().getName());</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;U: &quot; </span><span style="color:#000000">+ </span><span style="color:#6a3e3e">u</span><span style="color:#000000">.getClass().getName());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">main(String[] </span><span style="color:#6a3e3e">args</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        Box&lt;Integer&gt; </span><span style="color:#6a3e3e">integerBox </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Box&lt;&gt;();</span></span>
@@ -747,8 +745,8 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">integerBox</span><span style="color:#000000">.inspect(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Long(20));</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">integerBox</span><span style="color:#000000">.inspect(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Double(-1.78));</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">//integerBox.inspect(&quot;some text&quot;); // error: this is still a String!</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -758,10 +756,8 @@
   </li>
 </ul>
 
-<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">&lt;T1, T2, ..., Tn&gt; TResult method(parameters ...)</span></span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>&lt;T1, T2, ..., Tn&gt; TResult method(parameters ...)
 </code></pre></div>
-
 <p>Here, U is declared as the generic type of the method using &lt;U&gt; but with a constraint &lt;U extends Number&gt;, i.e., U must extend the [Number] class. Because of this constraint, the compiler reports an error on line 25;</p>
 <ul>
   <li>lines 23–24: calls to the [inspect] method with types derived from [Number];
@@ -769,13 +765,11 @@
 </ul>
 
 <p>The following results are obtained:</p>
-<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">T: java.lang.Integer</span></span>
-<span class="odt-code-line"><span style="color:#000000">U: java.lang.Long</span></span>
-<span class="odt-code-line"><span style="color:#000000">T: java.lang.Integer</span></span>
-<span class="odt-code-line"><span style="color:#000000">U: java.lang.Double</span></span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>T: java.lang.Integer
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>U: java.lang.Long
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>T: java.lang.Integer
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>U: java.lang.Double
 </code></pre></div>
-
 <p><strong>Note</strong>: To run the class in IntelliJ, follow these steps [1, 2]:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000209000001EAEA780CA8.png" style="display:inline-block; margin:4px;width:8.641cm;height:8.126cm;" class="odt-zoomable" data-zoom-src="images/1000000000000209000001EAEA780CA8.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
@@ -784,8 +778,8 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">addNumbers(List&lt;? </span><span style="font-weight:bold;color:#7f0055">super </span><span style="color:#000000">Integer&gt; </span><span style="color:#6a3e3e">list</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">i </span><span style="color:#000000">= 1; </span><span style="color:#6a3e3e">i </span><span style="color:#000000">&lt;= 3; i++) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">list</span><span style="color:#000000">.add(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>The [<span style="color: #000000">addNumbers</span>] method takes a List&lt;T&gt; as a parameter, where T is a superclass of the [Integer] class. Because of this restriction, the <em>integers</em> 1 through 3 can be added to the list (lines 2–4), and the method could be called as follows:</p>
@@ -800,23 +794,23 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// display List&lt;Number&gt;</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000">(Number </span><span style="color:#6a3e3e">number </span><span style="color:#000000">: </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">){</span></span>
 <span class="odt-code-line"><span style="color:#000000">      System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">number</span><span style="color:#000000">.getClass().getName());</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>This produces the following result:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">java.lang.Double</span></span>
-<span class="odt-code-line"><span style="color:#000000">java.lang.Long</span></span>
+<span class="odt-code-line">java.lang.Double</span>
+<span class="odt-code-line">java.lang.Long</span>
 <span class="odt-code-line"><span style="color:#000000">java.lang.Integer</span></span>
-<span class="odt-code-line"><span style="color:#000000">java.lang.Integer</span></span>
-<span class="odt-code-line"><span style="color:#000000">java.lang.Integer</span></span>
+<span class="odt-code-line">java.lang.Integer</span>
+<span class="odt-code-line">java.lang.Integer</span>
 </code></pre></div>
 
 <p>To extend the Box&lt;T&gt; class, we would write:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">class </span><span style="color:#000000">OtherBox&lt;T&gt; </span><span style="font-weight:bold;color:#7f0055">extends </span><span style="color:#000000">Box&lt;T&gt; {</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>The child class can itself introduce new generic parameters:</p>
@@ -824,15 +818,15 @@
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">class </span><span style="color:#000000">AnotherBox&lt;T, T1&gt; </span><span style="font-weight:bold;color:#7f0055">extends </span><span style="color:#000000">Box&lt;T&gt; {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">void </span><span style="color:#000000">consumer(T1 </span><span style="color:#6a3e3e">t1</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;%s%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">t1</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>An interface can also use generic parameters:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">interface </span><span style="color:#000000">I&lt;T&gt; {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">void </span><span style="color:#000000">doSomethingWith(T </span><span style="color:#6a3e3e">t</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>To implement it, use the following syntax:</p>
@@ -842,9 +836,9 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">doSomethingWith(T </span><span style="color:#6a3e3e">t</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;%s%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">t</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>We now know enough about generics to tackle lambda functions.</p>
