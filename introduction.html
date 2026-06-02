@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="stylesheets/focus.css">
     
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -363,10 +365,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#11-context" class="md-nav__link">
+  <a href="#11-background" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.1. Context
+        1.1. Background
       
     </span>
   </a>
@@ -444,7 +446,7 @@
   <span class="md-ellipsis">
     
   
-    3. Signatures of Generic Classes and Methods
+    3. Signatures of generic classes and methods
   
 
     
@@ -552,7 +554,7 @@
   <span class="md-ellipsis">
     
   
-    7. The RxJava Library
+    7. The RxJava library
   
 
     
@@ -606,7 +608,7 @@
   <span class="md-ellipsis">
     
   
-    9. RxJava in the Android Environment
+    9. RxJava in the Android environment
   
 
     
@@ -663,12 +665,12 @@
 
 
 
-<p><a id="refheading261305838046689"></a></p>
-<h1 id="1-introduction">1. <span style="color: #365f91"><strong>Introduction</strong></span></h1>
-<p>The PDF of the document is available |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQBOEwUkfNRmSolq81OQQB_fARlt_JsmZKSeVHOLccPrb7s?e=OIRZJ5">HERE</a>|.</p>
-<p>The examples in the document are available |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQCzhOKO_98JQ5VW_KyrRMwYAUMDMU_QPuxkryqM7Ede96o?e=qOYvGO">HERE</a>|.</p>
-<p><a id="refheading1051242082896917"></a></p>
-<h2 id="11-context">1.1. <span style="color: #4f81bd">Context</span></h2>
+<p><span id="refheading261305838046689" name="refheading261305838046689" class="odt-bookmark-anchor"></span></p>
+<h1 id="1-introduction">1. <span style="color: #365f91">Introduction</span></h1>
+<p>The PDF version of the document is available |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQBOEwUkfNRmSolq81OQQB_fARlt_JsmZKSeVHOLccPrb7s?e=jl7Uf8">HERE</a>|.</p>
+<p>The examples in the document are available |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQCzhOKO_98JQ5VW_KyrRMwYAUMDMU_QPuxkryqM7Ede96o?e=6Eg0uZ">HERE</a>|.</p>
+<p><span id="refheading1051242082896917" name="refheading1051242082896917" class="odt-bookmark-anchor"></span></p>
+<h2 id="11-background">1.1. <span style="color: #4f81bd">Background</span></h2>
 <p>This document is not intended for beginners but for users with solid experience in Java. It uses the following sources:</p>
 <ol>
 <li><a href="http://reactivex.io/documentation/observable.html"><u><span style="color: #0563c1">[Reactive Programming] documentation</span></u></a>;</li>
@@ -682,18 +684,18 @@
   </li>
 </ol>
 
-<p>Unlike other documents I have written, this one relies primarily on examples and delves only briefly into theory.  However, each example is accompanied by an explanation, and there is a logical progression throughout the document.</p>
+<p>Unlike other documents I have written, this document relies primarily on examples and delves only briefly into theory.  However, each example is accompanied by an explanation, and there is a logical progression throughout the document.</p>
 <p>ReactiveX is a set of libraries that facilitate asynchronous programming and the processing of the resulting data:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000021C000000F7E2A189B6.png" width="270" height="123" style="display:inline-block; margin:4px;width:7.14cm;height:3.267cm;" class="odt-zoomable" data-zoom-src="images/100000000000021C000000F7E2A189B6.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000021C000000F7E2A189B6.png" width="270" height="123" style="display:inline-block; margin:4px;width:7.14cm;height:3.267cm;" class="odt-zoomable" data-zoom-src="images/100000000000021C000000F7E2A189B6.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000027000000089BF091E9D.png" width="312" height="69" style="display:inline-block; margin:4px;width:8.26cm;height:1.813cm;" class="odt-zoomable" data-zoom-src="images/100000000000027000000089BF091E9D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000027000000089BF091E9D.png" width="312" height="69" style="display:inline-block; margin:4px;width:8.26cm;height:1.813cm;" class="odt-zoomable" data-zoom-src="images/100000000000027000000089BF091E9D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000031C000001DF48E61AEE.png" width="398" height="240" style="display:inline-block; margin:4px;width:10.53cm;height:6.338cm;" class="odt-zoomable" data-zoom-src="images/100000000000031C000001DF48E61AEE.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000031C000001DF48E61AEE.png" width="398" height="240" style="display:inline-block; margin:4px;width:10.53cm;height:6.338cm;" class="odt-zoomable" data-zoom-src="images/100000000000031C000001DF48E61AEE.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The Rx library has been implemented in many languages:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000015A0000008A80EEFC76.png" width="242" height="97" style="display:inline-block; margin:4px;width:6.41cm;height:2.558cm;" class="odt-zoomable" data-zoom-src="images/100000000000015A0000008A80EEFC76.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000015A0000008A80EEFC76.png" width="242" height="97" style="display:inline-block; margin:4px;width:6.41cm;height:2.558cm;" class="odt-zoomable" data-zoom-src="images/100000000000015A0000008A80EEFC76.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>Here, we are focusing on the following libraries:</p>
+<p>Here, we are interested in the following libraries:</p>
 <ul>
   <li>RxJava for the Java world;
   </li>
@@ -704,26 +706,26 @@
 </ul>
 
 <p>The concepts of reactive programming are complex at first glance. That is why this document is not primarily intended for beginners. Nevertheless, I have made a great effort to explain the code used, and a novice can familiarize themselves with reactive programming using this document.</p>
-<p><a id="refheading251519391218965"></a></p>
+<p><span id="refheading251519391218965" name="refheading251519391218965" class="odt-bookmark-anchor"></span></p>
 <h2 id="12-tools-used">1.2. <span style="color: #4f81bd">Tools Used</span></h2>
-<p><a id="refheading4233146869296"></a>The following examples have been tested with the following environment:</p>
+<p><span id="refheading4233146869296" name="refheading4233146869296" class="odt-bookmark-anchor"></span>The following examples have been tested with the following environment:</p>
 <ul>
   <li>Windows 10 Pro 64-bit machine;
   </li>
   <li>JDK 1.8 (section<a href="#refheading261305838046689"><u><span style="color: #0563c1"> 1</span></u></a>);
   </li>
-  <li>IntelliJ IDEA Community Edition (Section<a href="#refheading138132495672820"><u><span style="color: #0563c1"> 10.4</span></u></a>);
+  <li>Intellij IDEA Community Edition (Section<a href="appendices.html#refheading138132495672820"><u><span style="color: #0563c1"> 10.4</span></u></a>);
   </li>
 </ul>
-<p><a id="refheading104078374082361"></a></p>
+<p><span id="refheading104078374082361" name="refheading104078374082361" class="odt-bookmark-anchor"></span></p>
 <h2 id="13-example-code">1.3. <span style="color: #4f81bd">Example code</span></h2>
-<p>The code for the following examples can be found |HERE| in the [dvp/examples] folder.</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000AF000000B5854A5F64.png" width="122" height="127" style="display:inline-block; margin:4px;width:3.24cm;height:3.351cm;" class="odt-zoomable" data-zoom-src="images/10000000000000AF000000B5854A5F64.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000BF0000014AC81A02A3.png" width="134" height="231" style="display:inline-block; margin:4px;width:3.54cm;height:6.115cm;" class="odt-zoomable" data-zoom-src="images/10000000000000BF0000014AC81A02A3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>The code for the following examples can be found |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQCzhOKO_98JQ5VW_KyrRMwYAUMDMU_QPuxkryqM7Ede96o?e=6Eg0uZ">HERE</a>| in the [dvp/exemples] folder.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000AF000000B5854A5F64.png" width="122" height="127" style="display:inline-block; margin:4px;width:3.24cm;height:3.351cm;" class="odt-zoomable" data-zoom-src="images/10000000000000AF000000B5854A5F64.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000BF0000014AC81A02A3.png" width="134" height="231" style="display:inline-block; margin:4px;width:3.54cm;height:6.115cm;" class="odt-zoomable" data-zoom-src="images/10000000000000BF0000014AC81A02A3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The [dvp/examples] folder [2] is a Gradle project containing most of the examples in this document. It can be opened by any IDE that supports the Gradle project manager [<a href="http://gradle.org/"><u><span style="color: #0563c1">http://gradle.org/</span></u></a>]. IntelliJ IDEA supports it natively. For Eclipse or NetBeans, a plugin is required. With IntelliJ IDEA Community Edition, you can proceed as follows:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000125000001434562954D.png" width="205" height="226" style="display:inline-block; margin:4px;width:5.42cm;height:5.974cm;" class="odt-zoomable" data-zoom-src="images/1000000000000125000001434562954D.png" /><img src="images/10000000000000B20000004310D3CA6F.png" width="125" height="47" style="display:inline-block; margin:4px;width:3.3cm;height:1.242cm;" class="odt-zoomable" data-zoom-src="images/10000000000000B20000004310D3CA6F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000015700000237DF954743.png" width="240" height="397" style="display:inline-block; margin:4px;width:6.35cm;height:10.497cm;" class="odt-zoomable" data-zoom-src="images/100000000000015700000237DF954743.png" /></td></tr></table>
+<p>The [dvp/exemples] [2] folder is a Gradle project containing most of the examples in this document. It can be opened by any IDE that supports the Gradle project manager [http://gradle.org/]. Intellij and IDEA support it natively. For Eclipse or Netbeans, a plugin is required. With Intellij IDEA Community Edition, you can proceed as follows:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000125000001434562954D.png" width="205" height="226" style="display:inline-block; margin:4px;width:5.42cm;height:5.974cm;" class="odt-zoomable" data-zoom-src="images/1000000000000125000001434562954D.png" /><img src="images/10000000000000B20000004310D3CA6F.png" width="125" height="47" style="display:inline-block; margin:4px;width:3.3cm;height:1.242cm;" class="odt-zoomable" data-zoom-src="images/10000000000000B20000004310D3CA6F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000015700000237DF954743.png" width="240" height="397" style="display:inline-block; margin:4px;width:6.35cm;height:10.497cm;" class="odt-zoomable" data-zoom-src="images/100000000000015700000237DF954743.png" /></td></tr></table>
 
-<p>The [examples] project is configured by the following [build.gradle] [4] file:</p>
+<p>The [exemples] project is configured by the following [build.gradle] [4] file:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content">buildscript {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    repositories {</span></span>
@@ -756,18 +758,18 @@
 <ul>
   <li>lines 18–22: the project’s Gradle dependencies (libraries to download);
   </li>
-  <li>line 19: the library required for the Swing example discussed in section<a href="#refheading51101774887325"><u><span style="color: #0563c1"> 2</span></u></a>;
+  <li>line 19: the library required for the Swing example discussed in section<a href="an-introductory-example.html#refheading51101774887325"><u><span style="color: #0563c1"> 2</span></u></a>;
   </li>
   <li>line 20: the RxJava library;
   </li>
-  <li>line 21: a JSON library;
+  <li>line 21: a jSON library;
   </li>
-  <li>lines 9–12: the characteristics of the JAR archive produced by compiling the project;
+  <li>lines 9–12: the characteristics of the Jar archive produced by compiling the project;
   </li>
 </ul>
 
-<p>To download the dependencies required for the project, follow these steps [1-4]:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002540000012AD35AA155.png" width="402" height="201" style="display:inline-block; margin:4px;width:10.64cm;height:5.32cm;" class="odt-zoomable" data-zoom-src="images/10000000000002540000012AD35AA155.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000011C0000009EB8205F79.png" width="199" height="111" style="display:inline-block; margin:4px;width:5.26cm;height:2.926cm;" class="odt-zoomable" data-zoom-src="images/100000000000011C0000009EB8205F79.png" /></td></tr></table>
+<p>To download the dependencies required for the project, proceed as follows [1-4]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002540000012AD35AA155.png" width="402" height="201" style="display:inline-block; margin:4px;width:10.64cm;height:5.32cm;" class="odt-zoomable" data-zoom-src="images/10000000000002540000012AD35AA155.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000011C0000009EB8205F79.png" width="199" height="111" style="display:inline-block; margin:4px;width:5.26cm;height:2.926cm;" class="odt-zoomable" data-zoom-src="images/100000000000011C0000009EB8205F79.png" /></td></tr></table>
 
 
 

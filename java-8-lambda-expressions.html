@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="stylesheets/focus.css">
     
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -364,7 +366,7 @@
   <span class="md-ellipsis">
     
   
-    3. Signatures of Generic Classes and Methods
+    3. Signatures of generic classes and methods
   
 
     
@@ -488,10 +490,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#45-example-05-the-biconsumertu-functional-interface" class="md-nav__link">
+  <a href="#45-example-05-functional-interface-biconsumertu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.5. Example-05 - The BiConsumer&lt;T,U&gt; functional interface
+        4.5. Example-05 - Functional Interface BiConsumer&lt;T,U&gt;
       
     </span>
   </a>
@@ -499,10 +501,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#46-example-06-the-bifunctiontur-functional-interface" class="md-nav__link">
+  <a href="#46-example-06-functional-interface-bifunctiontur" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.6. Example-06 - The BiFunction&lt;T,U,R&gt; functional interface
+        4.6. Example-06 - Functional Interface BiFunction&lt;T,U,R&gt;
       
     </span>
   </a>
@@ -596,7 +598,7 @@
   <span class="md-ellipsis">
     
   
-    7. The RxJava Library
+    7. The RxJava library
   
 
     
@@ -650,7 +652,7 @@
   <span class="md-ellipsis">
     
   
-    9. RxJava in the Android Environment
+    9. RxJava in the Android environment
   
 
     
@@ -707,11 +709,11 @@
 
 
 
-<p><a id="refheading2073031760159442"></a></p>
-<h1 id="4-java-8-lambda-expressions">4. <span style="color: #365f91"><strong>Java 8 Lambda Expressions</strong></span></h1>
-<p><a id="refheading104092374082361"></a></p>
+<p><span id="refheading2073031760159442" name="refheading2073031760159442" class="odt-bookmark-anchor"></span></p>
+<h1 id="4-java-8-lambda-expressions">4. <span style="color: #365f91">Java 8 Lambda Expressions</span></h1>
+<p><span id="refheading104092374082361" name="refheading104092374082361" class="odt-bookmark-anchor"></span></p>
 <h2 id="41-example-01-functional-interfaces-and-lambdas">4.1. <span style="color: #4f81bd">Example-01 - Functional Interfaces and Lambdas</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000120000000F5EF8570C9.png" width="201" height="171" style="display:inline-block; margin:4px;width:5.33cm;height:4.533cm;" class="odt-zoomable" data-zoom-src="images/1000000000000120000000F5EF8570C9.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000120000000F5EF8570C9.png" width="201" height="171" style="display:inline-block; margin:4px;width:5.33cm;height:4.533cm;" class="odt-zoomable" data-zoom-src="images/1000000000000120000000F5EF8570C9.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>Consider the following code:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -771,7 +773,7 @@
   </li>
   <li>lines 46–49: a second functional interface I2;
   </li>
-  <li>lines 6–19: interfaces I1 and I2 are implemented using anonymous classes, the most common solution before the introduction of lambda functions;
+  <li>lines 6–19: interfaces I1 and I2 are implemented using anonymous classes, the most common solution prior to the introduction of lambda functions;
   </li>
   <li>lines 21–29: interfaces I1 and I2 are implemented using lambda functions;
   </li>
@@ -779,17 +781,17 @@
   </li>
 </ul>
 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>I i=new I(){
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    @Override
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    public T1 m1(...){
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>...
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    }
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    public T2 m2(...){
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>...
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    }
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">I</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">I</span><span class="p">(){</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="nd">@Override</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">T1</span><span class="w"> </span><span class="nf">m1</span><span class="p">(...){</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">...</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">T2</span><span class="w"> </span><span class="nf">m2</span><span class="p">(...){</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">...</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">}</span>
 </code></pre></div>
-<p>where m1, m2, ... are the methods defined by the interface I.</p>
+<p>where m1, m2, ... are the methods defined by the I interface.</p>
 <ul>
   <li>lines 14–19: implementation of interface I2 with an anonymous class;
   </li>
@@ -801,7 +803,7 @@
 </code></pre></div>
 <p>The types T1, T2, Tn can be omitted if the compiler can infer them from the context (type inference).</p>
 <ul>
-  <li>line 22: implementation of the method [I1.doSomething] with signature:
+  <li>line 22: implementation of method [I1.doSomething] with signature:
   </li>
 </ul>
 
@@ -811,7 +813,7 @@
 
 <p>[doSomething] is a method that has no parameters and returns no result. Its lambda implementation can be written as in line 22 or as in lines 24–26, i.e., curly braces can be placed around the lambda function’s code. If this code contains only a single statement, as here, these curly braces can be omitted;</p>
 <ul>
-  <li>Line 23: Implementation of the [I1.getSomething] method with the following signature:
+  <li>line 23: implementation of the [I1.getSomething] method with the following signature:
   </li>
 </ul>
 
@@ -819,17 +821,17 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">String getSomething(</span><span style="font-weight:bold;color:#7f0055">double</span><span style="color:#000000"> </span><span style="color:#6a3e3e">value</span><span style="color:#000000">);</span></span></span>
 </code></pre></div>
 
-<p>[getSomething] takes a parameter of type [double] and returns a result of type [String]. Its lambda implementation can be the one in line 23 or the one in lines 27–29. In the implementation in line 23:</p>
+<p>[getSomething] accepts a parameter of type [double] and returns a result of type [String]. Its lambda implementation can be that of line 23 or that of lines 27–29. In the implementation on line 23:</p>
 <ul>
-  <li>the type of the [value] parameter is omitted. The [double] type found in the signature of [getSomething] will then be used;
+  <li>the type of the parameter [value] is omitted. In that case, the type [double] found in the signature of [getSomething] will be used;
   </li>
-  <li>the lambda code is not enclosed in parentheses. The result of the lambda is then the value of the single expression in that code, here: <span style="color: #000000">String.</span><i><span style="color: #000000">format</span></i><span style="color: #000000">(</span><span style="color: #2a00ff">&quot;ib2.lambda(%s)&quot;</span><span style="color: #000000">, </span><span style="color: #6a3e3e">value</span><span style="color: #000000">);</span>
+  <li>The lambda code is not enclosed in parentheses. The result of the lambda is therefore the value of the single expression in that code, in this case: <span style="color: #000000">String.</span><i><span style="color: #000000">format</span></i><span style="color: #000000">(</span><span style="color: #2a00ff">&quot;ib2.lambda(%s)&quot;</span><span style="color: #000000">, </span><span style="color: #6a3e3e">value</span><span style="color: #000000">);</span>
   </li>
 </ul>
 
-<p><span style="color: #000000">In the implementation of lines 27–29:</span></p>
+<p><span style="color: #000000">In the implementation on lines 27–29:</span></p>
 <ul>
-  <li><span style="color: #000000">the type of the [value] parameter is explicitly declared;</span>
+  <li><span style="color: #000000">the type of the parameter [value] is explicitly declared;</span>
   </li>
   <li><span style="color: #000000">we use a [return] to return the result of the lambda. In this case, curly braces must be used;</span>
   </li>
@@ -850,14 +852,14 @@
 <a id="__codelineno-2-5" name="__codelineno-2-5"></a>ib3.lambda
 <a id="__codelineno-2-6" name="__codelineno-2-6"></a>ib4.lambda(10.1)
 </code></pre></div></td></tr></table></div>
-<p><a id="refheading84562127124322"></a></p>
+<p><span id="refheading84562127124322" name="refheading84562127124322" class="odt-bookmark-anchor"></span></p>
 <h2 id="42-example-02-the-predicatet-functional-interface">4.2. <span style="color: #4f81bd"><strong>Example-02 - The Predicate&lt;T&gt; functional interface</strong></span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FE0000014851D8D378.png" width="178" height="229" style="display:inline-block; margin:4px;width:4.701cm;height:6.071cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE0000014851D8D378.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000FE0000014851D8D378.png" width="178" height="229" style="display:inline-block; margin:4px;width:4.701cm;height:6.071cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE0000014851D8D378.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>Most of the time, we deal with functional interfaces from libraries rather than functional interfaces that we define ourselves. Here, we are interested in the functional interface [Predicate] defined in the [java.util.function] package, which contains most of the functional interfaces in Java 8. It is defined as follows:</p>
 <p><img src="images/10000000000004EA0000022D5A002C6D.png" width="670" height="297" style="width:17.729cm;height:7.849cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000004EA0000022D5A002C6D.png" /></p>
-<p>We mentioned that a functional interface has only one method. Here, however, there are four. Another innovation introduced by Java 8 was the concept of <strong>a default method in an interface</strong>, marked by the [default] keyword. Here we have three such methods. These methods have the particularity of having a default implementation. There is therefore no requirement for a class implementing an interface with default methods to implement them. Thus, a class wishing to implement the [Predicate] interface has only one method it must implement: the [test] method. The [Predicate] interface is therefore indeed a functional interface. We can thus say that a functional interface is an interface whose implementation contains only one mandatory method. If it has more than one method, the others must have the [default] keyword.</p>
-<p>The [Predicate&lt;T&gt;.test] method takes a parameter of type T and returns a boolean. This interface is generally used to filter collections. To illustrate its use, we will use the following data:</p>
+<p>We said that a functional interface has only one method. Here, however, there are four. Another innovation introduced by Java 8 was the concept of <strong>a default method in an interface</strong>, denoted by the keyword [default]. Here, we have three such methods. These methods are characterized by having a default implementation. There is therefore no requirement for a class implementing an interface with default methods to implement those methods. Thus, a class wishing to implement the [Predicate] interface has only one method it must implement: the [test] method. The [Predicate] interface is therefore indeed a functional interface. We can thus say that a functional interface is an interface whose implementation contains only one mandatory method. If it has more than one method, the others must have the [default] keyword.</p>
+<p>The method [Predicate&lt;T&gt;.test] takes a parameter of type T and returns a boolean. This interface is generally used to filter collections. To illustrate its use, we will use the following data:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> dvp.data;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -902,11 +904,11 @@
 </code></pre></div>
 
 <ul>
-  <li>lines 32–38: the [toString] method returns the person’s JSON string;
+  <li>lines 32–38: the [toString] method returns the jSON string for the person;
   </li>
 </ul>
 
-<p>The [People] class defines a list of 3 people:</p>
+<p>The [Personnes] class defines a list of 3 people:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> dvp.data;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -937,9 +939,9 @@
 <ul>
   <li>lines 10–11: the list of 3 people;
   </li>
-  <li>lines 13–15: a static method to retrieve this list;
+  <li>lines 13–15: a static method to obtain this list;
   </li>
-  <li>lines 17–23: a static method to obtain the JSON string of a list of people passed as a parameter;
+  <li>lines 17–23: a static method to retrieve the string jSON from a list of people passed as a parameter;
   </li>
 </ul>
 
@@ -973,7 +975,7 @@
 <span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> List&lt;Personne&gt; filterPersonnes(List&lt;Personne&gt; </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">, Predicate&lt;Personne&gt; </span><span style="color:#6a3e3e">filter</span><span style="color:#000000">) {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// [filter] filters the [people] list</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// [filter] filtre la liste [personnes]</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    List&lt;Personne&gt; </span><span style="color:#6a3e3e">personnesFiltrées</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> ArrayList&lt;&gt;();</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000"> (Personne </span><span style="color:#6a3e3e">p</span><span style="color:#000000"> : </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">) {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">if</span><span style="color:#000000"> (</span><span style="color:#6a3e3e">filter</span><span style="color:#000000">.test(</span><span style="color:#6a3e3e">p</span><span style="color:#000000">)) {</span></span></span>
@@ -997,23 +999,23 @@
 <span class="odt-code-line"><span class="odt-code-line-content">        };</span></span>
 </code></pre></div>
 
-<p>but the version in line 20 is more concise. The type of the parameter <em>p</em> is inferred from the context. Here, we are constructing a type [Predicate&lt;Person&gt;]. The implemented method then has the signature [boolean test(Person param)]. Therefore, the implicit type of <em>p</em> in line 20 is the type [Person];</p>
+<p>but the version in line 20 is more concise. The type of the parameter <em>p</em> is inferred from the context. Here, a type [Predicate&lt;Personne&gt;] is constructed. The implemented method then has the signature [boolean test(Personne param)]. Therefore, the implicit type of <em>p</em> on line 20 is the type [Personne];</p>
 <ul>
   <li>line 22: we retrieve a predefined list of people;
   </li>
   <li>line 24: we filter them by age;
   </li>
-  <li>line 25: we filter them by weight. In both cases, we display the JSON string of the filtered list;
+  <li>line 25: we filter them by weight. In both cases, we display the string jSON from the filtered list;
   </li>
   <li>lines 28–37: a static method that 
     <ul>
-      <li>takes as parameters: a list of people to filter and the filter. The filter is an <i>instance of the </i>[Predicate&lt;Person&gt;] <i>interface</i>. For convenience, we refer here and elsewhere in the document to <i>an instance of an interface </i>I as an instance of a class C that implements I;
+      <li>takes as parameters: a list of people to filter and the filter. The filter is an <i>instance of the </i>[Predicate&lt;Personne&gt;] <i>interface</i>. For convenience, we refer to <i>an instance of an interface </i>I, here and elsewhere in the document, as an instance of a class C that implements I;
       </li>
       <li>returns the filtered list as the result;
       </li>
     </ul>
   </li>
-  <li>line 32: we use the [test] method of the [Predicate] interface. Depending on the filter passed to the method, the [test] method will be:
+  <li>line 32: the method [test] of the interface [Predicate] is used. Depending on the filter passed to the method, the method [test] will be:
   </li>
 </ul>
 
@@ -1031,9 +1033,9 @@
 <span class="normal"><a href="#__codelineno-3-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>[{&quot;nom&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;poids&quot;:70.0,&quot;sexe&quot;:&quot;HOMME&quot;},{&quot;nom&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;poids&quot;:30.0,&quot;sexe&quot;:&quot;FEMME&quot;}]
 <a id="__codelineno-3-2" name="__codelineno-3-2"></a>[{&quot;nom&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;poids&quot;:30.0,&quot;sexe&quot;:&quot;FEMME&quot;}]
 </code></pre></div></td></tr></table></div>
-<p><a id="refheading85472127124322"></a></p>
+<p><span id="refheading85472127124322" name="refheading85472127124322" class="odt-bookmark-anchor"></span></p>
 <h2 id="43-example-03-the-functional-interface-functiontr">4.3. <span style="color: #4f81bd">Example-03 - The Functional Interface Function&lt;T,R&gt;</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FE0000014897894DC2.png" width="178" height="229" style="display:inline-block; margin:4px;width:4.701cm;height:6.071cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE0000014897894DC2.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000FE0000014897894DC2.png" width="178" height="229" style="display:inline-block; margin:4px;width:4.701cm;height:6.071cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE0000014897894DC2.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The functional interface <strong>Function&lt;T,R&gt;</strong> is defined as follows:</p>
 <p><img src="images/10000000000003B7000001D84B7870AE.png" width="570" height="283" style="width:15.09cm;height:7.489cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003B7000001D84B7870AE.png" /></p>
@@ -1082,19 +1084,19 @@
 </code></pre></div>
 
 <ul>
-  <li>lines 15–20: we implement the interface [<span style="color: #000000">Function&lt;Person, String&gt;</span>] with an anonymous class that performs the Person → String transformation;
+  <li>lines 15–20: we implement the [Function&lt;Personne, String&gt;] interface with an anonymous class that will perform the Person → String transformation;
   </li>
-  <li>line 22: we implement the interface [<span style="color: #000000">Function&lt;Person, Integer&gt;</span>] with a lambda function that performs the Person --&gt; Integer transformation;
+  <li>line 22: we implement the [Function&lt;Personne, Integer&gt;] interface with a lambda function that will perform the transformation Person --&gt; Integer;
   </li>
-  <li>Lines 33–39: a static method that 
+  <li>lines 33–39: a static method that 
     <ul>
-      <li>takes two parameters: the first, of type <i>List&lt;Person&gt;, </i>is a list of people to be transformed. The second, of type <i><span style="color: #000000">Function&lt;Person, T&gt;, </span></i><span style="color: #000000">is a function that takes each person from the list and creates an object of type T;</span>
+      <li>takes two parameters: the first, of type <i>List&lt;Person&gt;, </i>is a list of people to be transformed. The second, of type <i><span style="color: #000000">Function&lt;Person, T&gt;, </span></i><span style="color: #000000">is a function that creates an object of type T from each person in the list;</span>
       </li>
       <li><span style="color: #000000">returns a </span><i><span style="color: #000000">List&lt;T&gt; </span></i><span style="color: #000000">where each element results from the </span><i><span style="color: #000000">Person -&gt; T </span></i><span style="color: #000000">transformation;</span>
       </li>
     </ul>
   </li>
-  <li><span style="color: #000000">lines 35–37: the </span><i><span style="color: #000000">Person -&gt; T </span></i><span style="color: #000000">transformation is applied. If the method’s second parameter is the [mapToName] object, a Person -&gt; String transformation is performed. If it is the [mapToAge] object, a Person -&gt; Integer transformation is performed;</span>
+  <li><span style="color: #000000">Lines 35–37: The </span><i><span style="color: #000000">Person -&gt; T </span></i><span style="color: #000000">transformation is applied. If the second parameter of the method is the object [mapToName], a Person -&gt; String transformation will be performed. If it is the object [mapToAge], a Person -&gt; Integer transformation will be performed;</span>
   </li>
 </ul>
 
@@ -1103,9 +1105,9 @@
 <span class="normal"><a href="#__codelineno-4-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>[&quot;jean&quot;,&quot;marie&quot;,&quot;camille&quot;]
 <a id="__codelineno-4-2" name="__codelineno-4-2"></a>[20,10,30]
 </code></pre></div></td></tr></table></div>
-<p><a id="refheading80382127124322"></a></p>
+<p><span id="refheading80382127124322" name="refheading80382127124322" class="odt-bookmark-anchor"></span></p>
 <h2 id="44-example-04-the-consumert-functional-interface">4.4. <span style="color: #4f81bd">Example-04 - The Consumer&lt;T&gt; functional interface</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FE000001489B153430.png" width="178" height="229" style="display:inline-block; margin:4px;width:4.701cm;height:6.071cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE000001489B153430.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000FE000001489B153430.png" width="178" height="229" style="display:inline-block; margin:4px;width:4.701cm;height:6.071cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE000001489B153430.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The functional interface Consumer<strong>&lt;T&gt;</strong> is defined as follows:</p>
 <p><img src="images/1000000000000345000001B121E22A8B.png" width="502" height="260" style="width:13.28cm;height:6.87cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000345000001B121E22A8B.png" /></p>
@@ -1145,13 +1147,13 @@
 </code></pre></div>
 
 <ul>
-  <li><span style="color: #000000">lines 14–19: the interface [Consumer&lt;Person&gt;] is implemented by an anonymous class whose [accept] method displays the person’s name and age;</span>
+  <li><span style="color: #000000">lines 14–19: the interface [Consumer&lt;Personne&gt;] is implemented by an anonymous class whose method [accept] displays the person’s name and age;</span>
   </li>
-  <li><span style="color: #000000">line 21: the interface [Consumer&lt;Person&gt;] is implemented by a lambda function whose implicit [accept] method displays the person&#x27;s name and weight;</span>
+  <li><span style="color: #000000">line 21: the [Consumer&lt;Personne&gt;] interface is implemented by a lambda function whose implicit [accept] method displays the person&#x27;s name and weight;</span>
   </li>
   <li><span style="color: #000000">lines 23–25: the list of people is consumed by the implementation [consumerAge];</span>
   </li>
-  <li><span style="color: #000000">lines 27–29: the list of people is consumed by the [consumerWeight] implementation;</span>
+  <li><span style="color: #000000">lines 27–29: the list of people is consumed by the implementation [consumerPoids];</span>
   </li>
 </ul>
 
@@ -1170,13 +1172,13 @@
 <a id="__codelineno-5-6" name="__codelineno-5-6"></a> poids de marie = 30.0
 <a id="__codelineno-5-7" name="__codelineno-5-7"></a>poids de camille = 55.0
 </code></pre></div></td></tr></table></div>
-<p><a id="refheading104094374082361"></a></p>
-<h2 id="45-example-05-the-biconsumertu-functional-interface">4.5. <span style="color: #4f81bd"><strong>Example-05 - The BiConsumer&lt;T,U&gt; functional interface</strong></span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FE00000148D51CDA34.png" width="178" height="229" style="display:inline-block; margin:4px;width:4.701cm;height:6.071cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE00000148D51CDA34.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p><span id="refheading104094374082361" name="refheading104094374082361" class="odt-bookmark-anchor"></span></p>
+<h2 id="45-example-05-functional-interface-biconsumertu">4.5. <span style="color: #4f81bd">Example-05 - Functional Interface BiConsumer&lt;T,U&gt;</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000FE00000148D51CDA34.png" width="178" height="229" style="display:inline-block; margin:4px;width:4.701cm;height:6.071cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE00000148D51CDA34.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The functional interface BiConsumer<strong>&lt;T,U&gt;</strong> is defined as follows:</p>
 <p><img src="images/100000000000036D000001DB287170C6.png" width="526" height="285" style="width:13.921cm;height:7.541cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000036D000001DB287170C6.png" /></p>
-<p><span style="color: #000000">The interface’s only method has the signature: </span><strong><span style="color: #000000">void accept(T t, U u)</span></strong><span style="color: #000000">. It consumes type T with the additional information U u. We will illustrate its use with the following code:</span></p>
+<p><span style="color: #000000">The interface’s single method has the signature: </span><strong><span style="color: #000000">void accept(T t, U u)</span></strong><span style="color: #000000">. It takes a T object along with the additional information U u. We will illustrate its use with the following code:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> dvp.java8.lambdas;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -1220,9 +1222,9 @@
   </li>
   <li><span style="color: #000000">lines 22–25: implementation of the </span><i><span style="color: #000000">BiConsumer&lt;T,U&gt; </span></i><span style="color: #000000">interface using a lambda function. The implicit [apply] method uses its second parameter to update the weight of the person passed as the first parameter. It then displays the result;</span>
   </li>
-  <li><span style="color: #000000">lines 27–29: the list of people is consumed using the [biconsumerAge] implementation;</span>
+  <li><span style="color: #000000">lines 27–29: the list of people is processed using the [biconsumerAge] implementation;</span>
   </li>
-  <li><span style="color: #000000">lines 31–33: the list of people is consumed using the [biconsumerWeight] implementation;</span>
+  <li><span style="color: #000000">lines 31–33: the list of people is processed using the [biconsumerPoids] implementation;</span>
   </li>
 </ul>
 
@@ -1241,13 +1243,13 @@
 <a id="__codelineno-6-6" name="__codelineno-6-6"></a>poids de marie = 230.0
 <a id="__codelineno-6-7" name="__codelineno-6-7"></a>poids de camille = 255.0
 </code></pre></div></td></tr></table></div>
-<p><a id="refheading104096374082361"></a></p>
-<h2 id="46-example-06-the-bifunctiontur-functional-interface">4.6. <span style="color: #4f81bd"><strong>Example-06 - The BiFunction&lt;T,U,R&gt; functional interface</strong></span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FE00000148A6C171A4.png" width="178" height="229" style="display:inline-block; margin:4px;width:4.701cm;height:6.071cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE00000148A6C171A4.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p><span id="refheading104096374082361" name="refheading104096374082361" class="odt-bookmark-anchor"></span></p>
+<h2 id="46-example-06-functional-interface-bifunctiontur">4.6. <span style="color: #4f81bd">Example-06 - Functional Interface BiFunction&lt;T,U,R&gt;</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000FE00000148A6C171A4.png" width="178" height="229" style="display:inline-block; margin:4px;width:4.701cm;height:6.071cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE00000148A6C171A4.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The functional interface BiFunction<strong>&lt;T,U,R&gt;</strong> is defined as follows:</p>
 <p><img src="images/1000000000000353000001E3C32376E9.png" width="511" height="290" style="width:13.51cm;height:7.668cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000353000001E3C32376E9.png" /></p>
-<p><span style="color: #000000">The interface’s only method has the signature: </span><strong><span style="color: #000000">R apply(T t, U u)</span></strong><span style="color: #000000">. This method is similar to the [BiConsumer.apply] method, but while the latter does not return a result, the [BiFunction.apply] method does return a result. We will illustrate its use with the following code:</span></p>
+<p><span style="color: #000000">The interface’s single method has the signature: </span><strong><span style="color: #000000">R apply(T t, U u)</span></strong><span style="color: #000000">. This method is similar to the [BiConsumer.apply] method, but while the latter does not return a result, the [BiFunction.apply] method does return a result. We will illustrate its use with the following code:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> dvp.java8.lambdas;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -1285,13 +1287,13 @@
 </code></pre></div>
 
 <ul>
-  <li><span style="color: #000000">lines 14–19: The </span><i><span style="color: #000000">BiFunction&lt;Person, Integer, Integer&gt; </span></i><span style="color: #000000">interface is implemented using an anonymous class. Its [apply] method returns the age of the person passed as the first parameter, increased by the value of the second parameter;</span>
+  <li><span style="color: #000000">lines 14–19: the interface </span><i><span style="color: #000000">BiFunction&lt;Person, Integer, Integer&gt; </span></i><span style="color: #000000">is implemented with an anonymous class. Its method [apply] returns the age of the person passed as the first parameter, increased by the value of the second parameter;</span>
   </li>
-  <li><span style="color: #000000">lines 21–23: The </span><i><span style="color: #000000">BiFunction&lt;Person, Integer, Double&gt; </span></i><span style="color: #000000">interface is implemented using a lambda function. The [apply] method returns the weight of the person passed as the first parameter increased by the value of the second parameter;</span>
+  <li><span style="color: #000000">lines 21–23: The interface </span><i><span style="color: #000000">BiFunction&lt;Person, Integer, Double&gt; </span></i><span style="color: #000000">is implemented with a lambda function. The method [apply] returns the weight of the person passed as the first parameter, increased by the value of the second parameter;</span>
   </li>
-  <li><span style="color: #000000">lines 25–27: the [biFunctionAge] implementation is applied to the people;</span>
+  <li><span style="color: #000000">lines 25–27: the implementation [biFunctionAge] is applied to the people;</span>
   </li>
-  <li><span style="color: #000000">lines 29–31: the [biFunctionWeight] implementation is applied to the people;</span>
+  <li><span style="color: #000000">Lines 29–31: Apply the [biFunctionPoids] implementation to the individuals;</span>
   </li>
 </ul>
 
@@ -1305,13 +1307,13 @@
 <a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>poids de camille = 255.0
 </code></pre></div>
 <p><span style="color: #000000">In addition to lambda functions, Java 8 introduced the </span><strong><span style="color: #000000">Stream&lt;T&gt; </span></strong><span style="color: #000000">type, which models a stream of elements of type T. These elements can undergo successive transformations implemented by lambda functions. When possible, and when there are multiple processors, these transformations can sometimes be performed in parallel.</span></p>
-<p><a id="refheading104098374082361"></a></p>
+<p><span id="refheading104098374082361" name="refheading104098374082361" class="odt-bookmark-anchor"></span></p>
 <h2 id="47-example-07-the-suppliert-functional-interface">4.7. <span style="color: #4f81bd">Example-07 - The Supplier&lt;T&gt; functional interface</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000C7000000CCF508C0D7.png" width="139" height="143" style="display:inline-block; margin:4px;width:3.679cm;height:3.771cm;" class="odt-zoomable" data-zoom-src="images/10000000000000C7000000CCF508C0D7.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000C7000000CCF508C0D7.png" width="139" height="143" style="display:inline-block; margin:4px;width:3.679cm;height:3.771cm;" class="odt-zoomable" data-zoom-src="images/10000000000000C7000000CCF508C0D7.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The functional interface Supplier<strong>&lt;T&gt;</strong> is defined as follows:</p>
 <p><img src="images/10000000000002E500000199CCA8335E.png" width="519" height="286" style="width:13.72cm;height:7.572cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002E500000199CCA8335E.png" /></p>
-<p><span style="color: #000000">The interface’s sole method has the signature: T </span><strong><span style="color: #000000">get()</span></strong><span style="color: #000000">, whose role is to return an object of type T.</span></p>
+<p><span style="color: #000000">The interface’s sole method has the signature: T </span><strong><span style="color: #000000">get(), </span></strong><span style="color: #000000">whose role is to return an object of type T.</span></p>
 <p><span style="color: #000000">We will illustrate this functional interface with the following code:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> dvp.java8.lambdas;</span></span></span>
@@ -1353,7 +1355,7 @@
 <ul>
   <li><span style="color: #000000">lines 13–28: implementation of a </span><i><span style="color: #000000">Supplier&lt;Person&gt; </span></i><span style="color: #000000">type;</span>
   </li>
-  <li><span style="color: #000000">lines 31–33: the static method [display] expects a parameter of type </span><i><span style="color: #000000">Supplier&lt;Person&gt;</span></i><span style="color: #000000">;</span>
+  <li><span style="color: #000000">lines 31–33: the static method [affiche] expects a parameter of type </span><i><span style="color: #000000">Supplier&lt;Person&gt;</span></i><span style="color: #000000">;</span>
   </li>
   <li><span style="color: #000000">lines 25–27: using the </span><i><span style="color: #000000">Supplier&lt;Person&gt; </span></i><span style="color: #000000">instance;</span>
   </li>

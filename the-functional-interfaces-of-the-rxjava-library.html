@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="stylesheets/focus.css">
     
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -364,7 +366,7 @@
   <span class="md-ellipsis">
     
   
-    3. Signatures of Generic Classes and Methods
+    3. Signatures of generic classes and methods
   
 
     
@@ -498,10 +500,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#61-example-01-the-action0-functional-interface" class="md-nav__link">
+  <a href="#61-example-01-the-functional-interface-action0" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.1. Example-01: The [Action0] functional interface
+        6.1. Example-01: The functional interface [Action0]
       
     </span>
   </a>
@@ -552,7 +554,7 @@
   <span class="md-ellipsis">
     
   
-    7. The RxJava Library
+    7. The RxJava library
   
 
     
@@ -606,7 +608,7 @@
   <span class="md-ellipsis">
     
   
-    9. RxJava in the Android Environment
+    9. RxJava in the Android environment
   
 
     
@@ -663,22 +665,22 @@
 
 
 
-<p><a id="refheading2073051760159442"></a></p>
+<p><span id="refheading2073051760159442" name="refheading2073051760159442" class="odt-bookmark-anchor"></span></p>
 <h1 id="6-the-functional-interfaces-of-the-rxjava-library">6. <span style="color: #365f91">The functional interfaces of the RxJava library</span></h1>
-<p>The <em>Observable</em> class forms the basis of the RxJava asynchronous library. It shares many similarities with the <em>Stream</em> class we just discussed. Like Stream, it offers a large number of methods—several dozen. And like Stream, these methods accept instances of functional interfaces as parameters. We’ll start by introducing the most common ones: [Action] and [Function].</p>
-<p><a id="refheading174751349222571"></a></p>
-<h2 id="61-example-01-the-action0-functional-interface">6.1. <span style="color: #4f81bd"><strong>Example-01: The [Action0] functional interface</strong></span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FE0000015A1072417F.png" width="178" height="242" style="display:inline-block; margin:4px;width:4.701cm;height:6.405cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE0000015A1072417F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>The <em>Observable</em> class forms the basis of the asynchronous library RxJava. It shares many similarities with the <em>Stream</em> class we just discussed. Like Stream, it offers a large number of methods—several dozen. And like Stream, these methods accept instances of functional interfaces as parameters. We will start by introducing the most common of these: [Actioni] and [Funci].</p>
+<p><span id="refheading174751349222571" name="refheading174751349222571" class="odt-bookmark-anchor"></span></p>
+<h2 id="61-example-01-the-functional-interface-action0">6.1. <span style="color: #4f81bd"><strong>Example-01: The functional interface [Action0]</strong></span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000FE0000015A1072417F.png" width="178" height="242" style="display:inline-block; margin:4px;width:4.701cm;height:6.405cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE0000015A1072417F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The [Action0] interface is as follows:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000019E00000178262C7807.png" width="248" height="226" style="display:inline-block; margin:4px;width:6.57cm;height:5.967cm;" class="odt-zoomable" data-zoom-src="images/100000000000019E00000178262C7807.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000015C00000187CE435B62.png" width="209" height="234" style="display:inline-block; margin:4px;width:5.519cm;height:6.202cm;" class="odt-zoomable" data-zoom-src="images/100000000000015C00000187CE435B62.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000019E00000178262C7807.png" width="248" height="226" style="display:inline-block; margin:4px;width:6.57cm;height:5.967cm;" class="odt-zoomable" data-zoom-src="images/100000000000019E00000178262C7807.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000015C00000187CE435B62.png" width="209" height="234" style="display:inline-block; margin:4px;width:5.519cm;height:6.202cm;" class="odt-zoomable" data-zoom-src="images/100000000000015C00000187CE435B62.png" /></td></tr></table>
 
 <ul>
-  <li>The [Action0] interface has a single method, <b>`call`</b>, with the signature [2]: `<b>void call()</b>`. It derives from the [Action] interface [1, 3]. The [Action] interface has no methods. This type of interface is called a marker interface [4]. They are mainly used to write: <i>if(c </i><i><b>instanceOf</b></i><i>(Action)) {...}</i>. The [Action] interface itself derives from the marker interface [Function] [4-6];
+  <li>The [Action0] interface has a single method, `<b>call</b>`, with the signature [2]: `<b>void call()</b>`. It derives from the [Action] and [1, 3] interfaces. The [Action] interface has no methods. This type of interface is called a marker interface [4]. It is mainly used to write: <i>if(c </i><i><b>instanceOf</b></i><i>(Action)) {...}</i>. The [Action] interface itself derives from the marker interface [Function] [4-6];
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000015B0000016CB46D4FBD.png" width="208" height="218" style="display:inline-block; margin:4px;width:5.51cm;height:5.78cm;" class="odt-zoomable" data-zoom-src="images/100000000000015B0000016CB46D4FBD.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000015B0000016CB46D4FBD.png" width="208" height="218" style="display:inline-block; margin:4px;width:5.51cm;height:5.78cm;" class="odt-zoomable" data-zoom-src="images/100000000000015B0000016CB46D4FBD.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>We will illustrate the [Action0] interface with the following code (<strong>Example01</strong>): </p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -715,14 +717,14 @@
 <span class="normal"><a href="#__codelineno-0-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>anonymous a01.call
 <a id="__codelineno-0-2" name="__codelineno-0-2"></a>lambda ao2.call
 </code></pre></div></td></tr></table></div>
-<p><a id="refheading174701349222571"></a></p>
+<p><span id="refheading174701349222571" name="refheading174701349222571" class="odt-bookmark-anchor"></span></p>
 <h2 id="62-example-02-03-the-functional-interface-actioni">6.2. <span style="color: #4f81bd"><strong>Example-02, 03: the functional interface [Actioni]</strong></span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FE0000015A206EE307.png" width="178" height="242" style="display:inline-block; margin:4px;width:4.701cm;height:6.405cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE0000015A206EE307.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000FE0000015A206EE307.png" width="178" height="242" style="display:inline-block; margin:4px;width:4.701cm;height:6.405cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE0000015A206EE307.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The interface [Action1] is as follows:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000187000000F45229427B.png" width="235" height="146" style="display:inline-block; margin:4px;width:6.211cm;height:3.875cm;" class="odt-zoomable" data-zoom-src="images/1000000000000187000000F45229427B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>The [Action1] interface is as follows:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000187000000F45229427B.png" width="235" height="146" style="display:inline-block; margin:4px;width:6.211cm;height:3.875cm;" class="odt-zoomable" data-zoom-src="images/1000000000000187000000F45229427B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>We will illustrate this with the following code (<strong>Example 02</strong>):</p>
+<p>We will illustrate it with the following code (<strong>Example 02</strong>):</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> dvp.rxjava.lamdbas;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -751,7 +753,7 @@
 <span class="normal"><a href="#__codelineno-1-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>anonymous a10.call (20)
 <a id="__codelineno-1-2" name="__codelineno-1-2"></a>lambda a11.call (17.4)
 </code></pre></div></td></tr></table></div>
-<p>In general, [Actioni] (0 &lt;= i &lt;= 9) is a functional interface with a single method of the following signature: <strong>void call(T1 t1, T2 t2, ..., Ti ti)</strong>. Here is an example for [Action2] (<strong>Example03</strong>):</p>
+<p>In general, [Actioni] (0&lt;=i&lt;=9) is a functional interface with a single method signature: <strong>void call(T1 t1, T2 t2, ..., Ti ti)</strong>. Here is an example for [Action2] (<strong>Example03</strong>):</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> dvp.rxjava.lamdbas;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -778,12 +780,12 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>anonymous a20.call(10,11.3)
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>lambda a21.call(5,5.6)
 </code></pre></div>
-<p><a id="refheading104126374082361"></a></p>
+<p><span id="refheading104126374082361" name="refheading104126374082361" class="odt-bookmark-anchor"></span></p>
 <h2 id="63-example-04-05-the-functional-interface-funci">6.3. <span style="color: #4f81bd"><strong>Example-04, 05: the functional interface [Funci]</strong></span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000B0000000AA1102BA48.png" width="123" height="119" style="display:inline-block; margin:4px;width:3.26cm;height:3.149cm;" class="odt-zoomable" data-zoom-src="images/10000000000000B0000000AA1102BA48.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000B0000000AA1102BA48.png" width="123" height="119" style="display:inline-block; margin:4px;width:3.26cm;height:3.149cm;" class="odt-zoomable" data-zoom-src="images/10000000000000B0000000AA1102BA48.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The [Func0] interface is as follows:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001AA000000DE7A673980.png" width="235" height="122" style="display:inline-block; margin:4px;width:6.211cm;height:3.237cm;" class="odt-zoomable" data-zoom-src="images/10000000000001AA000000DE7A673980.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001AA000000DE7A673980.png" width="235" height="122" style="display:inline-block; margin:4px;width:6.211cm;height:3.237cm;" class="odt-zoomable" data-zoom-src="images/10000000000001AA000000DE7A673980.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>This time, the [call] method of the interface returns a result of type R.</p>
 <p>We will illustrate the interface with the following code:</p>

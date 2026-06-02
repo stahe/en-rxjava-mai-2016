@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="stylesheets/focus.css">
     
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -364,7 +366,7 @@
   <span class="md-ellipsis">
     
   
-    3. Signatures of Generic Classes and Methods
+    3. Signatures of generic classes and methods
   
 
     
@@ -734,7 +736,7 @@
   <span class="md-ellipsis">
     
   
-    7. The RxJava Library
+    7. The RxJava library
   
 
     
@@ -788,7 +790,7 @@
   <span class="md-ellipsis">
     
   
-    9. RxJava in the Android Environment
+    9. RxJava in the Android environment
   
 
     
@@ -845,15 +847,15 @@
 
 
 
-<p><a id="refheading173491349222571"></a></p>
+<p><span id="refheading173491349222571" name="refheading173491349222571" class="odt-bookmark-anchor"></span></p>
 <h1 id="5-the-streamt-type-in-java-8">5. <span style="color: #000000">The Stream&lt;T&gt; type in Java 8</span></h1>
-<p><a id="refheading104100374082361"></a></p>
+<p><span id="refheading104100374082361" name="refheading104100374082361" class="odt-bookmark-anchor"></span></p>
 <h2 id="51-example-01-the-stream-class">5.1. <span style="color: #4f81bd">Example-01 - The Stream class</span></h2>
 <p><span style="color: #000000">Operations on </span><em>Observable</em><span style="color: #000000"> streams have many similarities with </span><em>Streams</em><span style="color: #000000">. One difference is that an element of a </span><em>Stream</em> <span style="color: #000000">cannot be processed until the entire </span><em>Stream</em> <span style="color: #000000">has been obtained, whereas an element of an </span><em>Observable</em><span style="color: #000000"> stream can be processed (observed) as soon as it is obtained, without waiting for the entire </span><em>Observable</em><span style="color: #000000"> stream to be obtained. Another difference is that once the </span><em>Stream</em> <span style="color: #000000">is obtained, its values are utilized by pulling them one by one from </span><em>the Stream</em><span style="color: #000000">. For the Observable, it’s different. As soon as it emits a value, that value is pushed to its subscriber.</span></p>
 <p><span style="color: #000000">Several classes implement the concept of </span><em>a Stream</em><span style="color: #000000">. Here we present the </span><em>Stream&lt;T&gt;</em> <span style="color: #000000">class:</span></p>
 <p><img src="images/10000000000003690000028BA681207C.png" width="437" height="326" style="width:11.55cm;height:8.613cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003690000028BA681207C.png" /></p>
-<p><span style="color: #000000">The </span><em>Stream</em><span style="color: #000000"> class offers 39 methods. We will present a few of them. Consider the following code:</span></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000011B00000190E4C102BF.png" width="198" height="280" style="display:inline-block; margin:4px;width:5.241cm;height:7.408cm;" class="odt-zoomable" data-zoom-src="images/100000000000011B00000190E4C102BF.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p><span style="color: #000000">The </span><em>Stream</em><span style="color: #000000"> class has 39 methods. We will present a few of them. Consider the following code:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000011B00000190E4C102BF.png" width="198" height="280" style="display:inline-block; margin:4px;width:5.241cm;height:7.408cm;" class="odt-zoomable" data-zoom-src="images/100000000000011B00000190E4C102BF.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span> dvp.java8.streams;</span></span>
@@ -887,9 +889,9 @@
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001B7000000A52AB81638.png" width="307" height="116" style="display:inline-block; margin:4px;width:8.13cm;height:3.057cm;" class="odt-zoomable" data-zoom-src="images/10000000000001B7000000A52AB81638.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001B7000000A52AB81638.png" width="307" height="116" style="display:inline-block; margin:4px;width:8.13cm;height:3.057cm;" class="odt-zoomable" data-zoom-src="images/10000000000001B7000000A52AB81638.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p><span style="color: #000000">We see that the method’s parameter is the functional interface [Consumer&lt;T&gt;] presented in Section</span><a href="#refheading80382127124322"><u><span style="color: #0563c1"> 4.4—</span></u></a><span style="color: #000000">an interface whose sole method operates on type T and returns nothing.</span></p>
+<p><span style="color: #000000">We see that the method’s parameter is the functional interface [Consumer&lt;T&gt;] presented in Section</span><a href="java-8-lambda-expressions.html#refheading80382127124322"><u><span style="color: #0563c1"> 4.4—</span></u></a><span style="color: #000000">an interface whose sole method operates on type T and returns nothing.</span></p>
 <ul>
   <li><span style="color: #000000">In the code:</span>
   </li>
@@ -902,7 +904,7 @@
 </code></pre></div>
 
 <ul>
-  <li><span style="color: #000000">[people.stream()] produces a stream of elements of type [Person] that feeds the [forEach] method. The parameter p is of type [Person], and the provided lambda function prints this person;</span>
+  <li><span style="color: #000000">[personnes.stream()] produces a stream of elements of type [Personne] that feeds the method [forEach]. The parameter p is of type [Personne], and the provided lambda function displays this person;</span>
   </li>
 </ul>
 
@@ -911,7 +913,7 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#6a3e3e">personnes</span>.stream().forEach(System.<span style="font-weight:bold;font-style:italic;color:#0000c0">out</span>::println);</span></span>
 </code></pre></div>
 
-<p><span style="color: #000000">Rather than passing the </span><strong>value</strong> <span style="color: #000000">of a lambda function as a parameter, we pass the </span><strong>reference</strong> <span style="color: #000000">to an existing method, in this case the </span><em>println</em><span style="color: #000000"> method of the </span><em>System.out</em> <span style="color: #000000">class. Of course, this method must have the correct signature, in this case the signature of the [Consumer.accept] method: </span><strong>void accept(T t)</strong><span style="color: #000000">. As mentioned earlier, the parameter of the [accept] method will be of type [Person];</span></p>
+<p><span style="color: #000000">Rather than passing the </span><strong>value</strong> <span style="color: #000000">of a lambda function as a parameter, we pass the </span><strong>reference</strong> <span style="color: #000000">to an existing method, in this case the </span><em>println</em><span style="color: #000000"> method of the </span><em>System.out</em><span style="color: #000000"> class. Of course, this method must have the correct signature, in this case the signature of the [Consumer.accept] method: </span><strong>void accept(T t)</strong><span style="color: #000000">. As mentioned earlier, the parameter of the [accept] method will be of type [Personne];</span></p>
 <p><span style="color: #000000">We obtain the following results:</span></p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
 <span class="normal"><a href="#__codelineno-0-2">2</a></span>
@@ -927,7 +929,7 @@
 <a id="__codelineno-0-6" name="__codelineno-0-6"></a>{&quot;nom&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;poids&quot;:30.0,&quot;sexe&quot;:&quot;FEMME&quot;}
 <a id="__codelineno-0-7" name="__codelineno-0-7"></a>{&quot;nom&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;poids&quot;:55.0,&quot;sexe&quot;:&quot;FEMME&quot;}
 </code></pre></div></td></tr></table></div>
-<p><span style="color: #000000">Once a Stream has been processed, it can no longer be processed. It must be reconstructed if you wish to process it again. This is demonstrated by the following code [</span><strong>Example01b</strong><span style="color: #000000">]:</span></p>
+<p><span style="color: #000000">Once a Stream has been processed, it can no longer be used. It must be reconstructed if you wish to process it again. This is demonstrated by the following code [Exemple01b]:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span> dvp.java8.streams;</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -968,9 +970,9 @@
 </code></pre></div>
 
 <p><span style="color: #000000">Every time you want to use a </span><em>Stream</em><span style="color: #000000">, you must construct it, even if it has been constructed previously.</span></p>
-<p><a id="refheading104102374082361"></a></p>
+<p><span id="refheading104102374082361" name="refheading104102374082361" class="odt-bookmark-anchor"></span></p>
 <h2 id="52-example-02-parallel-processing-of-elements-in-a-stream">5.2. <span style="color: #4f81bd">Example-02 - Parallel processing of elements in a Stream</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000012D00000145A7845163.png" width="211" height="227" style="display:inline-block; margin:4px;width:5.57cm;height:6.015cm;" class="odt-zoomable" data-zoom-src="images/100000000000012D00000145A7845163.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000012D00000145A7845163.png" width="211" height="227" style="display:inline-block; margin:4px;width:5.57cm;height:6.015cm;" class="odt-zoomable" data-zoom-src="images/100000000000012D00000145A7845163.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p><span style="color: #000000">Consider the following code:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -999,11 +1001,11 @@
 </code></pre></div>
 
 <ul>
-  <li><span style="color: #000000">lines 19–21: the [display] method prints to the console the JSON string of a person along with the name of the execution thread in which the display is taking place;</span>
+  <li><span style="color: #000000">lines 19–21: The method [affiche] writes to the console the string jSON for a person, as well as the name of the execution thread in which the display is taking place;</span>
   </li>
   <li><span style="color: #000000">line 13: displays a list of people. Note that the parameter of the [forEach] method is the reference to the previous static method;</span>
   </li>
-  <li><span style="color: #000000">line 16: we do the same thing, but with the [</span><b>parallel</b><span style="color: #000000">] method, we request that the stream elements be processed in parallel across multiple threads. Not all processing can be done in parallel. Here, we must assume that the display order does not matter because, in parallel processing, the execution order of the threads is not guaranteed. Note also a syntax that will become ubiquitous for both </span><i>Streams </i><span style="color: #000000">and </span><i>Observables</i><span style="color: #000000">:</span>
+  <li><span style="color: #000000">line 16: we do the same thing, but with the [parallel] method, we request that the processing of the stream elements be performed in parallel across multiple threads. Not all processing can be done in parallel. Here, we must assume that the display order does not matter because, in parallel processing, the execution order of the threads is not guaranteed. Note also a syntax that will become ubiquitous for both </span><i>Streams</i><span style="color: #000000"> and </span><i>Observables</i><span style="color: #000000">:</span>
   </li>
 </ul>
 
@@ -1016,13 +1018,13 @@
       </li>
       <li><i><span style="color: #000000">flux.m1 </span></i><span style="color: #000000">is in turn a stream of elements e2 that feed the </span><i><span style="color: #000000">m2</span></i><span style="color: #000000"> method;</span>
       </li>
-      <li><i><span style="color: #000000">flux.m1.m2 </span></i><span style="color: #000000">is a stream of elements e3 that feed the </span><i><span style="color: #000000">m3</span></i><span style="color: #000000"> method;</span>
+      <li><i><span style="color: #000000">flux.m1.m2 </span></i><span style="color: #000000">is a stream of elements e3 that feed the method </span><i><span style="color: #000000">m3</span></i><span style="color: #000000">;</span>
       </li>
     </ul>
   </li>
 </ul>
 
-<p><span style="color: #000000">The type of elements e1, e2, e3 may change as the initial stream undergoes processing.</span></p>
+<p><span style="color: #000000">The type of elements e1, e2, e3 may change as the initial flow undergoes processing.</span></p>
 <p><span style="color: #000000">Executing this code yields the following result:</span></p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
 <span class="normal"><a href="#__codelineno-2-2">2</a></span>
@@ -1038,10 +1040,10 @@
 <a id="__codelineno-2-6" name="__codelineno-2-6"></a>Personne {&quot;nom&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;poids&quot;:70.0,&quot;sexe&quot;:&quot;HOMME&quot;} sur thread ForkJoinPool.commonPool-worker-1
 <a id="__codelineno-2-7" name="__codelineno-2-7"></a>Personne {&quot;nom&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;poids&quot;:55.0,&quot;sexe&quot;:&quot;FEMME&quot;} sur thread ForkJoinPool.commonPool-worker-2
 </code></pre></div></td></tr></table></div>
-<p>We can see that the parallel execution (lines 5–7) took place on three different threads and did not follow the order of the elements as shown in lines 1–3. In this document, we will not focus much on the parallel processing of elements in a <em>Stream</em>, because that would require discussing the conditions that make such processing possible. We then discover that few operations can be performed in parallel. One that lends itself naturally to parallelism is the sum of the numerical elements of a stream, which we will now present.</p>
-<p><a id="refheading129501128277407"></a></p>
+<p>We can see that the parallel execution (lines 5–7) took place on three different threads and did not follow the order of the elements as shown in lines 1–3. In this document, we will not focus much on the parallel processing of elements in a <em>Stream</em>, because that would require discussing the conditions that make such processing possible. We then discover that few operations can be performed in parallel. One that lends itself naturally to parallelism is the sum of the numeric elements of a stream, which we will now present.</p>
+<p><span id="refheading129501128277407" name="refheading129501128277407" class="odt-bookmark-anchor"></span></p>
 <h2 id="53-example-03-parallel-processing-of-stream-elements">5.3. <span style="color: #4f81bd">Example-03 - Parallel Processing of Stream Elements</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000CA0000007A6D1E72A5.png" width="141" height="85" style="display:inline-block; margin:4px;width:3.739cm;height:2.258cm;" class="odt-zoomable" data-zoom-src="images/10000000000000CA0000007A6D1E72A5.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000CA0000007A6D1E72A5.png" width="141" height="85" style="display:inline-block; margin:4px;width:3.739cm;height:2.258cm;" class="odt-zoomable" data-zoom-src="images/10000000000000CA0000007A6D1E72A5.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p><span style="color: #000000">Consider the following code (</span><strong>Example 03a</strong><span style="color: #000000">):</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -1073,24 +1075,24 @@
 </code></pre></div>
 
 <ul>
-  <li><span style="color: #000000">In line 22, we use the [reduce] method, which has the following signature:</span>
+  <li><span style="color: #000000">Line 22, we use the method [reduce], whose signature is as follows:</span>
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001F900000109065AA347.png" width="327" height="171" style="display:inline-block; margin:4px;width:8.641cm;height:4.533cm;" class="odt-zoomable" data-zoom-src="images/10000000000001F900000109065AA347.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000013B0000009ABFEA1C5C.png" width="220" height="108" style="display:inline-block; margin:4px;width:5.83cm;height:2.85cm;" class="odt-zoomable" data-zoom-src="images/100000000000013B0000009ABFEA1C5C.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001F900000109065AA347.png" width="327" height="171" style="display:inline-block; margin:4px;width:8.641cm;height:4.533cm;" class="odt-zoomable" data-zoom-src="images/10000000000001F900000109065AA347.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000013B0000009ABFEA1C5C.png" width="220" height="108" style="display:inline-block; margin:4px;width:5.83cm;height:2.85cm;" class="odt-zoomable" data-zoom-src="images/100000000000013B0000009ABFEA1C5C.png" /></td></tr></table>
 
 <ul>
   <li><span style="color: #000000">The [reduce] method works with elements of type T;</span>
   </li>
-  <li><span style="color: #000000">the [reduce] method applies the same processing to all elements in a stream: the initial value of an accumulator is provided as the first parameter. A method implementing the functional interface [BinaryOperator] [2] is provided as the second parameter: based on each element and the accumulator, this method returns a new value for the accumulator. The final value of the accumulator is the value returned by the [reduce] method. The code [3] illustrates this mechanism. The [apply] method is the method of the functional interface [BinaryOperator] [2];</span>
+  <li><span style="color: #000000">the [reduce] method applies the same processing to all elements in a stream: the initial value of an accumulator is provided as the first parameter. A method instantiating the functional interface [BinaryOperator] [2] is provided as the second parameter: based on each element and the accumulator, this method returns a new value for the accumulator. The final value of the accumulator is the value returned by the [reduce] method. The code [3] illustrates this mechanism. The method [apply] is the method of the functional interface [BinaryOperator] [2];</span>
   </li>
 </ul>
 
 <p><span style="color: #000000">Let’s return to the example code:</span></p>
 <ul>
-  <li><span style="color: #000000">line 12: we display the number of cores detected by the JVM;</span>
+  <li><span style="color: #000000">line 12: we display the number of cores seen by JVM;</span>
   </li>
-  <li><span style="color: #000000">lines 15–18: a list of 10 million numbers is created;</span>
+  <li><span style="color: #000000">lines 15–18: we create a list of 10 million numbers;</span>
   </li>
   <li><span style="color: #000000">line 22: the sum of these numbers is calculated sequentially using a single thread;</span>
   </li>
@@ -1115,7 +1117,7 @@
 <a id="__codelineno-4-2" name="__codelineno-4-2"></a>création de la liste des 10000000 nombres en 4332 ms
 <a id="__codelineno-4-3" name="__codelineno-4-3"></a>somme parallèle : somme=49999995000000, durée (ms)=184
 </code></pre></div></td></tr></table></div>
-<p><span style="color: #000000">There is therefore virtually no performance gain. This will often be the case in the examples that follow. Thread management itself is time-consuming. The operation performed by each core must be sufficiently complex for the performance gain to be noticeable. This is </span>demonstrated<span style="color: #000000"> by the following example (</span><strong>Example03c</strong><span style="color: #000000">):</span></p>
+<p><span style="color: #000000">There is therefore virtually no performance gain. In the examples that follow, this will often be the case. Thread management itself is time-consuming. The operation performed by each core must be sufficiently complex for the performance gain to be noticeable. This is </span>demonstrated<span style="color: #000000"> by the following example (</span><strong>Example03c</strong><span style="color: #000000">):</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span> dvp.java8.streams;</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -1189,9 +1191,9 @@
 </ul>
 
 <p><span style="color: #000000">We can therefore expect parallel execution to be 8 times faster than sequential execution. That is roughly the case here.</span></p>
-<p><a id="refheading249741002124660"></a></p>
+<p><span id="refheading249741002124660" name="refheading249741002124660" class="odt-bookmark-anchor"></span></p>
 <h2 id="54-example-04-filtering-a-stream">5.4. <span style="color: #4f81bd">Example-04 - Filtering a Stream</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000CB000000AA8F6AC2E9.png" width="141" height="118" style="display:inline-block; margin:4px;width:3.739cm;height:3.131cm;" class="odt-zoomable" data-zoom-src="images/10000000000000CB000000AA8F6AC2E9.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000CB000000AA8F6AC2E9.png" width="141" height="118" style="display:inline-block; margin:4px;width:3.739cm;height:3.131cm;" class="odt-zoomable" data-zoom-src="images/10000000000000CB000000AA8F6AC2E9.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p><span style="color: #000000">Consider the following code:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -1224,16 +1226,16 @@
 </code></pre></div>
 
 <ul>
-  <li><span style="color: #000000">line 14: the [Stream.filter] method has the following signature:</span>
+  <li><span style="color: #000000">line 14: the method [Stream.filter] has the following signature:</span>
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003E1000001060E249C9E.png" width="596" height="157" style="display:inline-block; margin:4px;width:15.76cm;height:4.157cm;" class="odt-zoomable" data-zoom-src="images/10000000000003E1000001060E249C9E.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003E1000001060E249C9E.png" width="596" height="157" style="display:inline-block; margin:4px;width:15.76cm;height:4.157cm;" class="odt-zoomable" data-zoom-src="images/10000000000003E1000001060E249C9E.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <ul>
-  <li><span style="color: #000000">The [filter] method expects as a parameter an instance of the functional interface [Predicate] presented in Section</span><a href="#refheading84562127124322"><u><span style="color: #0563c1"> 4.2</span></u></a><span style="color: #000000">, whose only method to be implemented is the following: </span><b>boolean test(T t)</b><span style="color: #000000">;</span>
+  <li><span style="color: #000000">The method [filter] expects as a parameter an instance of the functional interface [Predicate] presented in Section</span><a href="java-8-lambda-expressions.html#refheading84562127124322"><u><span style="color: #0563c1"> 4.2</span></u></a><span style="color: #000000">, whose only method to be implemented is the following: </span><b>boolean test(T t)</b><span style="color: #000000">;</span>
   </li>
-  <li><span style="color: #000000">The [filter] method returns the elements of the Stream that satisfy the </span><i>Predicate</i><span style="color: #000000">. It is therefore used to filter the </span><i>Stream</i><span style="color: #000000">;</span>
+  <li><span style="color: #000000">The method [filter] returns the elements of the Stream that satisfy the </span><i>Predicate</i><span style="color: #000000">. It is therefore used to filter the </span><i>Stream</i><span style="color: #000000">;</span>
   </li>
 </ul>
 
@@ -1299,9 +1301,9 @@
 <a id="__codelineno-7-9" name="__codelineno-7-9"></a>poids &lt; 50 ----------------------
 <a id="__codelineno-7-10" name="__codelineno-7-10"></a>{&quot;nom&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;poids&quot;:30.0,&quot;sexe&quot;:&quot;FEMME&quot;}
 </code></pre></div></td></tr></table></div>
-<p><a id="refheading137031128277407"></a></p>
+<p><span id="refheading137031128277407" name="refheading137031128277407" class="odt-bookmark-anchor"></span></p>
 <h2 id="55-example-05-create-a-streamt2-from-a-streamt1">5.5. <span style="color: #4f81bd">Example-05 - Create a Stream&lt;T2&gt; from a Stream&lt;T1&gt;</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000CB000000AAA890ECBB.png" width="141" height="118" style="display:inline-block; margin:4px;width:3.739cm;height:3.131cm;" class="odt-zoomable" data-zoom-src="images/10000000000000CB000000AAA890ECBB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000CB000000AAA890ECBB.png" width="141" height="118" style="display:inline-block; margin:4px;width:3.739cm;height:3.131cm;" class="odt-zoomable" data-zoom-src="images/10000000000000CB000000AAA890ECBB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p><span style="color: #000000">Consider the following code:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -1326,18 +1328,18 @@
 </code></pre></div>
 
 <ul>
-  <li><span style="color: #000000">Line 13: The [Stream.map] method has the following signature:</span>
+  <li><span style="color: #000000">Line 13, the method [Stream.map] has the following signature:</span>
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000030700000135B016EDE3.png" width="465" height="185" style="display:inline-block; margin:4px;width:12.3cm;height:4.904cm;" class="odt-zoomable" data-zoom-src="images/100000000000030700000135B016EDE3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000030700000135B016EDE3.png" width="465" height="185" style="display:inline-block; margin:4px;width:12.3cm;height:4.904cm;" class="odt-zoomable" data-zoom-src="images/100000000000030700000135B016EDE3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p><span style="color: #000000">The parameter of the [Stream.map] method is an instance of the functional interface [Function] presented in Section</span><a href="#refheading85472127124322"><u><span style="color: #0563c1"> 4.3</span></u></a><span style="color: #000000">, whose only method to be implemented is: </span><strong>R apply(T t)</strong><span style="color: #000000">. We see that, given a type </span><strong>T</strong><span style="color: #000000">, the [apply] function produces a type </span><strong>R</strong><span style="color: #000000">. The [Stream.map] method will therefore produce a </span><em>Stream</em> <span style="color: #000000">of type </span><strong>R</strong> <span style="color: #000000">from a stream of type </span><strong>T</strong> <span style="color: #000000">(a stream of type T means here, in a technical inaccuracy that we will retain, a stream of elements of type T).</span></p>
+<p><span style="color: #000000">The parameter of the method [Stream.map] is an instance of the functional interface [Function] presented in Section</span><a href="java-8-lambda-expressions.html#refheading85472127124322"><u><span style="color: #0563c1"> 4.3</span></u></a><span style="color: #000000">, whose only method to be implemented is: </span><strong>R apply(T t)</strong><span style="color: #000000">. We see that, given a type </span><strong>T,</strong> <span style="color: #000000">the function [apply] produces a type </span><strong>R</strong><span style="color: #000000">. The method [Stream.map] will therefore produce a </span><em>Stream</em> <span style="color: #000000">of type </span><strong>R</strong> <span style="color: #000000">from a stream of type </span><strong>T</strong> <span style="color: #000000">(a stream of type T means here, in a technical inaccuracy that we will retain, a stream of elements of type T).</span></p>
 <p><span style="color: #000000">Let’s now examine the code in the example:</span></p>
 <ul>
-  <li><span style="color: #000000">line 14: from a person p, we keep only the name. We thus obtain a stream of </span><i>Strings</i><span style="color: #000000">;</span>
+  <li><span style="color: #000000">line 14: from a person p, we keep only the name. We thus obtain a stream of type </span><i>String</i><span style="color: #000000">;</span>
   </li>
-  <li><span style="color: #000000">line 14: from a person p, we keep only the name. We therefore obtain a stream of </span><i>Integer</i><span style="color: #000000">;</span>
+  <li><span style="color: #000000">line 14: from a person p, we keep only the name. We thus obtain a stream of </span><i>Integer</i><span style="color: #000000">;</span>
   </li>
 </ul>
 
@@ -1358,9 +1360,9 @@
 <a id="__codelineno-8-7" name="__codelineno-8-7"></a>10
 <a id="__codelineno-8-8" name="__codelineno-8-8"></a>30
 </code></pre></div></td></tr></table></div>
-<p><a id="refheading104104374082361"></a></p>
-<h2 id="56-example-06-other-methods-of-the-streamt-class">5.6. <span style="color: #4f81bd">Example-06 - Other methods of the Stream&lt;T&gt; class</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000D3000000CCEB018C74.png" width="148" height="143" style="display:inline-block; margin:4px;width:3.911cm;height:3.782cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D3000000CCEB018C74.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p><span id="refheading104104374082361" name="refheading104104374082361" class="odt-bookmark-anchor"></span></p>
+<h2 id="56-example-06-other-methods-of-the-streamt-class">5.6. <span style="color: #4f81bd"><strong>Example-06 - Other methods of the Stream&lt;T&gt; class</strong></span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000D3000000CCEB018C74.png" width="148" height="143" style="display:inline-block; margin:4px;width:3.911cm;height:3.782cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D3000000CCEB018C74.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p><span style="color: #000000">We illustrate some of the 39 methods of the </span><em>Stream</em><span style="color: #000000"> class with the following code:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -1386,7 +1388,7 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> main(String[] </span><span style="color:#6a3e3e">args</span><span style="color:#000000">) </span><span style="font-weight:bold;color:#7f0055">throws</span><span style="color:#000000"> JsonProcessingException {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// list of persons</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        List&lt;Personne&gt; </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000"> = Personnes.</span><span style="font-style:italic;color:#000000">get</span><span style="color:#000000">();</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// all people</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// everyone</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;all&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// the 1st person</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;findFirst&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().findFirst().get());</span></span></span>
@@ -1417,13 +1419,13 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;des personnes de + de 8 ans (allMatch)&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().allMatch(</span><span style="color:#6a3e3e">p</span><span style="color:#000000"> -&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getAge() &gt; 8));</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// group people by gender</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;personnes regroupées par sexe&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().collect(Collectors.</span><span style="font-style:italic;color:#000000">groupingBy</span><span style="color:#000000">(</span><span style="color:#6a3e3e">p</span><span style="color:#000000"> -&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getSexe())));</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// remove duplicate elements from a list</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// delete duplicate elements from a list</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;distinct&quot;</span><span style="color:#000000">, Stream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 2, 1).distinct().collect(Collectors.</span><span style="font-style:italic;color:#000000">toList</span><span style="color:#000000">()));</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// of a Stream&lt;Stream&lt;T&gt;&gt;, we make a Stream&lt;T&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;flatMap&quot;</span><span style="color:#000000">, Stream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 2, 3).flatMap(</span><span style="color:#6a3e3e">i</span><span style="color:#000000"> -&gt; Stream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">, </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> + 10)).collect(Collectors.</span><span style="font-style:italic;color:#000000">toList</span><span style="color:#000000">()));</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// of a Stream&lt;Stream&lt;Integer&gt;&gt;, we make a IntStream and calculate its sum</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;flatMapToInt&quot;</span><span style="color:#000000">, Stream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 2, 3).flatMapToInt(</span><span style="color:#6a3e3e">i</span><span style="color:#000000"> -&gt; IntStream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">, </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> + 10)).sum());</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// of a Stream&lt;Stream&lt;Integer&gt;&gt;, we make a DoubleStream and then an array</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// of a Stream&lt;Stream&lt;Integer&gt;&gt;, we make a DoubleStream then an array</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;flatMapToDouble&quot;</span><span style="color:#000000">, Stream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 2, 3).flatMapToDouble(</span><span style="color:#6a3e3e">i</span><span style="color:#000000"> -&gt; DoubleStream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">, </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> * 1.2)).toArray());</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// max of a stream of integers</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;reduce Integer::max&quot;</span><span style="color:#000000">, Stream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 10, 8).reduce(Integer::</span><span style="font-style:italic;color:#000000">max</span><span style="color:#000000">).get());</span></span></span>
@@ -1443,9 +1445,9 @@
 </code></pre></div>
 
 <ul>
-  <li><span style="color: #000000">lines 72, 75: display the JSON string of the method&#x27;s second parameter;</span>
+  <li><span style="color: #000000">lines 72, 75: display the string jSON from the method&#x27;s second parameter;</span>
   </li>
-  <li><span style="color: #000000">line 24: displays the JSON string for all people. The result is as follows:</span>
+  <li><span style="color: #000000">line 24: displays the string jSON for all people. The following result is obtained:</span>
   </li>
 </ul>
 
@@ -1453,20 +1455,20 @@
 <span class="normal"><a href="#__codelineno-9-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>all ----
 <a id="__codelineno-9-2" name="__codelineno-9-2"></a>[{&quot;nom&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;poids&quot;:70.0,&quot;sexe&quot;:&quot;HOMME&quot;},{&quot;nom&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;poids&quot;:30.0,&quot;sexe&quot;:&quot;FEMME&quot;},{&quot;nom&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;poids&quot;:55.0,&quot;sexe&quot;:&quot;FEMME&quot;}]
 </code></pre></div></td></tr></table></div>
-<p><a id="refheading104106374082361"></a></p>
+<p><span id="refheading104106374082361" name="refheading104106374082361" class="odt-bookmark-anchor"></span></p>
 <h3 id="561-findfirst">5.6.1. <span style="color: #4f81bd">[findFirst]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content">// la 1ère personne</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// the 1st person</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;findFirst&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().findFirst().get());</span></span></span>
 </code></pre></div>
 
 <p>The [findFirst] method returns the first element of a stream, if it exists. Its signature is as follows:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000053E0000010F3A57FD5E.png" width="644" height="130" style="display:inline-block; margin:4px;width:17.039cm;height:3.441cm;" class="odt-zoomable" data-zoom-src="images/100000000000053E0000010F3A57FD5E.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000053E0000010F3A57FD5E.png" width="644" height="130" style="display:inline-block; margin:4px;width:17.039cm;height:3.441cm;" class="odt-zoomable" data-zoom-src="images/100000000000053E0000010F3A57FD5E.png" /></td></tr></table>
 
 <p>The result is of type <strong>Optional&lt;T&gt;</strong>, a type introduced in Java 8:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003750000017892B2AA87.png" width="531" height="226" style="display:inline-block; margin:4px;width:14.049cm;height:5.969cm;" class="odt-zoomable" data-zoom-src="images/10000000000003750000017892B2AA87.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003750000017892B2AA87.png" width="531" height="226" style="display:inline-block; margin:4px;width:14.049cm;height:5.969cm;" class="odt-zoomable" data-zoom-src="images/10000000000003750000017892B2AA87.png" /></td></tr></table>
 
-<p>The <strong>Optional&lt;T&gt;</strong> class allows for different handling of <em>null</em> pointers. A method that needs to return a type T that may have the value <em>null</em> can choose to return a type <strong>Optional&lt;T&gt;</strong>. The [Optional&lt;T&gt;.<strong>isPresent</strong>()] method allows you to determine whether the method returned a value or not. The following code [<strong>Example06b</strong>] illustrates part of how <strong>Optional&lt;T&gt;</strong> works:</p>
+<p>The <strong>Optional&lt;T&gt;</strong> class allows for different handling of <em>null</em> pointers. A method that needs to return a type T that may have the value <em>null</em> can choose to return a type <strong>Optional&lt;T&gt;</strong>. The [Optional&lt;T&gt;.isPresent()] method allows you to determine whether the method returned a value or not. The following code [Exemple06b] illustrates part of how <strong>Optional&lt;T&gt;</strong> works:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> dvp.java8.streams;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -1518,33 +1520,33 @@
 <span class="odt-code-line"><span class="odt-code-line-content">10</span></span>
 </code></pre></div>
 
-<p>Let&#x27;s return to the code illustrating the [findFirst] method:</p>
+<p>Let’s return to the code illustrating method [findFirst]:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content">// la 1ère personne</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// the 1st person</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;findFirst&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().findFirst().get());</span></span></span>
 </code></pre></div>
 
 <ul>
-  <li>line 2: to simplify the code, we use the [get] method on <i>the Optional&lt;Person&gt; </i>produced by the [findFirst] method. Clean code would require calling the [<i>Optional&lt;Person&gt;.isPresent()</i>] method before calling the [get] method;
+  <li>line 2: to simplify the code, we use the [get] method on <i>the Optional&lt;Person&gt; </i>produced by the [findFirst] method. Clean code would require calling the [Optional&lt;Personne&gt;.isPresent()] method before calling the [get] method;
   </li>
 </ul>
 
-<p>The result is as follows:</p>
+<p>The result obtained is as follows:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span>
 <span class="normal"><a href="#__codelineno-10-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a>findFirst ----
 <a id="__codelineno-10-2" name="__codelineno-10-2"></a>{&quot;nom&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;poids&quot;:70.0,&quot;sexe&quot;:&quot;HOMME&quot;}
 </code></pre></div></td></tr></table></div>
-<p><a id="refheading104108374082361"></a></p>
+<p><span id="refheading104108374082361" name="refheading104108374082361" class="odt-bookmark-anchor"></span></p>
 <h3 id="562-findany">5.6.2. <span style="color: #4f81bd">[findAny]</span></h3>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
-<span class="odt-code-line"><span class="odt-code-line-content">// n&#x27;importe quelle personne</span></span>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">// any person</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;findAny&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().findAny().get());</span></span></span>
 </code></pre></div>
 
 <p>The [findAny] method has the following signature:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003480000016DEDBE8676.png" width="504" height="219" style="display:inline-block; margin:4px;width:13.34cm;height:5.796cm;" class="odt-zoomable" data-zoom-src="images/10000000000003480000016DEDBE8676.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003480000016DEDBE8676.png" width="504" height="219" style="display:inline-block; margin:4px;width:13.34cm;height:5.796cm;" class="odt-zoomable" data-zoom-src="images/10000000000003480000016DEDBE8676.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The [findAny] method can return any element from the stream. During testing, we observe that a sequential execution returns the first element of the stream, whereas a parallel execution can indeed return any element. This is demonstrated by the following code [<strong>Example06c</strong>]:</p>
+<p>The [findAny] method can return any element from the stream. During testing, we observe that a sequential execution returns the first element of the stream, whereas a parallel execution can indeed return any element. This is demonstrated by the following [Exemple06c] code:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> dvp.java8.streams;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -1607,39 +1609,39 @@
 </ul>
 
 <p>The use of the [findAny] method seems to make sense only in the parallel processing of a stream.</p>
-<p><a id="refheading132631128277407"></a></p>
-<h3 id="563-skip">5.6.3. <span style="color: #4f81bd">[skip]</span></h3>
+<p><span id="refheading132631128277407" name="refheading132631128277407" class="odt-bookmark-anchor"></span></p>
+<h3 id="563-skip">5.6.3. <span style="color: #4f81bd"><strong>[skip]</strong></span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content">// les personnes sans la 1ère</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// people without the 1st</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;skip 1&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().skip(1L).collect(Collectors.</span><span style="font-style:italic;color:#000000">toList</span><span style="color:#000000">()));</span></span></span>
 </code></pre></div>
 
 <p>The [skip] method has the following signature:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000377000001EC6C590165.png" width="518" height="287" style="display:inline-block; margin:4px;width:13.711cm;height:7.604cm;" class="odt-zoomable" data-zoom-src="images/1000000000000377000001EC6C590165.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000377000001EC6C590165.png" width="518" height="287" style="display:inline-block; margin:4px;width:13.711cm;height:7.604cm;" class="odt-zoomable" data-zoom-src="images/1000000000000377000001EC6C590165.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The [skip] method skips the first n elements of a stream. As indicated in the documentation above, executing this method in parallel yields little performance gain and may even result in a loss of performance. Indeed, to skip the first n elements, the threads are forced to coordinate, which negates the performance gains from parallelism.</p>
-<p>The [skip] method returns a <em>Stream&lt;Person&gt;</em> that is converted to a <em>List&lt;Person&gt;</em> by the [collect] method, which has the following signature:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000035B0000012C8EC05ACC.png" width="516" height="180" style="display:inline-block; margin:4px;width:13.64cm;height:4.764cm;" class="odt-zoomable" data-zoom-src="images/100000000000035B0000012C8EC05ACC.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>The method [skip] returns a <em>Stream&lt;Person&gt;</em> that is converted to a <em>List&lt;Person&gt;</em> by the method [collect], whose signature is as follows:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000035B0000012C8EC05ACC.png" width="516" height="180" style="display:inline-block; margin:4px;width:13.64cm;height:4.764cm;" class="odt-zoomable" data-zoom-src="images/100000000000035B0000012C8EC05ACC.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The [collect] method takes as a parameter an instance of type [Collector], which has a complex signature. There are predefined implementations of type [Collector] that usually allow you to avoid implementing it yourself. Here, the implementation used is [<strong>Collectors.toList()</strong>]. [Collectors] is a class with numerous static methods that implement the [Collector&lt;T,A,R&gt;] type. This is the first place to look when you want to convert a <em>Stream</em> into a standard Java collection:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000038E000002F8EF02BA14.png" width="546" height="456" style="display:inline-block; margin:4px;width:14.45cm;height:12.069cm;" class="odt-zoomable" data-zoom-src="images/100000000000038E000002F8EF02BA14.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>The method [collect] takes as a parameter an instance of type [Collector], which has a complex signature. There are predefined implementations of type [Collector] that usually allow you to avoid implementing it yourself. Here, the implementation used is [Collectors.toList()]. [Collectors] is a class with numerous static methods that implement the [Collector&lt;T,A,R&gt;] type. This is the first place to look when you want to convert a <em>Stream</em> into a standard Java collection:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000038E000002F8EF02BA14.png" width="546" height="456" style="display:inline-block; margin:4px;width:14.45cm;height:12.069cm;" class="odt-zoomable" data-zoom-src="images/100000000000038E000002F8EF02BA14.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>We will use some of these methods later on.</p>
-<p>Execution yields the following result:</p>
+<p>The execution yields the following result:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1">1</a></span>
 <span class="normal"><a href="#__codelineno-12-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1"></a>skip 1 ----
 <a id="__codelineno-12-2" name="__codelineno-12-2"></a>[{&quot;nom&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;poids&quot;:30.0,&quot;sexe&quot;:&quot;FEMME&quot;},{&quot;nom&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;poids&quot;:55.0,&quot;sexe&quot;:&quot;FEMME&quot;}]
 </code></pre></div></td></tr></table></div>
 <p>The first element of the list (jean) has been omitted.</p>
-<p><a id="refheading104110374082361"></a></p>
+<p><span id="refheading104110374082361" name="refheading104110374082361" class="odt-bookmark-anchor"></span></p>
 <h3 id="564-limit">5.6.4. <span style="color: #4f81bd">[limit]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content">// les 2 premières personnes</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// the first 2 people</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;limit 2&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().limit(2L).collect(Collectors.</span><span style="font-style:italic;color:#000000">toList</span><span style="color:#000000">()));</span></span></span>
 </code></pre></div>
 
 <p>The [limit] method has the following signature:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000035A000001D56A25BBAB.png" width="518" height="283" style="display:inline-block; margin:4px;width:13.711cm;height:7.495cm;" class="odt-zoomable" data-zoom-src="images/100000000000035A000001D56A25BBAB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000035A000001D56A25BBAB.png" width="518" height="283" style="display:inline-block; margin:4px;width:13.711cm;height:7.495cm;" class="odt-zoomable" data-zoom-src="images/100000000000035A000001D56A25BBAB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The [limit] method allows you to keep only the first n elements of a stream. It is not suitable for parallel processing.</p>
 <p>The execution yields the following result:</p>
@@ -1647,15 +1649,15 @@
 <span class="normal"><a href="#__codelineno-13-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1"></a>limit 2 ----
 <a id="__codelineno-13-2" name="__codelineno-13-2"></a>[{&quot;nom&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;poids&quot;:70.0,&quot;sexe&quot;:&quot;HOMME&quot;},{&quot;nom&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;poids&quot;:30.0,&quot;sexe&quot;:&quot;FEMME&quot;}]
 </code></pre></div></td></tr></table></div>
-<p><a id="refheading104112374082361"></a></p>
+<p><span id="refheading104112374082361" name="refheading104112374082361" class="odt-bookmark-anchor"></span></p>
 <h3 id="565-count">5.6.5. <span style="color: #4f81bd">[count]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content">// le nombre de personnes</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// the number of people</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;count&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().count());</span></span></span>
 </code></pre></div>
 
 <p>The [count] method has the following signature:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002FD0000010966B2641F.png" width="459" height="159" style="display:inline-block; margin:4px;width:12.141cm;height:4.207cm;" class="odt-zoomable" data-zoom-src="images/10000000000002FD0000010966B2641F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002FD0000010966B2641F.png" width="459" height="159" style="display:inline-block; margin:4px;width:12.141cm;height:4.207cm;" class="odt-zoomable" data-zoom-src="images/10000000000002FD0000010966B2641F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The [count] method returns the number of elements in a <em>Stream</em>. Parallel execution of the method does not result in a performance gain, as shown in the following code (<strong><span style="color: #000000">Example06d1</span></strong>):</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -1689,9 +1691,9 @@
 </code></pre></div>
 
 <ul>
-  <li>lines 11–22: create a <i>Stream </i>of 10 million numbers;
+  <li>lines 11–22: we create a <i>Stream </i>of 10 million numbers;
   </li>
-  <li>lines 22–24: counting the <i>Stream</i>;
+  <li>lines 22-24: counting the <i>Stream</i>;
   </li>
 </ul>
 
@@ -1707,40 +1709,40 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">Stream&lt;Long&gt; </span><span style="color:#6a3e3e">sNombres</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">nombres</span><span style="color:#000000">.stream().parallel();</span></span></span>
 </code></pre></div>
 
-<p>we get the following results:</p>
+<p>we obtain the following results:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1">1</a></span>
 <span class="normal"><a href="#__codelineno-15-2">2</a></span>
 <span class="normal"><a href="#__codelineno-15-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1"></a>La JVM a détecté [8] coeurs sur votre machine
 <a id="__codelineno-15-2" name="__codelineno-15-2"></a>création de la liste des 10000000 nombres en 4341 ms
 <a id="__codelineno-15-3" name="__codelineno-15-3"></a>comptage parallèle : compteur=10000000, durée (ms)=100
 </code></pre></div></td></tr></table></div>
-<p><a id="refheading129531128277407"></a></p>
+<p><span id="refheading129531128277407" name="refheading129531128277407" class="odt-bookmark-anchor"></span></p>
 <h3 id="566-max-min">5.6.6. <span style="color: #4f81bd">[max, min]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content">// la personne la + âgée</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// the oldest person</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;age max&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().max(Comparator.</span><span style="font-style:italic;color:#000000">comparingInt</span><span style="color:#000000">(Personne::getAge)).get());</span></span></span>
 </code></pre></div>
 
-<p>The [max] method has the following signature:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003720000015222056076.png" width="529" height="203" style="display:inline-block; margin:4px;width:14cm;height:5.366cm;" class="odt-zoomable" data-zoom-src="images/10000000000003720000015222056076.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>The method [max] has the following signature:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003720000015222056076.png" width="529" height="203" style="display:inline-block; margin:4px;width:14cm;height:5.366cm;" class="odt-zoomable" data-zoom-src="images/10000000000003720000015222056076.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The [max] method returns the maximum value of a stream using the comparator passed to it as a parameter. <em>Comparator</em> is a functional interface whose only method to implement has the signature: <strong>int compare(T o1, T o2)</strong>. This method must return -1 if o1 &lt; o2, 0 if o1.equals(o2), and +1 if o1 &gt; o2. The <em>Comparator</em> functional interface has many default static methods that implement the <em>Comparator</em> interface for the most common cases. Thus, in the statement:</p>
+<p>The method [max] returns the maximum value of a stream using the comparator passed to it as a parameter. <em>Comparator</em> is a functional interface whose only method to implement has the signature: <strong>int compare (T o1, T o2)</strong>. This method must return -1 if o1 &lt; o2, 0 if o1.equals(o2), and +1 if o1 &gt; o2. The functional interface <em>Comparator</em> has many default static methods that implement the <em>Comparator</em> interface for the most common cases. Thus, in the statement:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;age max&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().max(Comparator.</span><span style="font-style:italic;color:#000000">comparingInt</span><span style="color:#000000">(Personne::getAge)).get());</span></span></span>
 </code></pre></div>
 
-<p>We use the static method [<span style="color: #000000">Comparator.</span><em><span style="color: #000000">comparingInt</span></em>], whose signature is as follows:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000348000001D50695804F.png" width="504" height="281" style="display:inline-block; margin:4px;width:13.34cm;height:7.447cm;" class="odt-zoomable" data-zoom-src="images/1000000000000348000001D50695804F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>we use the static method [Comparator.comparingInt], whose signature is as follows:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000348000001D50695804F.png" width="504" height="281" style="display:inline-block; margin:4px;width:13.34cm;height:7.447cm;" class="odt-zoomable" data-zoom-src="images/1000000000000348000001D50695804F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The <em>ToIntFunction</em> type is a functional interface:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000034D000001C312441DA6.png" width="507" height="271" style="display:inline-block; margin:4px;width:13.411cm;height:7.158cm;" class="odt-zoomable" data-zoom-src="images/100000000000034D000001C312441DA6.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>The type <em>ToIntFunction</em> is a functional interface:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000034D000001C312441DA6.png" width="507" height="271" style="display:inline-block; margin:4px;width:13.411cm;height:7.158cm;" class="odt-zoomable" data-zoom-src="images/100000000000034D000001C312441DA6.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The [applyAsInt] method of the <em>ToIntFunction</em> functional interface produces an <em>int</em> type from a type T. Let’s return to our code:</p>
+<p>The [applyAsInt] method of the functional interface <em>ToIntFunction</em> produces a <em>int</em> type from a T type. Let’s return to our code:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;age max&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().max(Comparator.</span><span style="font-style:italic;color:#000000">comparingInt</span><span style="color:#000000">(Personne::getAge)).get());</span></span></span>
 </code></pre></div>
 
-<p>The actual parameter of the [Comparator.comparingInt] method must be a Person --&gt; int lambda here. We pass the reference to the [Person.getAge] method, which has this signature. Ultimately, we will get the person with the oldest age. We obtain an <em>Optional&lt;Person&gt;</em> type, from which we extract the value using the [Optional.get] method. We get the following result:</p>
+<p>The actual parameter of the [Comparator.comparingInt] method must be a lambda Personne --&gt; int here. We pass the reference to the [Personne.getAge] method, which has this signature. Ultimately, we will get the person with the highest age. We obtain an <em>Optional&lt;Person&gt;</em> type, from which we extract the value using the [Optional.get] method. We get the following result:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-16-1">1</a></span>
 <span class="normal"><a href="#__codelineno-16-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1"></a>age max ----
 <a id="__codelineno-16-2" name="__codelineno-16-2"></a>{&quot;nom&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;poids&quot;:55.0,&quot;sexe&quot;:&quot;FEMME&quot;}
@@ -1803,7 +1805,7 @@
 </code></pre></div>
 
 <ul>
-  <li>line 29: we have a stream of random integers of type <i>Long</i>;
+  <li><i>line</i> 29: we have a stream of random numbers of type <i>Long</i>;
   </li>
   <li>lines 30–47: the lambda variable <i>compLong </i>implements the <i>Comparator&lt;Long&gt; </i>interface. This interface is normally implemented by the [Comparator.naturalOrder()] method on line 49. But here, we want to display the execution thread (lines 31–33). So we implement the interface ourselves;
   </li>
@@ -1812,7 +1814,7 @@
 </ul>
 
 <p>We obtain the following results:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003310000005BF871C004.png" width="479" height="53" style="display:inline-block; margin:4px;width:12.682cm;height:1.413cm;" class="odt-zoomable" data-zoom-src="images/10000000000003310000005BF871C004.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003310000005BF871C004.png" width="479" height="53" style="display:inline-block; margin:4px;width:12.682cm;height:1.413cm;" class="odt-zoomable" data-zoom-src="images/10000000000003310000005BF871C004.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>Now, if we replace line 27 with the following (<strong><span style="color: #000000">Example06e2</span></strong>):</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
@@ -1820,7 +1822,7 @@
 </code></pre></div>
 
 <p>we get the following results:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002D1000000548A8FB754.png" width="432" height="50" style="display:inline-block; margin:4px;width:11.441cm;height:1.334cm;" class="odt-zoomable" data-zoom-src="images/10000000000002D1000000548A8FB754.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002D1000000548A8FB754.png" width="432" height="50" style="display:inline-block; margin:4px;width:11.441cm;height:1.334cm;" class="odt-zoomable" data-zoom-src="images/10000000000002D1000000548A8FB754.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The parallel execution was therefore slower. If we increase the number of numbers to 10 million with <em><code>verbose=false</code></em>, we get the following results:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-1">1</a></span>
@@ -1840,41 +1842,41 @@
 <a id="__codelineno-18-3" name="__codelineno-18-3"></a>
 <a id="__codelineno-18-4" name="__codelineno-18-4"></a>max parallèle : max=9223365260999360873, durée (ms)=77
 </code></pre></div></td></tr></table></div>
-<p>for parallel execution, which remains slower.</p>
+<p>for the parallel execution, which remains slower.</p>
 <p>We use the [Stream.min] method in a similar way:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content">// la personne la + légère</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// the lightest person</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;poids min&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().min(Comparator.</span><span style="font-style:italic;color:#000000">comparingDouble</span><span style="color:#000000">(Personne::getPoids)).get());</span></span></span>
 </code></pre></div>
 
-<p><a id="refheading104114374082361"></a></p>
+<p><span id="refheading104114374082361" name="refheading104114374082361" class="odt-bookmark-anchor"></span></p>
 <h3 id="567-reduce">5.6.7. <span style="color: #4f81bd">[reduce]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content">// l&#x27;âge total de toutes les personnes</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// total age of all persons</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;âge total (reduce)&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().map(</span><span style="color:#6a3e3e">p</span><span style="color:#000000"> -&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getAge()).reduce(0, (</span><span style="color:#6a3e3e">a1</span><span style="color:#000000">, </span><span style="color:#6a3e3e">a2</span><span style="color:#000000">) -&gt; </span><span style="color:#6a3e3e">a1</span><span style="color:#000000"> + </span><span style="color:#6a3e3e">a2</span><span style="color:#000000">));</span></span></span>
 </code></pre></div>
 
-<p>The [reduce] method was introduced in Section<a href="#refheading129501128277407"><u><span style="color: #0563c1"> 5.3</span></u></a>. Line 2 above sums the ages of all people. The result is as follows:</p>
+<p>The method [reduce] was introduced in Section<a href="#refheading129501128277407"><u><span style="color: #0563c1"> 5.3</span></u></a>. Line 2 above sums the ages of all people. The result is as follows:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-19-1">1</a></span>
 <span class="normal"><a href="#__codelineno-19-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1"></a>âge total (reduce) ----
 <a id="__codelineno-19-2" name="__codelineno-19-2"></a>60
 </code></pre></div></td></tr></table></div>
-<p><a id="refheading104116374082361"></a></p>
+<p><span id="refheading104116374082361" name="refheading104116374082361" class="odt-bookmark-anchor"></span></p>
 <h3 id="568-sorted">5.6.8. <span style="color: #4f81bd">[sorted]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content">// les personnes par âge croissant</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// people by ascending age</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;personnes par âge croissant&quot;</span><span style="color:#000000">,</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().sorted(Comparator.</span><span style="font-style:italic;color:#000000">comparingInt</span><span style="color:#000000">(Personne::getAge)).collect(Collectors.</span><span style="font-style:italic;color:#000000">toList</span><span style="color:#000000">()));</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">// les personnes par ordre alphabétique des noms</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// people in alphabetical order by name</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">List&lt;Personne&gt; </span><span style="color:#6a3e3e">lPersonnes</span><span style="color:#000000">=</span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().sorted((</span><span style="color:#6a3e3e">p1</span><span style="color:#000000">, </span><span style="color:#6a3e3e">p2</span><span style="color:#000000">) -&gt; </span><span style="color:#6a3e3e">p1</span><span style="color:#000000">.getNom().compareTo(</span><span style="color:#6a3e3e">p2</span><span style="color:#000000">.getNom())).collect(Collectors.</span><span style="font-style:italic;color:#000000">toList</span><span style="color:#000000">());</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;personnes par ordre alphabétique des noms&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">lPersonnes</span><span style="color:#000000">);</span></span></span>
 </code></pre></div>
 
-<p>The [sorted] method (lines 3 and 5) has the following signature:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000037200000137114A2D4C.png" width="552" height="195" style="display:inline-block; margin:4px;width:14.609cm;height:5.151cm;" class="odt-zoomable" data-zoom-src="images/100000000000037200000137114A2D4C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>The method [sorted] (lines 3 and 5) has the following signature:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000037200000137114A2D4C.png" width="552" height="195" style="display:inline-block; margin:4px;width:14.609cm;height:5.151cm;" class="odt-zoomable" data-zoom-src="images/100000000000037200000137114A2D4C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The [sorted] method takes as a parameter the [Comparator] type described in Section<a href="#refheading129531128277407"><u><span style="color: #0563c1"> 5.6.6</span></u></a> for the <em>min</em> and <em>max</em> methods. It allows a <em>Stream</em> to be sorted in the order of the comparator passed to it as a parameter. We have seen that the [Comparator] interface provides several default static methods that implement common comparators, notably for numbers and strings. Here, we use the [<span style="color: #000000">Comparator.</span><em><span style="color: #000000">comparingInt</span></em>] method, which takes as a parameter a type <em>ToIntFunction,</em> which is a functional interface for the [applyAsInt] method with the following signature:  <strong>int applyAsInt(T t)</strong>. Here, the actual parameter passed to the [<span style="color: #000000">Comparator.</span><em><span style="color: #000000">comparingInt</span></em>] method on line 3 is the reference to the [Person.age] method, which returns the person’s age.</p>
-<p>The [Comparator] interface does not provide static methods for comparing strings. On line 5, we construct a lambda ourselves that implements the only method of this interface: <strong>int compare(T t1, T t2)</strong></p>
+<p>The [sorted] method accepts as a parameter the [Comparator] type described in Section<a href="#refheading129531128277407"><u><span style="color: #0563c1"> 5.6.6</span></u></a> for the <em>min</em> and <em>max</em> methods. It allows sorting a <em>Stream</em> in the order of the comparator passed to it as a parameter. We have seen that the [Comparator] interface provides several default static methods that implement common comparators, particularly for numbers and character strings. Here, we use the method [Comparator.comparingInt], which takes as a parameter a type <em>ToIntFunction,</em> which is a functional method interface [applyAsInt] with the following signature:  <strong>int applyAsInt(T t)</strong>. Here, the actual parameter passed to the [Comparator.comparingInt] method on line 3 is the reference to the [Personne.age] method, which returns the person’s age.</p>
+<p>The [Comparator] interface does not provide static methods for comparing strings. In line 5, we construct a lambda ourselves that implements the only method of this interface: <strong>int compare(T t1, T t2)</strong></p>
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">(</span><span style="color:#6a3e3e">p1</span><span style="color:#000000">, </span><span style="color:#6a3e3e">p2</span><span style="color:#000000">) -&gt; </span><span style="color:#6a3e3e">p1</span><span style="color:#000000">.getNom().compareTo(</span><span style="color:#6a3e3e">p2</span><span style="color:#000000">.getNom())</span></span></span>
 </code></pre></div>
@@ -1960,14 +1962,14 @@
 </code></pre></div>
 
 <ul>
-  <li><i>lines</i> 30–36: we construct a stream of random numbers;
+  <li><i>lines</i> 30–36: a stream of random numbers is generated;
   </li>
-  <li>line 32: we pass the <i>compInt</i> lambda (lines 38-55) to the [sorted] method. This lambda sorts the numbers in descending order and displays the thread executing it.
+  <li>line 32: we pass the lambda <i>compInt </i>(lines 38-55) to the method [sorted]. This lambda sorts the numbers in descending order and displays the thread executing it.
   </li>
 </ul>
 
 <p>The results obtained are as follows:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000024200000061A03A6DC0.png" width="347" height="58" style="display:inline-block; margin:4px;width:9.17cm;height:1.54cm;" class="odt-zoomable" data-zoom-src="images/100000000000024200000061A03A6DC0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000024200000061A03A6DC0.png" width="347" height="58" style="display:inline-block; margin:4px;width:9.17cm;height:1.54cm;" class="odt-zoomable" data-zoom-src="images/100000000000024200000061A03A6DC0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>If, in the previous code, we replace line 36 with the following (<strong>Example06f2</strong>):</p>
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
@@ -1975,27 +1977,27 @@
 </code></pre></div>
 
 <p>we get the following results:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000027D0000006865A53A72.png" width="382" height="62" style="display:inline-block; margin:4px;width:10.111cm;height:1.651cm;" class="odt-zoomable" data-zoom-src="images/100000000000027D0000006865A53A72.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000027D0000006865A53A72.png" width="382" height="62" style="display:inline-block; margin:4px;width:10.111cm;height:1.651cm;" class="odt-zoomable" data-zoom-src="images/100000000000027D0000006865A53A72.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>Surprisingly, we find that the stream of numbers was sorted using a single thread. There was no parallelism. Or am I missing something?</p>
-<p><a id="refheading104118374082361"></a></p>
+<p><span id="refheading104118374082361" name="refheading104118374082361" class="odt-bookmark-anchor"></span></p>
 <h3 id="569-anymatch-nonematch-allmatch">5.6.9. <span style="color: #4f81bd">[anyMatch, noneMatch, allMatch]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content">// y-a-t-il des personnes de + de 100 ans ?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// are there any people over 100?</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;des personnes de + de 100 ans (anyMatch)&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().anyMatch(</span><span style="color:#6a3e3e">p</span><span style="color:#000000"> -&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getAge() &gt; 100));</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">// est-ce que toutes les personnes ont au plus 100 ans ?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// are all people at most 100 years old?</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;des personnes de + de 100 ans (noneMatch)&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().noneMatch(</span><span style="color:#6a3e3e">p</span><span style="color:#000000"> -&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getAge() &gt; 100));</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">// est-ce que toutes les personnes ont + de 8 ans</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// are all people over 8 years old?</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;des personnes de + de 8 ans (allMatch)&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().allMatch(</span><span style="color:#6a3e3e">p</span><span style="color:#000000"> -&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getAge() &gt; 8));</span></span></span>
 </code></pre></div>
 
-<p>Lines 2, 4, and 6: the methods [anyMatch, noneMatch, allMatch] take a <em>Predicate</em> type as a parameter, as described in Section<a href="#refheading84562127124322"><u><span style="color: #0563c1"> 4.2</span></u></a>. They therefore perform filtering. All three return a Boolean:</p>
+<p>Lines 2, 4, and 6: the [anyMatch, noneMatch, allMatch] methods take a <em>Predicate</em> type as a parameter, as described in Section<a href="java-8-lambda-expressions.html#refheading84562127124322"><u><span style="color: #0563c1"> 4.2</span></u></a>. They therefore perform filtering. All three return a Boolean:</p>
 <ul>
   <li><i>anyMatch </i>returns <i>true </i>if there is at least one element in the <i>Stream </i>that satisfies the filter;
   </li>
   <li><i>noneMatch </i>returns <i>true </i>if there are no elements in the <i>Stream </i>that satisfy the filter;
   </li>
-  <li><i>allMatch </i>returns <i>true </i>if all elements of <i>the Stream </i>satisfy the filter;
+  <li><i>allMatch </i>returns <i>true </i>if all elements in the <i>Stream </i>satisfy the filter;
   </li>
 </ul>
 
@@ -2012,22 +2014,22 @@
 <a id="__codelineno-21-5" name="__codelineno-21-5"></a>des personnes de + de 8 ans (allMatch) ----
 <a id="__codelineno-21-6" name="__codelineno-21-6"></a>true
 </code></pre></div></td></tr></table></div>
-<p><a id="refheading104120374082361"></a></p>
+<p><span id="refheading104120374082361" name="refheading104120374082361" class="odt-bookmark-anchor"></span></p>
 <h3 id="5610-collectcollectorsgroupingby">5.6.10. <span style="color: #4f81bd">[collect(Collectors.groupingBy)]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content">// on regroupe les personnes par sexe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// group people by gender</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;personnes regroupées par sexe&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">.stream().collect(Collectors.</span><span style="font-style:italic;color:#000000">groupingBy</span><span style="color:#000000">(</span><span style="color:#6a3e3e">p</span><span style="color:#000000"> -&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getSexe())));</span></span></span>
 </code></pre></div>
 
-<p>The [collect] method was introduced in Section<a href="#refheading132631128277407"><u><span style="color: #0563c1"> 5.6.3</span></u></a>. Its parameter is an implementation of the [Collector] interface. The [Collectors] class provides a number of static methods that implement the [Collector] interface. So far, we have used the [Collectors.toList()] method. Here, we use the static [Collectors.groupingBy] method, which creates a dictionary from the <em>Stream</em>. Its signature is as follows:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000378000002E52A78AF31.png" width="533" height="444" style="display:inline-block; margin:4px;width:14.09cm;height:11.758cm;" class="odt-zoomable" data-zoom-src="images/1000000000000378000002E52A78AF31.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>The method [collect] was introduced in Section<a href="#refheading132631128277407"><u><span style="color: #0563c1"> 5.6.3</span></u></a>. Its parameter is an implementation of the interface [Collector]. The [Collectors] class provides a number of static methods that implement the [Collector] interface. So far, we have used the [Collectors.toList()] method. Here, we use the static method [Collectors.groupingBy], which creates a dictionary from the <em>Stream</em>. Its signature is as follows:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000378000002E52A78AF31.png" width="533" height="444" style="display:inline-block; margin:4px;width:14.09cm;height:11.758cm;" class="odt-zoomable" data-zoom-src="images/1000000000000378000002E52A78AF31.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The [groupingBy] method creates a <em>Map&lt;K,List&lt;T&gt;&gt;</em> from a <em>Stream&lt;T&gt;</em>. The key <strong>K</strong> is provided by the [groupingBy] method’s parameter of type Function&lt;T,K&gt;, whose sole method has the signature: <strong>K apply(T t)</strong>. If we want to create a map indexed by a person’s gender, we must provide a function that generates the gender from a person. Here, we pass the reference to the [Person.getGender] method as the actual parameter of the [groupingBy] method. The results obtained are as follows:</p>
+<p>The method [groupingBy] creates a <em>Map&lt;K,List&lt;T&gt;&gt;</em> type from a <em>Stream&lt;T&gt;</em> type. The key <strong>K</strong> is provided by the parameter of the method [groupingBy], which is of type Function&lt;T,K&gt; and whose sole method has the signature: <strong>K apply(T t)</strong>. If we want to create a dictionary indexed by people’s gender, we must provide a function that generates the gender from a person. Here, we pass the reference to the [Personne.getSexe] method as the actual parameter of the [groupingBy] method. The results obtained are as follows:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-22-1">1</a></span>
 <span class="normal"><a href="#__codelineno-22-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1"></a>personnes regroupées par sexe ----
 <a id="__codelineno-22-2" name="__codelineno-22-2"></a>{&quot;HOMME&quot;:[{&quot;nom&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;poids&quot;:70.0,&quot;sexe&quot;:&quot;HOMME&quot;}],&quot;FEMME&quot;:[{&quot;nom&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;poids&quot;:30.0,&quot;sexe&quot;:&quot;FEMME&quot;},{&quot;nom&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;poids&quot;:55.0,&quot;sexe&quot;:&quot;FEMME&quot;}]}
 </code></pre></div></td></tr></table></div>
-<p>Line 2 contains the JSON string of a dictionary indexed by two keys: MAN and WOMAN.</p>
+<p>Line 2 contains the string jSON from a dictionary indexed by two keys: HOMME and FEMME.</p>
 <p>Parallel computation does not result in performance gains, as shown in the following example (<strong><span style="color: #000000">Example06g1</span></strong>):</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> dvp.java8.streams;</span></span></span>
@@ -2100,7 +2102,7 @@
 </ul>
 
 <p>The execution results are as follows:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000026E0000007A1E547ACD.png" width="373" height="73" style="display:inline-block; margin:4px;width:9.871cm;height:1.937cm;" class="odt-zoomable" data-zoom-src="images/100000000000026E0000007A1E547ACD.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000026E0000007A1E547ACD.png" width="373" height="73" style="display:inline-block; margin:4px;width:9.871cm;height:1.937cm;" class="odt-zoomable" data-zoom-src="images/100000000000026E0000007A1E547ACD.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>If, in the code, we replace line 38 with the following line (<strong>Example06g2</strong>):</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
@@ -2108,66 +2110,66 @@
 </code></pre></div>
 
 <p>we obtain the following results:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003310000007678EA33AD.png" width="490" height="71" style="display:inline-block; margin:4px;width:12.97cm;height:1.873cm;" class="odt-zoomable" data-zoom-src="images/10000000000003310000007678EA33AD.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003310000007678EA33AD.png" width="490" height="71" style="display:inline-block; margin:4px;width:12.97cm;height:1.873cm;" class="odt-zoomable" data-zoom-src="images/10000000000003310000007678EA33AD.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>We can see that parallel execution of the grouping has degraded performance.</p>
-<p><a id="refheading104122374082361"></a></p>
+<p><span id="refheading104122374082361" name="refheading104122374082361" class="odt-bookmark-anchor"></span></p>
 <h3 id="5611-distinct">5.6.11. <span style="color: #4f81bd">[distinct]</span></h3>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content">// supression des éléments en double d&#x27;une liste</span></span>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">// delete duplicate elements from a list</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;distinct&quot;</span><span style="color:#000000">, Stream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 2, 1).distinct().collect(Collectors.</span><span style="font-style:italic;color:#000000">toList</span><span style="color:#000000">()));</span></span></span>
 </code></pre></div>
 
-<p>The [distinct] method has the following signature:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000354000001ADED2591B4.png" width="511" height="257" style="display:inline-block; margin:4px;width:13.52cm;height:6.809cm;" class="odt-zoomable" data-zoom-src="images/1000000000000354000001ADED2591B4.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>The method [distinct] has the following signature:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000354000001ADED2591B4.png" width="511" height="257" style="display:inline-block; margin:4px;width:13.52cm;height:6.809cm;" class="odt-zoomable" data-zoom-src="images/1000000000000354000001ADED2591B4.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>It removes duplicates from a stream. The [Stream.of] method (line 2) has the following signature:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000024B0000011ABE33D74B.png" width="352" height="169" style="display:inline-block; margin:4px;width:9.32cm;height:4.477cm;" class="odt-zoomable" data-zoom-src="images/100000000000024B0000011ABE33D74B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>It allows you to remove duplicates from a stream. The [Stream.of] method (line 2) has the following signature:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000024B0000011ABE33D74B.png" width="352" height="169" style="display:inline-block; margin:4px;width:9.32cm;height:4.477cm;" class="odt-zoomable" data-zoom-src="images/100000000000024B0000011ABE33D74B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>It allows you to create a <em>Stream</em> from explicitly provided values. The results of the execution are as follows:</p>
+<p>It creates a <em>Stream</em> from explicitly provided values. The results of the execution are as follows:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-23-1">1</a></span>
 <span class="normal"><a href="#__codelineno-23-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1"></a>distinct ----
 <a id="__codelineno-23-2" name="__codelineno-23-2"></a>[1,2]
 </code></pre></div></td></tr></table></div>
-<p><a id="refheading249811002124660"></a></p>
+<p><span id="refheading249811002124660" name="refheading249811002124660" class="odt-bookmark-anchor"></span></p>
 <h3 id="5612-flatmap">5.6.12. <span style="color: #4f81bd">[flatMap]</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content">// d&#x27;un Stream&lt;Stream&lt;T&gt;&gt;, on fait un Stream&lt;T&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// of a Stream&lt;Stream&lt;T&gt;&gt;, we make a Stream&lt;T&gt;</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;flatMap&quot;</span><span style="color:#000000">, Stream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 2, 3).flatMap(</span><span style="color:#6a3e3e">i</span><span style="color:#000000"> -&gt; Stream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">, </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> + 10)).collect(Collectors.</span><span style="font-style:italic;color:#000000">toList</span><span style="color:#000000">()));</span></span></span>
 </code></pre></div>
 
-<p>The [flatMap] method has the following signature:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000035B000000B3E3E1BBFC.png" width="515" height="107" style="display:inline-block; margin:4px;width:13.63cm;height:2.84cm;" class="odt-zoomable" data-zoom-src="images/100000000000035B000000B3E3E1BBFC.png" /><img src="images/100000000000034D000000ABE46ED46E.png" width="507" height="103" style="display:inline-block; margin:4px;width:13.411cm;height:2.715cm;" class="odt-zoomable" data-zoom-src="images/100000000000034D000000ABE46ED46E.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>The method [flatMap] has the following signature:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000035B000000B3E3E1BBFC.png" width="515" height="107" style="display:inline-block; margin:4px;width:13.63cm;height:2.84cm;" class="odt-zoomable" data-zoom-src="images/100000000000035B000000B3E3E1BBFC.png" /><img src="images/100000000000034D000000ABE46ED46E.png" width="507" height="103" style="display:inline-block; margin:4px;width:13.411cm;height:2.715cm;" class="odt-zoomable" data-zoom-src="images/100000000000034D000000ABE46ED46E.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The [flatMap] method takes as a parameter a function that:</p>
+<p>The method [flatMap] takes as a parameter a function that:</p>
 <ul>
-  <li>takes an element of type T from the <i>Stream</i> as a parameter;
+  <li>takes as a parameter an element of type T from the <i>Stream</i>;
   </li>
   <li>returns a <i>Stream&lt;R&gt;</i>;
   </li>
 </ul>
 
-<p>If, instead of the [flatMap] method, we had used the [map] method described in Section<a href="#refheading137031128277407"><u><span style="color: #0563c1"> 5.5</span></u></a>, the result would be a <em>Stream&lt;Stream&lt;R&gt;&gt;</em> type<em>,</em> where each element of type T in the initial stream would have produced a <em>Stream&lt;R&gt;</em> element. The [flatMap] method, on the other hand, returns a <em>Stream&lt;R&gt;</em> type. It flattens the various <em>Stream&lt;R&gt;</em> streams into a single stream. This is what the results of executing the previous code show:</p>
+<p>If, instead of the [flatMap] method, we had used the [map] method described in Section<a href="#refheading137031128277407"><u><span style="color: #0563c1"> 5.5</span></u></a>, the result would be a <em>Stream&lt;Stream&lt;R&gt;&gt;</em> type where each element of type T in the initial stream would have given rise to a <em>Stream&lt;R&gt;</em> element. The [flatMap] method returns a <em>Stream&lt;R&gt;</em> type. It flattens the various <em>Stream&lt;R&gt;</em> streams into a single stream. This is demonstrated by the results of executing the previous code:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-24-1">1</a></span>
 <span class="normal"><a href="#__codelineno-24-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1"></a>flatMap ----
 <a id="__codelineno-24-2" name="__codelineno-24-2"></a>[1,11,2,12,3,13]
 </code></pre></div></td></tr></table></div>
 <p>There are specialized variants of [flatMap]:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content">// d&#x27;un Stream&lt;IntStream&gt;, on fait un IntStream dont on calcule la somme</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// of a Stream&lt;IntStream&gt;, we make a IntStream whose sum we calculate</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;flatMapToInt&quot;</span><span style="color:#000000">, Stream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 2, 3).flatMapToInt(</span><span style="color:#6a3e3e">i</span><span style="color:#000000"> -&gt; IntStream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">, </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> + 10)).sum());</span></span></span>
 </code></pre></div>
 
-<p>The [flatMapToInt] method has the following signature:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000036D00000181E44064D5.png" width="526" height="231" style="display:inline-block; margin:4px;width:13.921cm;height:6.112cm;" class="odt-zoomable" data-zoom-src="images/100000000000036D00000181E44064D5.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>The method [flatMapToInt] has the following signature:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000036D00000181E44064D5.png" width="526" height="231" style="display:inline-block; margin:4px;width:13.921cm;height:6.112cm;" class="odt-zoomable" data-zoom-src="images/100000000000036D00000181E44064D5.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The [flatMapToInt] method takes as a parameter a function that returns an <em>IntStream</em> of the following type:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000035F00000070BD1783B2.png" width="518" height="67" style="display:inline-block; margin:4px;width:13.7cm;height:1.778cm;" class="odt-zoomable" data-zoom-src="images/100000000000035F00000070BD1783B2.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>The [flatMapToInt] method takes as a parameter a function that produces the following <em>IntStream</em> type as a result:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000035F00000070BD1783B2.png" width="518" height="67" style="display:inline-block; margin:4px;width:13.7cm;height:1.778cm;" class="odt-zoomable" data-zoom-src="images/100000000000035F00000070BD1783B2.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p><em>IntStream</em> is a stream of <em>int</em>. This type is preferable to the <em>Stream&lt;Integer&gt;</em> type because its processing avoids boxing/unboxing between the <em>Integer</em> and <em>int</em> types. This interface inherits many methods from the Stream&lt;T&gt; type and adds others, including the [sum] method above, which sums the elements of <em>the IntStream</em>. </p>
-<p>The following code illustrates the use of the analogous [flatMapToDouble] method:</p>
+<p><em>IntStream</em> is a stream of <em>int</em>. This type is preferable to the <em>Stream&lt;Integer&gt;</em> type because its processing avoids boxing/unboxing between the <em>Integer</em> and <em>int</em> types. This interface inherits many methods from the Stream&lt;T&gt; type and adds others, including the [sum] method above, which sums the elements of <em>IntStream</em>. </p>
+<p>The following code illustrates the use of the analogous method [flatMapToDouble]:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content">// d&#x27;un Stream&lt;DoubleStream&gt;, on fait un DoubleStream puis un tableau</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// of a Stream&lt;DoubleStream&gt;, we make a DoubleStream then an array</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;flatMapToDouble&quot;</span><span style="color:#000000">, Stream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 2, 3).flatMapToDouble(</span><span style="color:#6a3e3e">i</span><span style="color:#000000"> -&gt; DoubleStream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">, </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> * 1.2)).toArray());</span></span></span>
 </code></pre></div>
 
@@ -2211,7 +2213,7 @@
 </code></pre></div>
 
 <ul>
-  <li>line 22: calculation of the sum of a stream of <i>Long</i> numbers;
+  <li>line 22: calculation of the sum of a stream of numbers of type <i>Long</i>;
   </li>
 </ul>
 
@@ -2227,24 +2229,24 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">long</span><span style="color:#000000"> </span><span style="color:#6a3e3e">somme</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">nombres</span><span style="color:#000000">.stream().mapToLong(</span><span style="color:#6a3e3e">n</span><span style="color:#000000"> -&gt; </span><span style="color:#6a3e3e">n</span><span style="color:#000000">.longValue()).sum();</span></span></span>
 </code></pre></div>
 
-<p>The <em>Stream&lt;Integer&gt;.mapToLong</em> method allows us to obtain a <em>LongStream</em> of primitive <em>long</em> elements, which we then sum using the <em>sum</em> function. We then obtain the following results:</p>
+<p>The <em>Stream&lt;Integer&gt;.mapToLong</em> method allows us to obtain a stream of type <em>LongStream</em> containing elements of primitive type <em>long</em>, which we then sum using the <em>sum</em> function. We then obtain the following results:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-27-1">1</a></span>
 <span class="normal"><a href="#__codelineno-27-2">2</a></span>
 <span class="normal"><a href="#__codelineno-27-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1"></a>La JVM a détecté [8] coeurs sur votre machine
 <a id="__codelineno-27-2" name="__codelineno-27-2"></a>création de la liste des 10000000 nombres en 4511 ms
 <a id="__codelineno-27-3" name="__codelineno-27-3"></a>somme séquentielle du LongStream : somme=49999995000000, durée (ms)=99
 </code></pre></div></td></tr></table></div>
-<p>The performance gain is clear.</p>
-<p><a id="refheading104124374082361"></a></p>
+<p>The performance gain is net.</p>
+<p><span id="refheading104124374082361" name="refheading104124374082361" class="odt-bookmark-anchor"></span></p>
 <h3 id="5613-primitive-number-stream-methods">5.6.13. <span style="color: #4f81bd">primitive number stream methods</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content">// max d&#x27;un flux de int</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// max of a int flow</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;IntStream max&quot;</span><span style="color:#000000">, IntStream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 10, 8).max());</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">// min d&#x27;un flux de double</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// min of double</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;DoubleStream min&quot;</span><span style="color:#000000">, DoubleStream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1.5, 10.4, 8.9).min());</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">// moyenne d&#x27;un flux de int</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// average flow of int</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;IntStream average&quot;</span><span style="color:#000000">, IntStream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 10, 8).average().getAsDouble());</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">// statistiques d&#x27;un flux de int</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// statistics of a int flow</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;IntStream summaryStatistics&quot;</span><span style="color:#000000">, IntStream.</span><span style="font-style:italic;color:#000000">of</span><span style="color:#000000">(1, 10, 8).summaryStatistics());</span></span></span>
 </code></pre></div>
 
@@ -2266,19 +2268,19 @@
 <a id="__codelineno-28-8" name="__codelineno-28-8"></a>{&quot;count&quot;:3,&quot;sum&quot;:19,&quot;min&quot;:1,&quot;max&quot;:10,&quot;average&quot;:6.333333333333333}
 </code></pre></div></td></tr></table></div>
 <ul>
-  <li>The result of line 2 of the code is an <i>OptionalInt</i> type analogous to <i>the Optional&lt;Integer&gt; </i>type. The value stored in this object can be retrieved using the [getAsInt()] method. The presence of a value can be checked using the [isPresent()] method. Line 2 of the results does not mean that the [OptionalInt] class has fields named [asInt] and [present]. By default, the JSON library uses all public <i>getX </i>and <i>isY </i>methods of the object to be serialized to JSON. And here, there is indeed a [getAsInt] method and another [isPresent] method, even though the [asInt, present] fields themselves do not exist;
+  <li>The result of line 2 of the code is a <i>OptionalInt</i> type analogous to the <i>Optional&lt;Integer&gt; </i>type. The value stored in this object can be retrieved using the [getAsInt()] method. The presence of a value can be checked using the [isPresent()] method. Line 2 of the results does not mean that the class [OptionalInt] has fields named [asInt, present]. By default, the jSON library uses all public methods <i>getX </i>and <i>isY </i>of the object to be serialized into jSON. And here, there is indeed a [getAsInt] method and another [isPresent] method, even though the [asInt, present] fields themselves do not exist;
   </li>
-  <li>the result of line 4 of the code is an <i>OptionalDouble</i> type analogous to the <i>Optional&lt;Double&gt; </i>type;
+  <li>the result of line 4 of the code is a <i>OptionalDouble</i> type analogous to the <i>Optional&lt;Double&gt; </i>type;
   </li>
-  <li>the result of line 6 of the code is an <i>OptionalDouble</i> type whose value can be obtained using the [getAsDouble()] method. The [average] method calculates the average of the stream of numbers;
+  <li>the result of line 6 of the code is a type <i>OptionalDouble</i>, whose value can be obtained using the method [getAsDouble()]. The method [average] calculates the average of the stream of numbers;
   </li>
-  <li>The result of line 8 of the code is an <i>IntSummaryStatistics</i> type defined as follows:
+  <li>the result of line 8 of the code is a type <i>IntSummaryStatistics </i>defined as follows:
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000350000002C595863E9A.png" width="509" height="425" style="display:inline-block; margin:4px;width:13.46cm;height:11.254cm;" class="odt-zoomable" data-zoom-src="images/1000000000000350000002C595863E9A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000350000002C595863E9A.png" width="509" height="425" style="display:inline-block; margin:4px;width:13.46cm;height:11.254cm;" class="odt-zoomable" data-zoom-src="images/1000000000000350000002C595863E9A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>We can see that the resulting <em>IntSummaryStatistics</em> object provides various statistics about the stream of numbers, such as the number of values, sum, max, min, and average.</p>
+<p>We can see that the resulting <em>IntSummaryStatistics</em> object provides various pieces of information about the stream of numbers, such as the number of values, sum, max, min, and average.</p>
 
 
 
